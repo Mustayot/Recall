@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" width="180" alt="Recall 应用图标">
+</p>
+
 > **已归档 / Archived**
 >
 > 本项目于 2026 年 12 月归档，不再主动维护，不提供 issue 支持或更新。
@@ -37,6 +41,7 @@ project-english\
 │  ├─ build.gradle.kts / settings.gradle.kts / gradle.properties
 │  └─ gradlew / gradlew.bat
 ├─ docs\                  项目文档
+│  ├─ icon.png              应用图标（透明底，512×512）
 │  ├─ HANDOFF.md            开发期交接手记（环境、已知问题、未完成事项）
 │  ├─ TESTING.md            测试概况：506 用例的结论与分布
 │  ├─ Recall_V1_*_Contract.md   各阶段实现契约
