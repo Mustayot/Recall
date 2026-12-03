@@ -8,7 +8,7 @@
 
 # Recall
 
-A fully offline Android vocabulary memorization app with a Chinese interface. Built with Compose + Material3, powered by a self-built FSRS-6 spaced repetition scheduler.
+A fully offline Android flashcard app for vocabulary, with a Chinese UI. Built with Compose + Material3, it ships a from-scratch FSRS-6 spaced-repetition scheduler.
 
 ## Directory Structure
 
