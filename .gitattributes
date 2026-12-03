@@ -1,0 +1,30 @@
+# 统一行尾：默认 LF，避免 Windows 提交把仓库污染成 CRLF
+* text=auto eol=lf
+
+# Windows 脚本保持 CRLF，否则 cmd / PowerShell 可能报错
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Gradle wrapper 的 shell 脚本必须是 LF，否则 Linux / macOS 上无法执行
+gradlew       text eol=lf
+gradlew.bat   text eol=crlf
+
+# 二进制文件，禁止行尾转换和文本 diff
+*.jar   binary
+*.apk   binary
+*.aar   binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.ogg   binary
+*.mp3   binary
+*.wav   binary
+*.mp4   binary
+*.pack  binary
+*.idx   binary
+
+# evidence/ 下是测试日志与快照，保留原始字节，不做规范化
+evidence/** -text

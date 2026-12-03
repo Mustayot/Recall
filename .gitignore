@@ -1,0 +1,39 @@
+# ---------- Gradle 缓存与构建产物 ----------
+.gradle/
+.gradle-home/
+build/
+captures/
+.cxx/
+
+# ---------- Android 本地配置 ----------
+# 含本机 SDK 绝对路径，绝不能提交
+local.properties
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.hprof
+
+# ---------- Kotlin 编译缓存 ----------
+.kotlin/
+*.kotlin-profile
+
+# ---------- 交付物与打包中间目录 ----------
+dist/
+stage-*/
+
+# ---------- 第三方音频缓存样本（版权原因不随仓库分发）----------
+evidence/**/audio/cache-sample/
+
+# ---------- 嵌套的第三方仓库，绝不能提交 ----------
+**/.git/
+
+# ---------- 系统与临时文件 ----------
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+~$*
+
+# 注意：evidence/ 下的 *.log 和 *.xml 是测试证据，属于有意保留的内容，
+# 不要在这里加 *.log 之类的全局忽略规则。

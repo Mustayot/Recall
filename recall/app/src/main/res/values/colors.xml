@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="recall_background">#F3F5F2</color>
+    <color name="recall_brand_primary">#B8A6DF</color>
+    <color name="recall_launcher_background">#DBCCF1</color>
+</resources>

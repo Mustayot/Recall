@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://recall.local/schema/recall.deck.v1.json",
+  "title": "Recall deck import v1",
+  "description": "Recall 词库导入协议 v1。根对象只允许 format/schemaVersion/deck/entries 四个键。本协议不能表达任何正式学习状态（记忆状态、到期时间、稳定度、每日账本），导入不得修改这些数据。带音频的整包导入请用 `.flashdeck`（manifest 结构见 docs/flashdeck_manifest.md，R1/R05 要求多读音音频按 (entryIndex, pronunciationIndex) 逐条绑定，禁止压成以条目下标为唯一键的 Map）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schemaVersion",
+    "deck",
+    "entries"
+  ],
+  "properties": {
+    "format": {
+      "const": "recall.deck"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "deck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "可选稳定 UUID。若已存在同 ID 词库则复用，否则新建。"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 10000,
+      "description": "单次导入最多 10,000 个词义。",
+      "items": {
+        "$ref": "#/definitions/entry"
+      }
+    }
+  },
+  "definitions": {
+    "shortText": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "word",
+        "kind",
+        "pos",
+        "meaningZh",
+        "pronunciations"
+      ],
+      "properties": {
+        "senseId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "可选稳定 UUID。新词由软件生成；同 ID 且内容变化需人工确认（修正或新增）。"
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "kind": {
+          "enum": [
+            "word",
+            "phrase",
+            "collocation"
+          ]
+        },
+        "pos": {
+          "enum": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb",
+            "pronoun",
+            "preposition",
+            "conjunction",
+            "determiner",
+            "interjection",
+            "numeral",
+            "phrase",
+            "other"
+          ]
+        },
+        "meaningZh": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "pronunciations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ipaUs",
+              "dialect"
+            ],
+            "properties": {
+              "ipaUs": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "dialect": {
+                "const": "en-US"
+              },
+              "spokenForm": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "sources": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "$ref": "#/definitions/sourceRef"
+                }
+              }
+            }
+          }
+        },
+        "definitionEn": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "exampleEn": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "exampleZh": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "collocations": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "synonymNotes": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "近义辨析：结构化词项 + 区别说明。",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "term",
+              "distinction"
+            ],
+            "properties": {
+              "term": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              },
+              "distinction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 16384
+              }
+            }
+          }
+        },
+        "antonyms": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "commonErrors": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 16384
+          }
+        },
+        "register": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "promptEnToZh": {
+          "type": "string",
+          "maxLength": 16384,
+          "description": "英译中提示。**不得包含 meaningZh 的任何片段**（中文目标答案），否则导入被拒绝或标记待修正（R1/R06）。同一词形存在多个词义时必须给出能消歧的语境，不许留空、不许写「根据语境选择」这类占位。"
+        },
+        "promptZhToEn": {
+          "type": "string",
+          "maxLength": 16384,
+          "description": "中译英提示。**不得包含 word 本身**（英文目标答案，按词边界大小写不敏感匹配），否则导入被拒绝或标记待修正（R1/R06）。同一词形存在多个词义时必须给出能消歧的语境。"
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "仅用于后台管理与自由练习筛选，卡片正文不展示。",
+          "items": {
+            "type": "string",
+            "maxLength": 16384
+          }
+        }
+      }
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16384
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      }
+    }
+  },
+  "x-recall-r1": {
+    "promptSafety": {
+      "rule": "英译中提示不得含中文答案；中译英提示不得含英文答案；多义词必须给消歧语境",
+      "enforcement": "core/.../core/recall/PromptPolicy.kt（导入校验与队列准入共用）",
+      "actions": [
+        "reject",
+        "mark_needs_fix（卡片暂停并进入待修正清单）"
+      ]
+    },
+    "flashdeckManifest": "docs/flashdeck_manifest.md"
+  }
+}

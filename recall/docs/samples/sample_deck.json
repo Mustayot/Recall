@@ -1,0 +1,116 @@
+{
+  "format": "recall.deck",
+  "schemaVersion": 1,
+  "deck": {
+    "name": "示例词库 · 日常英语"
+  },
+  "entries": [
+    {
+      "word": "abandon",
+      "kind": "word",
+      "pos": "verb",
+      "meaningZh": "放弃；抛弃",
+      "definitionEn": "to leave someone or something behind, or to stop doing something",
+      "exampleEn": "They abandoned the plan after the storm.",
+      "exampleZh": "暴风雨过后他们放弃了计划。",
+      "collocations": ["abandon a project", "abandon hope"],
+      "synonymNotes": [
+        { "term": "desert", "distinction": "desert 强调违背责任地离开，abandon 更中性，可用于放弃计划或物品。" }
+      ],
+      "antonyms": ["keep", "maintain"],
+      "commonErrors": ["不要写成 abandonment（那是名词）。"],
+      "register": "neutral",
+      "promptEnToZh": "动词：不再继续做某事，或把某物留在身后",
+      "promptZhToEn": "不再继续做某事；把东西留在身后（动词）",
+      "pronunciations": [
+        { "ipaUs": "/əˈbændən/", "dialect": "en-US" }
+      ],
+      "sources": [
+        { "type": "cambridge", "url": "https://dictionary.cambridge.org/dictionary/english/abandon" }
+      ],
+      "tags": ["CET4", "高频"]
+    },
+    {
+      "word": "read",
+      "kind": "word",
+      "pos": "verb",
+      "meaningZh": "阅读（现在式 /riːd/）",
+      "definitionEn": "to look at words and understand them",
+      "exampleEn": "I read the news every morning.",
+      "exampleZh": "我每天早上读新闻。",
+      "promptEnToZh": "每天早上看新闻、看书时的那个动作",
+      "promptZhToEn": "每天早上看新闻、看书时的那个动作（动词）",
+      "pronunciations": [
+        { "ipaUs": "/riːd/", "dialect": "en-US", "spokenForm": "read (present)" }
+      ],
+      "sources": [
+        { "type": "wiktionary", "url": "https://en.wiktionary.org/wiki/read" }
+      ]
+    },
+    {
+      "word": "read",
+      "kind": "word",
+      "pos": "verb",
+      "meaningZh": "阅读（过去式 /rɛd/）",
+      "definitionEn": "past tense of read",
+      "exampleEn": "I read that book last year.",
+      "exampleZh": "我去年读过那本书。",
+      "promptEnToZh": "去年把整本书从头看到尾时的那个动作",
+      "promptZhToEn": "去年把整本书从头看到尾时的那个动作（动词）",
+      "pronunciations": [
+        { "ipaUs": "/rɛd/", "dialect": "en-US", "spokenForm": "read (past)" }
+      ],
+      "sources": [
+        { "type": "wiktionary", "url": "https://en.wiktionary.org/wiki/read" }
+      ]
+    },
+    {
+      "word": "bank",
+      "kind": "word",
+      "pos": "noun",
+      "meaningZh": "银行",
+      "definitionEn": "an institution that keeps money and lends it",
+      "exampleEn": "She went to the bank to open an account.",
+      "exampleZh": "她去银行开了一个账户。",
+      "promptEnToZh": "存钱、取钱、办理贷款的机构",
+      "promptZhToEn": "存钱取钱、办理贷款的机构（名词）",
+      "pronunciations": [
+        { "ipaUs": "/bæŋk/", "dialect": "en-US" }
+      ],
+      "sources": [
+        { "type": "cambridge", "url": "https://dictionary.cambridge.org/dictionary/english/bank" }
+      ]
+    },
+    {
+      "word": "bank",
+      "kind": "word",
+      "pos": "noun",
+      "meaningZh": "河岸",
+      "definitionEn": "the land at the side of a river",
+      "exampleEn": "We sat on the bank and watched the river.",
+      "exampleZh": "我们坐在河岸上看河。",
+      "promptEnToZh": "河水与陆地相接的那片斜坡",
+      "promptZhToEn": "河水与陆地相接的那片斜坡（名词）",
+      "pronunciations": [
+        { "ipaUs": "/bæŋk/", "dialect": "en-US" }
+      ],
+      "sources": [
+        { "type": "cambridge", "url": "https://dictionary.cambridge.org/dictionary/english/bank" }
+      ]
+    },
+    {
+      "word": "take care of",
+      "kind": "phrase",
+      "pos": "phrase",
+      "meaningZh": "照顾；处理",
+      "definitionEn": "to look after someone or something",
+      "exampleEn": "She takes care of her grandmother.",
+      "exampleZh": "她照顾她的祖母。",
+      "promptEnToZh": "短语：照看某人，或把一件事料理好",
+      "promptZhToEn": "照看某人，或把一件事料理好（短语）",
+      "pronunciations": [
+        { "ipaUs": "/ˌteɪk ˈker əv/", "dialect": "en-US" }
+      ]
+    }
+  ]
+}

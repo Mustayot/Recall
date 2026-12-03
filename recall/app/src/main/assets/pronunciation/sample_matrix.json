@@ -1,0 +1,4728 @@
+{
+  "version": 1,
+  "generatedBy": "工作单元D/发音样本矩阵构建脚本 build_matrix.py（evidence/p0/pronunciation/build_matrix.py），数据取自 Cambridge Dictionary 美式转写、Wiktionary 英条目、CMUdict 音素对照与 Wikimedia Commons 文件元数据；生成日期 2026-11-24",
+  "localeNote": "ipaUs 一律为美式（en-US）转写，采用 Cambridge 美式音标体系：/e/ 记作 e，长元音标 ː，r 化元音记作 ər/ɜr，闪音 t 记作 t̬。",
+  "playbackPriority": [
+    "commons_human_audited_en_us",
+    "verified_offline_tts_en_us",
+    "unavailable"
+  ],
+  "items": [
+    {
+      "id": "cw_photograph",
+      "group": "common_word",
+      "word": "photograph",
+      "ipaUs": "/ˈfoʊt̬əɡræf/",
+      "pos": "n.",
+      "meaningZh": "照片；相片",
+      "meaningEn": "a picture made with a camera",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/photograph",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈfoʊ·t̬əˌɡræf」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/photograph",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈfoʊ.təˌɡɹæf/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（photograph）：F OW1 T AH0 G R AE2 F；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-photograph.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12567 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'photograph' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-photograph.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-photograph.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "photograph",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_photography",
+      "group": "common_word",
+      "word": "photography",
+      "ipaUs": "/fəˈtɑːɡrəfi/",
+      "pos": "n.",
+      "meaningZh": "摄影；摄影术",
+      "meaningEn": "the art or job of taking photographs",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/photography",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「fəˈtɑː.ɡrə.fi」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/photography",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /fəˈtɒɡ.ɹə.fi/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（photography）：F AH0 T AA1 G R AH0 F IY0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-photography.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14972 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'photography' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-photography.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-photography.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "photography",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_photographic",
+      "group": "common_word",
+      "word": "photographic",
+      "ipaUs": "/ˌfoʊt̬əˈɡræfɪk/",
+      "pos": "adj.",
+      "meaningZh": "摄影的",
+      "meaningEn": "relating to photography",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/photographic",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˌfoʊ.t̬əˈɡræf.ɪk」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/photographic",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˌfəʊtəˈɡɹæfɪk/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（photographic）：F OW2 T AH0 G R AE1 F IH0 K；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-photographic.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Vealhurl-photographic.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_begin",
+      "group": "common_word",
+      "word": "begin",
+      "ipaUs": "/bɪˈɡɪn/",
+      "pos": "v.",
+      "meaningZh": "开始",
+      "meaningEn": "to start doing something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/begin",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「bɪˈɡɪn」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/begin",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /bɪˈɡɪn/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（begin）：B IH0 G IH1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-begin.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11758 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-begin.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-begin.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "begin",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_banana",
+      "group": "common_word",
+      "word": "banana",
+      "ipaUs": "/bəˈnænə/",
+      "pos": "n.",
+      "meaningZh": "香蕉",
+      "meaningEn": "a long yellow fruit",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/banana",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「bəˈnæn.ə」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/banana",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /bəˈnænə/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（banana）：B AH0 N AE1 N AH0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-banana.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11049 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-banana.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-banana.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "banana",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_computer",
+      "group": "common_word",
+      "word": "computer",
+      "ipaUs": "/kəmˈpjuːt̬ər/",
+      "pos": "n.",
+      "meaningZh": "电脑；计算机",
+      "meaningEn": "an electronic machine for storing and using data",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/computer",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kəmˈpjuː.t̬ɚ」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/computer",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /kəmˈpju.tɚ/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（computer）：K AH0 M P Y UW1 T ER0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-computer.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14158 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'computer' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-computer.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-computer.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "computer",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_important",
+      "group": "common_word",
+      "word": "important",
+      "ipaUs": "/ɪmˈpɔːrtənt/",
+      "pos": "adj.",
+      "meaningZh": "重要的",
+      "meaningEn": "having great value or effect",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/important",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ɪmˈpɔːr.tənt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/important",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ɪmˈpɔɹ.tənt/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（important）：IH2 M P AO1 R T AH0 N T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-important.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，18088 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-important.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-important.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "important",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_hospital",
+      "group": "common_word",
+      "word": "hospital",
+      "ipaUs": "/ˈhɑːspɪt̬əl/",
+      "pos": "n.",
+      "meaningZh": "医院",
+      "meaningEn": "a place where sick people are treated",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/hospital",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈhɑː.spɪ.t̬əl」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/hospital",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈhɒs.pɪ.tl̩/, /ˈɒs.pɪ.tl̩/, /ˈhɑs.pɪ.tl̩/, /ˈhɑs.pɪ.ɾl̩/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（hospital）：HH AA1 S P IH2 T AH0 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-hospital.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，18009 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-hospital.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-hospital.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "hospital",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_comfortable",
+      "group": "common_word",
+      "word": "comfortable",
+      "ipaUs": "/ˈkʌmfərt̬əbəl/",
+      "pos": "adj.",
+      "meaningZh": "舒服的",
+      "meaningEn": "pleasant to wear, sit in or be in",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/comfortable",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈkʌm.fɚ.t̬ə.bəl」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/comfortable",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈkʌm.fəɹ.tə.bəl/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（comfortable）：K AH1 M F ER0 T AH0 B AH0 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-comfortable.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11157 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the word 'comfortable' in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-comfortable.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-comfortable.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "comfortable",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_vegetable",
+      "group": "common_word",
+      "word": "vegetable",
+      "ipaUs": "/ˈvedʒtəbəl/",
+      "pos": "n.",
+      "meaningZh": "蔬菜",
+      "meaningEn": "a plant eaten as food",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/vegetable",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈvedʒ.tə.bəl」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/vegetable",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈvɛd͡ʒ.tə.bəl/, /ˈvɛd͡ʒ.ə.tə.bəl/, /ˈvɛt͡ʃ.tə.bəl/, /ˈved͡ʒ.tə.bəl/, /ˌvɛdʒɪˈʈebəl/, /ˈvɛdʒɪʈəbɪl/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（vegetable）：V EH1 JH T AH0 B AH0 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-vegetable.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12315 字节），作者 Dvortygirl（Commons 推定作者），许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English, recorded by Dvortygirl, 7 January 2006」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-vegetable.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-vegetable.ogg",
+        "author": "Dvortygirl（Commons 推定作者）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "vegetable",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_thirteen",
+      "group": "common_word",
+      "word": "thirteen",
+      "ipaUs": "/ˌθɜːrˈtiːn/",
+      "pos": "num.",
+      "meaningZh": "十三（重音在 -teen）",
+      "meaningEn": "the number 13",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/thirteen",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「θɝːˈtiːn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/thirteen",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈθɝ.tin/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（thirteen）：TH ER1 T IY1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-thirteen.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15484 字节），作者 TheDaveRoss（Commons 推定作者），许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English, recorded by TheDaveRoss 19:03, 15 June 2006 (UTC)」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-thirteen.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-thirteen.ogg",
+        "author": "TheDaveRoss（Commons 推定作者）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "thirteen",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_thirty",
+      "group": "common_word",
+      "word": "thirty",
+      "ipaUs": "/ˈθɜːrt̬i/",
+      "pos": "num.",
+      "meaningZh": "三十（重音在首音节）",
+      "meaningEn": "the number 30",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/thirty",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈθɝː.t̬i」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/thirty",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈθɝti/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（thirty）：TH ER1 D IY2 / TH ER1 T IY2；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-thirty.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12324 字节），作者 TheDaveRoss（Commons 推定作者），许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English, recorded by TheDaveRoss 19:09, 15 June 2006 (UTC)」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-thirty.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-thirty.ogg",
+        "author": "TheDaveRoss（Commons 推定作者）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "thirty",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_address",
+      "group": "common_word",
+      "word": "address",
+      "ipaUs": "/ˈædres/",
+      "pos": "n.",
+      "meaningZh": "地址（美式名词重音在首音节）",
+      "meaningEn": "the details of where someone lives",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/address",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈæd.res」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/address",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/əˈdɹɛs/, /ˈædɹɛs/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（address）：AE1 D R EH2 S / AH0 D R EH1 S；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-address.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，13633 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'address' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-address.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-address.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "address",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_advertisement",
+      "group": "common_word",
+      "word": "advertisement",
+      "ipaUs": "/ˌædvərˈtaɪzmənt/",
+      "pos": "n.",
+      "meaningZh": "广告（美式重音在 -tise-）",
+      "meaningEn": "a notice that promotes a product",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/advertisement",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˌæd.vɚˈtaɪz.mənt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/advertisement",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˌædvɚˈtaɪzmənt/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（advertisement）：AE0 D V ER1 T AH0 Z M AH0 N T / AE2 D V ER0 T AY1 Z M AH0 N T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-advertisement.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，23200 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-advertisement.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-advertisement.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "advertisement",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_the",
+      "group": "common_word",
+      "word": "the",
+      "ipaUs": "/ðə/",
+      "pos": "art.",
+      "meaningZh": "这；那（定冠词，弱读；元音前读 /ðiː/）",
+      "meaningEn": "definite article, weak form before a consonant",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/the",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ðə」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/the",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ðə/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（the）：DH AH0 / DH AH1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-the-unstressed.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12437 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听；该文件文件名标注 unstressed，可作为弱读样本的重点审听候选"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-the-unstressed.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-the-unstressed.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "the",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_a",
+      "group": "common_word",
+      "word": "a",
+      "ipaUs": "/ə/",
+      "pos": "art.",
+      "meaningZh": "一个（不定冠词，弱读；强调时读 /eɪ/）",
+      "meaningEn": "indefinite article, weak form",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/a",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ə」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/a",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ə/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（a）：AH0 / EY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-a-unstressed.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，8024 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听；该文件文件名标注 unstressed，可作为弱读样本的重点审听候选"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-a-unstressed.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-a-unstressed.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "a",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_and",
+      "group": "common_word",
+      "word": "and",
+      "ipaUs": "/ənd/",
+      "pos": "conj.",
+      "meaningZh": "和（连词，弱读 /ənd/；强调时读 /ænd/）",
+      "meaningEn": "used to join words or clauses, weak form",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/and",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：ænd；与本条 ipaUs 不同，未采用；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/and",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /ˈənd/ 音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（and）：AH0 N D / AE1 N D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-and.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11074 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the word 'and' in US English」；仅登记元数据，未打包、未审听；注意：该文件名未标注 unstressed，很可能读的是强读形式，与本文弱读标音不一定相符，审听时必须专门确认"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-and.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-and.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "and",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_of",
+      "group": "common_word",
+      "word": "of",
+      "ipaUs": "/əv/",
+      "pos": "prep.",
+      "meaningZh": "……的（介词，弱读）",
+      "meaningEn": "preposition showing possession or relation, weak form",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/of",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「əv」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/of",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /əv/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（of）：AH1 V；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-of.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11272 字节），作者 Dvortygirl（Commons 推定作者），许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English, recorded by Dvortygirl, 29 August 2005」；仅登记元数据，未打包、未审听；注意：该文件名未标注 unstressed，很可能读的是强读形式，与本文弱读标音不一定相符，审听时必须专门确认"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-of.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-of.ogg",
+        "author": "Dvortygirl（Commons 推定作者）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "of",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_to",
+      "group": "common_word",
+      "word": "to",
+      "ipaUs": "/tə/",
+      "pos": "prep.",
+      "meaningZh": "到；向（介词/不定式标记，弱读）",
+      "meaningEn": "preposition or infinitive marker, weak form",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/to",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：tuː / tu；与本条 ipaUs 不同，未采用；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/to",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /tə/ 与 ipaUs 归一化后逐字符一致；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（to）：T UW1 / T IH0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-two.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，13169 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听；注意：该文件名未标注 unstressed，很可能读的是强读形式，与本文弱读标音不一定相符，审听时必须专门确认"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-two.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-two.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "to",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_for",
+      "group": "common_word",
+      "word": "for",
+      "ipaUs": "/fər/",
+      "pos": "prep.",
+      "meaningZh": "为了；给（介词，弱读）",
+      "meaningEn": "preposition meaning intended to be given to, weak form",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/for",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：fɔːr / fɔr；与本条 ipaUs 不同，未采用；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/for",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /fɚ/ 与 ipaUs 归一化后逐字符一致；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（for）：F AO1 R / F ER0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-for-unstressed.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，18084 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听；该文件文件名标注 unstressed，可作为弱读样本的重点审听候选"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-for-unstressed.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-for-unstressed.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "for",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_can_modal",
+      "group": "common_word",
+      "word": "can",
+      "ipaUs": "/kən/",
+      "pos": "modal v.",
+      "meaningZh": "能（情态动词，弱读；强调时读 /kæn/）",
+      "meaningEn": "modal verb of ability, weak form",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/can",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：kæn / kʊd；与本条 ipaUs 不同，未采用；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/can",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /kən/ 与 ipaUs 归一化后逐字符一致；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（can）：K AE1 N / K AH0 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-can.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，10003 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the word 'can'in US English」；仅登记元数据，未打包、未审听；注意：该文件名未标注 unstressed，很可能读的是强读形式，与本文弱读标音不一定相符，审听时必须专门确认"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-can.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-can.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "can",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_think",
+      "group": "common_word",
+      "word": "think",
+      "ipaUs": "/ˈθɪŋk/",
+      "pos": "v.",
+      "meaningZh": "想；认为（句首辅音 /θ/，舌尖伸齿间）",
+      "meaningEn": "to have an opinion or use the mind",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/think",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「θɪŋk」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/think",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈθɪŋk/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（think）：TH IH1 NG K；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-think.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14184 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-think.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-think.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "think",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_sink",
+      "group": "common_word",
+      "word": "sink",
+      "ipaUs": "/ˈsɪŋk/",
+      "pos": "n./v.",
+      "meaningZh": "水槽；下沉（句首辅音 /s/，舌尖不伸齿间）",
+      "meaningEn": "a basin for washing; to go down below a surface",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sink",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「sɪŋk」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sink",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈsɪŋk/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sink）：S IH1 NG K；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-sink.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15217 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-sink.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-sink.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "sink",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_thick",
+      "group": "common_word",
+      "word": "thick",
+      "ipaUs": "/ˈθɪk/",
+      "pos": "adj.",
+      "meaningZh": "厚的；浓的（/θ/）",
+      "meaningEn": "not thin; wide between two surfaces",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/thick",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「θɪk」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/thick",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /θɪk/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（thick）：TH IH1 K；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-thick.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11953 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-thick.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-thick.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "thick",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_sick",
+      "group": "common_word",
+      "word": "sick",
+      "ipaUs": "/ˈsɪk/",
+      "pos": "adj.",
+      "meaningZh": "生病的（/s/）",
+      "meaningEn": "ill, not well",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sick",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「sɪk」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sick",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈsɪk/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sick）：S IH1 K；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-sick.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11753 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-sick.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-sick.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "sick",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_three",
+      "group": "common_word",
+      "word": "three",
+      "ipaUs": "/ˈθriː/",
+      "pos": "num.",
+      "meaningZh": "三（/θr/ 组合）",
+      "meaningEn": "the number 3",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/three",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「θriː」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/three",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /θɹiː/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（three）：TH R IY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-three.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，13353 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-three.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-three.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "three",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_tree",
+      "group": "common_word",
+      "word": "tree",
+      "ipaUs": "/ˈtriː/",
+      "pos": "n.",
+      "meaningZh": "树（/tr/ 组合）",
+      "meaningEn": "a tall plant with a trunk and branches",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/tree",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「triː」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/tree",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /tɹiː/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（tree）：T R IY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-tree.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，9866 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-tree.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-tree.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "tree",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_vest",
+      "group": "common_word",
+      "word": "vest",
+      "ipaUs": "/ˈvest/",
+      "pos": "n.",
+      "meaningZh": "背心（上齿咬下唇 /v/）",
+      "meaningEn": "a sleeveless garment worn on the upper body",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/vest",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「vest」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/vest",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /vest/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（vest）：V EH1 S T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-vest.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14291 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'vest' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-vest.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-vest.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "vest",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_west",
+      "group": "common_word",
+      "word": "west",
+      "ipaUs": "/ˈwest/",
+      "pos": "n.",
+      "meaningZh": "西；西方（圆唇半元音 /w/）",
+      "meaningEn": "the direction where the sun sets",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/west",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「west」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/west",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/wɛst/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（west）：W EH1 S T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-west.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11360 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-west.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-west.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "west",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_vine",
+      "group": "common_word",
+      "word": "vine",
+      "ipaUs": "/ˈvaɪn/",
+      "pos": "n.",
+      "meaningZh": "藤；藤蔓（/v/）",
+      "meaningEn": "a plant with long stems that climbs",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/vine",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「vaɪn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/vine",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈvaɪ̯n/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（vine）：V AY1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-vine.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12489 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'vine' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-vine.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-vine.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "vine",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_wine",
+      "group": "common_word",
+      "word": "wine",
+      "ipaUs": "/ˈwaɪn/",
+      "pos": "n.",
+      "meaningZh": "葡萄酒（/w/）",
+      "meaningEn": "an alcoholic drink made from grapes",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/wine",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「waɪn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/wine",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈwaɪ̯n/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（wine）：W AY1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-wine.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11290 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-wine.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-wine.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "wine",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_light",
+      "group": "common_word",
+      "word": "light",
+      "ipaUs": "/ˈlaɪt/",
+      "pos": "n./adj.",
+      "meaningZh": "光；明亮的（词首 /l/，舌尖抵齿龈）",
+      "meaningEn": "brightness that lets us see; not heavy",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/light",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「laɪt」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/light",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /laɪt/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（light）：L AY1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-light.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12601 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-light.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-light.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "light",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_fly",
+      "group": "common_word",
+      "word": "fly",
+      "ipaUs": "/ˈflaɪ/",
+      "pos": "v.",
+      "meaningZh": "飞（/fl/ 组合，/l/）",
+      "meaningEn": "to move through the air",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/fly",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「flaɪ」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/fly",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /flaɪ/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（fly）：F L AY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-fly.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12410 字节），作者 Dvortygirl，许可 Public domain，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-fly.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-fly.ogg",
+        "author": "Dvortygirl",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "spokenForm": "fly",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_fry",
+      "group": "common_word",
+      "word": "fry",
+      "ipaUs": "/ˈfraɪ/",
+      "pos": "v.",
+      "meaningZh": "油炸；煎（/fr/ 组合，/r/）",
+      "meaningEn": "to cook in hot oil",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/fry",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「fraɪ」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/fry",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /fɹaɪ/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（fry）：F R AY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-fry.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11982 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'fry' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-fry.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-fry.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "fry",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_collect",
+      "group": "common_word",
+      "word": "collect",
+      "ipaUs": "/kəˈlekt/",
+      "pos": "v.",
+      "meaningZh": "收集（/l/）",
+      "meaningEn": "to gather things together",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/collect",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kəˈlekt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/collect",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/kəˈlɛkt/, /ˈkɑlɪkt/, /ˈkɑlɛkt/, /ˈkɒlɪkt/, /ˈkɒlɛkt/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（collect）：K AH0 L EH1 K T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-collect.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，13773 字节），作者 Neskaya，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'collect' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-collect.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-collect.ogg",
+        "author": "Neskaya",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "collect",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_correct",
+      "group": "common_word",
+      "word": "correct",
+      "ipaUs": "/kəˈrekt/",
+      "pos": "adj./v.",
+      "meaningZh": "正确的；改正（/r/）",
+      "meaningEn": "right, without mistakes; to put right",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/correct",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kəˈrekt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/correct",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /kəˈɹekt/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（correct）：K ER0 EH1 K T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-correct.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，13663 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'correct' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-correct.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-correct.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "correct",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_sin",
+      "group": "common_word",
+      "word": "sin",
+      "ipaUs": "/ˈsɪn/",
+      "pos": "n.",
+      "meaningZh": "罪；罪过（词尾 /n/）",
+      "meaningEn": "an act against religious or moral law",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sin",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「sɪn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sin",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈsɪn/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sin）：S IH1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-sin.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14238 字节），作者 unknown，许可 Public domain，描述「None」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-sin.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-sin.ogg",
+        "author": "unknown",
+        "license": "Public domain",
+        "licenseUrl": null,
+        "spokenForm": "sin",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_sing",
+      "group": "common_word",
+      "word": "sing",
+      "ipaUs": "/ˈsɪŋ/",
+      "pos": "v.",
+      "meaningZh": "唱歌（词尾 /ŋ/）",
+      "meaningEn": "to make music with the voice",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sing",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「sɪŋ」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sing",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈsɪŋ/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sing）：S IH1 NG；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-sing.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，18816 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-sing.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-sing.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "sing",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_cheap",
+      "group": "common_word",
+      "word": "cheap",
+      "ipaUs": "/ˈtʃiːp/",
+      "pos": "adj.",
+      "meaningZh": "便宜的（/tʃ/）",
+      "meaningEn": "costing little money",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/cheap",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「tʃiːp」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/cheap",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈt͡ʃiːp/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（cheap）：CH IY1 P；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-uk-cheap.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（En-uk-cheap.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_jeep",
+      "group": "common_word",
+      "word": "jeep",
+      "ipaUs": "/ˈdʒiːp/",
+      "pos": "n.",
+      "meaningZh": "吉普车（/dʒ/）",
+      "meaningEn": "a small strong car for rough ground",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/jeep",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「dʒiːp」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/jeep",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/d͡ʒiːp/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（jeep）：JH IY1 P；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-ca-jeep.oga",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（En-ca-jeep.oga, EN-AU ck1 jeep.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_sheep",
+      "group": "common_word",
+      "word": "sheep",
+      "ipaUs": "/ˈʃiːp/",
+      "pos": "n.",
+      "meaningZh": "绵羊（长元音 /iː/）",
+      "meaningEn": "a farm animal kept for wool and meat",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sheep",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ʃiːp」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sheep",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈʃiːp/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sheep）：SH IY1 P；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14393 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-sheep.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "sheep",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_ship",
+      "group": "common_word",
+      "word": "ship",
+      "ipaUs": "/ˈʃɪp/",
+      "pos": "n.",
+      "meaningZh": "船（短元音 /ɪ/）",
+      "meaningEn": "a large boat for the sea",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/ship",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ʃɪp」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/ship",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ʃɪp/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（ship）：SH IH1 P；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-ship.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，13563 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-ship.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-ship.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "ship",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_feel",
+      "group": "common_word",
+      "word": "feel",
+      "ipaUs": "/ˈfiːl/",
+      "pos": "v.",
+      "meaningZh": "感觉（/iː/）",
+      "meaningEn": "to experience an emotion or sensation",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/feel",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「fiːl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/feel",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /fiːl/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（feel）：F IY1 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-feel.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，10629 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-feel.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-feel.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "feel",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_fill",
+      "group": "common_word",
+      "word": "fill",
+      "ipaUs": "/ˈfɪl/",
+      "pos": "v.",
+      "meaningZh": "装满（/ɪ/）",
+      "meaningEn": "to make something full",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/fill",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「fɪl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/fill",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /fɪl/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（fill）：F IH1 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-fill.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11159 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'fill' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-fill.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-fill.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "fill",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_bad",
+      "group": "common_word",
+      "word": "bad",
+      "ipaUs": "/ˈbæd/",
+      "pos": "adj.",
+      "meaningZh": "坏的（/æ/，口型扁大）",
+      "meaningEn": "not good; of low quality",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/bad",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「bæd」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/bad",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /bæd/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（bad）：B AE1 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-bad.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，9314 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the word 'bad'in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-bad.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-bad.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "bad",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_bed",
+      "group": "common_word",
+      "word": "bed",
+      "ipaUs": "/ˈbed/",
+      "pos": "n.",
+      "meaningZh": "床（/e/，口型较小）",
+      "meaningEn": "furniture you sleep on",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/bed",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「bed」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/bed",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /bed/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（bed）：B EH1 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15441 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-bed.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "bed",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_man",
+      "group": "common_word",
+      "word": "man",
+      "ipaUs": "/ˈmæn/",
+      "pos": "n.",
+      "meaningZh": "男人（/æ/）",
+      "meaningEn": "an adult male person",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/man",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「mæn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/man",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈmæn/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（man）：M AE1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-man.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14154 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-man.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-man.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "man",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_men",
+      "group": "common_word",
+      "word": "men",
+      "ipaUs": "/ˈmen/",
+      "pos": "n.",
+      "meaningZh": "男人们（/e/，men 的复数）",
+      "meaningEn": "plural of man",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/men",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「men」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/men",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/mɛn/, /mɪn/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（men）：M EH1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-men.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15870 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-men.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-men.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "men",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_cut",
+      "group": "common_word",
+      "word": "cut",
+      "ipaUs": "/ˈkʌt/",
+      "pos": "v.",
+      "meaningZh": "切；剪（/ʌ/，短而松）",
+      "meaningEn": "to divide something with a knife",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/cut",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kʌt」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/cut",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /kʌt/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（cut）：K AH1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-cut.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，10730 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-cut.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-cut.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "cut",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_cot",
+      "group": "common_word",
+      "word": "cot",
+      "ipaUs": "/ˈkɑːt/",
+      "pos": "n.",
+      "meaningZh": "小床；行军床（/ɑː/，口张开）",
+      "meaningEn": "a small bed for a baby or a camp bed",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/cot",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kɑːt」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/cot",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /kɒt/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（cot）：K AA1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-cot.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，8290 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the word 'cot' in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-cot.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-cot.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "cot",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_cup",
+      "group": "common_word",
+      "word": "cup",
+      "ipaUs": "/ˈkʌp/",
+      "pos": "n.",
+      "meaningZh": "杯子（/ʌ/）",
+      "meaningEn": "a small round container for drinking",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/cup",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kʌp」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/cup",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈkʌp/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（cup）：K AH1 P；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-cup.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15602 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-cup.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-cup.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "cup",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_cop",
+      "group": "common_word",
+      "word": "cop",
+      "ipaUs": "/ˈkɑːp/",
+      "pos": "n.",
+      "meaningZh": "警察（口语）（/ɑː/）",
+      "meaningEn": "informal word for a police officer",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/cop",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kɑːp」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/cop",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /kɒp/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（cop）：K AA1 P；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-au-cop.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（En-au-cop.ogg, LL-Q1860 (eng)-Kavunczyk-Cop.wav, LL-Q1860 (eng)-Vealhurl-cop.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_full",
+      "group": "common_word",
+      "word": "full",
+      "ipaUs": "/ˈfʊl/",
+      "pos": "adj.",
+      "meaningZh": "满的（短元音 /ʊ/）",
+      "meaningEn": "holding as much as possible",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/full",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「fʊl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/full",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /fʊl/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（full）：F UH1 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-full.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15575 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-full.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-full.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "full",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_fool",
+      "group": "common_word",
+      "word": "fool",
+      "ipaUs": "/ˈfuːl/",
+      "pos": "n.",
+      "meaningZh": "傻瓜（长元音 /uː/）",
+      "meaningEn": "a person who behaves stupidly",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/fool",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「fuːl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/fool",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /fuːl/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（fool）：F UW1 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-fool.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Vealhurl-fool.wav, LL-Q1860 (eng)-Nattes à chat-fool.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_pull",
+      "group": "common_word",
+      "word": "pull",
+      "ipaUs": "/ˈpʊl/",
+      "pos": "v.",
+      "meaningZh": "拉（/ʊ/）",
+      "meaningEn": "to move something towards you",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/pull",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「pʊl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/pull",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /pʊl/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（pull）：P UH1 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-pull.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11667 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-pull.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-pull.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "pull",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "cw_pool",
+      "group": "common_word",
+      "word": "pool",
+      "ipaUs": "/ˈpuːl/",
+      "pos": "n.",
+      "meaningZh": "水池；泳池（/uː/）",
+      "meaningEn": "an area of water for swimming",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/pool",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「puːl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/pool",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /puːl/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（pool）：P UW1 L；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-pool.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Vealhurl-pool.wav, LL-Q7976 (mis)-Le Rêveur0316-pool.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "het_read_present",
+      "group": "heteronym_reading",
+      "word": "read",
+      "ipaUs": "/ˈriːd/",
+      "pos": "v.",
+      "meaningZh": "读；阅读（原形/现在时）",
+      "meaningEn": "to look at words and understand them (base form)",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/read",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「riːd」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/read",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ɹiːd/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（read）：R EH1 D / R IY1 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-read.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-read.ogg, en-us-red.ogg, En-uk-to read.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中说的是经常性、习惯性的动作"
+    },
+    {
+      "id": "het_read_past",
+      "group": "heteronym_reading",
+      "word": "read",
+      "ipaUs": "/ˈred/",
+      "pos": "v.",
+      "meaningZh": "读过（过去式/过去分词）",
+      "meaningEn": "past tense and past participle of read",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/read",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「red」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/read",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ɹed/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（read）：R EH1 D / R IY1 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-read.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-read.ogg, en-us-red.ogg, En-uk-to read.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中说的是已经发生完的事（过去时或完成时）"
+    },
+    {
+      "id": "het_lead_verb",
+      "group": "heteronym_reading",
+      "word": "lead",
+      "ipaUs": "/ˈliːd/",
+      "pos": "v.",
+      "meaningZh": "带领；引导；通向",
+      "meaningEn": "to guide or be in front of",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/lead",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「liːd」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/lead",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈliːd/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（lead）：L EH1 D / L IY1 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-lead-metal.oga",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：En-us-lead-metal.oga, En-us-lead-guide.oga, LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-lead.wav"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面常跟人、队伍或方向"
+    },
+    {
+      "id": "het_lead_metal",
+      "group": "heteronym_reading",
+      "word": "lead",
+      "ipaUs": "/ˈled/",
+      "pos": "n.",
+      "meaningZh": "铅（一种金属）",
+      "meaningEn": "a heavy soft grey metal",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/lead",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「led」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/lead",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /led/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（lead）：L EH1 D / L IY1 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-lead-metal.oga",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：En-us-lead-metal.oga, En-us-lead-guide.oga, LL-Q1860 (eng)-Naomi Persephone Amethyst (NaomiAmethyst)-lead.wav"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词，指一种不可数的材料"
+    },
+    {
+      "id": "het_present_noun",
+      "group": "heteronym_reading",
+      "word": "present",
+      "ipaUs": "/ˈprezənt/",
+      "pos": "n./adj.",
+      "meaningZh": "礼物；现在的；出席的",
+      "meaningEn": "a gift; existing now; being somewhere",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/present",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈprez.ənt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/present",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈpɹez.ənt/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（present）：P R EH1 Z AH0 N T / P R IY0 Z EH1 N T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-present-adjective.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-present-adjective.ogg, en-us-present-verb1.ogg, en-us-present-verb2.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词或形容词，前面常有 a/the"
+    },
+    {
+      "id": "het_present_verb",
+      "group": "heteronym_reading",
+      "word": "present",
+      "ipaUs": "/prɪˈzent/",
+      "pos": "v.",
+      "meaningZh": "呈现；赠送；颁发",
+      "meaningEn": "to give or show something formally",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/present",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「prɪˈzent」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/present",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /pɹɪˈzent/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（present）：P R EH1 Z AH0 N T / P R IY0 Z EH1 N T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-present-adjective.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-present-adjective.ogg, en-us-present-verb1.ogg, en-us-present-verb2.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面跟宾语，或跟 to 引出对象"
+    },
+    {
+      "id": "het_wind_noun",
+      "group": "heteronym_reading",
+      "word": "wind",
+      "ipaUs": "/ˈwɪnd/",
+      "pos": "n.",
+      "meaningZh": "风",
+      "meaningEn": "air that moves naturally",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/wind",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「wɪnd」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/wind",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /wɪnd/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（wind）：W AY1 N D / W IH1 N D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-wind-air.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：En-us-wind-air.ogg, en-us-wind-turn.ogg, En-uk-wind.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词，常与 cold 或 strong 这类词连用"
+    },
+    {
+      "id": "het_wind_verb",
+      "group": "heteronym_reading",
+      "word": "wind",
+      "ipaUs": "/ˈwaɪnd/",
+      "pos": "v.",
+      "meaningZh": "缠绕；上（发条）；（道路）蜿蜒",
+      "meaningEn": "to turn around something; to turn a key to make a machine work",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/wind",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「waɪnd」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/wind",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /waɪnd/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（wind）：W AY1 N D / W IH1 N D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-wind-air.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：En-us-wind-air.ogg, en-us-wind-turn.ogg, En-uk-wind.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面常跟 up 或 around"
+    },
+    {
+      "id": "het_tear_noun",
+      "group": "heteronym_reading",
+      "word": "tear",
+      "ipaUs": "/ˈtɪr/",
+      "pos": "n.",
+      "meaningZh": "眼泪",
+      "meaningEn": "a drop of water from the eye",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/tear",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「tɪr」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/tear",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/tɛə/, /tɛː/, /tɛɹ/, /teː/, /tiə/, /teə/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（tear）：T EH1 R / T IH1 R；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-tear-verb.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：En-us-tear-verb.ogg, En-us-tear-noun.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词，出现在与哭泣、情绪有关的场景里"
+    },
+    {
+      "id": "het_tear_verb",
+      "group": "heteronym_reading",
+      "word": "tear",
+      "ipaUs": "/ˈter/",
+      "pos": "v.",
+      "meaningZh": "撕；撕裂",
+      "meaningEn": "to pull paper or cloth into pieces",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/tear",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ter」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/tear",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /teɹ/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（tear）：T EH1 R / T IH1 R；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-tear-verb.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：En-us-tear-verb.ogg, En-us-tear-noun.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面常跟 up 或 into pieces"
+    },
+    {
+      "id": "het_record_noun",
+      "group": "heteronym_reading",
+      "word": "record",
+      "ipaUs": "/ˈrekərd/",
+      "pos": "n.",
+      "meaningZh": "记录；纪录；唱片",
+      "meaningEn": "written information kept about something; a music disc",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/record",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈrek.ɚd」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/record",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈɹɛk.ɔːd/, /ˈɹɛk.ɚd/, /ˈɹɛk.oɹd/, /ɹɪˈkɔːd/, /ɹə-/, /ɹəˈkoɹd/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（record）：R AH0 K AO1 R D / R EH1 K ER0 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-record-noun.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-record-noun.ogg, en-us-record-verb.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词，前面常有 a/the"
+    },
+    {
+      "id": "het_record_verb",
+      "group": "heteronym_reading",
+      "word": "record",
+      "ipaUs": "/rɪˈkɔːrd/",
+      "pos": "v.",
+      "meaningZh": "记录；录制（音、像）",
+      "meaningEn": "to write down or store sound and pictures",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/record",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「rɪˈkɔːrd」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/record",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈɹɛk.ɔːd/, /ˈɹɛk.ɚd/, /ˈɹɛk.oɹd/, /ɹɪˈkɔːd/, /ɹə-/, /ɹəˈkoɹd/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（record）：R AH0 K AO1 R D / R EH1 K ER0 D；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-record-noun.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-record-noun.ogg, en-us-record-verb.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面跟宾语或跟 to 引出对象"
+    },
+    {
+      "id": "het_close_verb",
+      "group": "heteronym_reading",
+      "word": "close",
+      "ipaUs": "/ˈkloʊz/",
+      "pos": "v.",
+      "meaningZh": "关闭；合上",
+      "meaningEn": "to shut something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/close",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kloʊz」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/close",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈkləʊz/, /ˈklɵʊ̯z/, /ˈkloʊ̯z/, /ˈklɔʊ̯z/, /kləʊs/, /kloʊs/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（close）：K L OW1 S / K L OW1 Z；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-close-verb.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-close-verb.ogg, en-us-close-adj.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面跟 the door、the shop 这类宾语"
+    },
+    {
+      "id": "het_close_adj",
+      "group": "heteronym_reading",
+      "word": "close",
+      "ipaUs": "/ˈkloʊs/",
+      "pos": "adj.",
+      "meaningZh": "近的；亲密的",
+      "meaningEn": "near in space, time or relationship",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/close",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「kloʊs」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/close",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /kloʊs/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（close）：K L OW1 S / K L OW1 Z；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-close-verb.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-close-verb.ogg, en-us-close-adj.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是形容词，前面常有 very 或 so"
+    },
+    {
+      "id": "het_live_verb",
+      "group": "heteronym_reading",
+      "word": "live",
+      "ipaUs": "/ˈlɪv/",
+      "pos": "v.",
+      "meaningZh": "居住；生活",
+      "meaningEn": "to have your home somewhere; to be alive",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/live",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「lɪv」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/live",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈlɪv/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（live）：L AY1 V / L IH1 V；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-live-verb.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-live-verb.ogg, en-us-live-adj.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面常跟 in 或 with"
+    },
+    {
+      "id": "het_live_adj",
+      "group": "heteronym_reading",
+      "word": "live",
+      "ipaUs": "/ˈlaɪv/",
+      "pos": "adj./adv.",
+      "meaningZh": "现场的；实时播出的",
+      "meaningEn": "performed or broadcast as it happens",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/live",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「laɪv」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/live",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈlɪv/, /ˈlaɪ̯v/, /ˈlaːv/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（live）：L AY1 V / L IH1 V；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-live-verb.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-live-verb.ogg, en-us-live-adj.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是形容词，常与 broadcast、music、show 连用"
+    },
+    {
+      "id": "het_minute_noun",
+      "group": "heteronym_reading",
+      "word": "minute",
+      "ipaUs": "/ˈmɪnɪt/",
+      "pos": "n.",
+      "meaningZh": "分钟；一会儿",
+      "meaningEn": "a period of sixty seconds",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/minute",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈmɪn.ɪt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/minute",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈmɪnɪt/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（minute）：M IH1 N AH0 T / M AY0 N UW1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-minute-noun.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-minute-noun.ogg, en-us-minute-adjective.ogg, en-uk-a minute.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词，前面常跟数字"
+    },
+    {
+      "id": "het_minute_adj",
+      "group": "heteronym_reading",
+      "word": "minute",
+      "ipaUs": "/maɪˈnuːt/",
+      "pos": "adj.",
+      "meaningZh": "微小的；细微的",
+      "meaningEn": "extremely small",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/minute",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「maɪˈnuːt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/minute",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈmɪnɪt/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（minute）：M IH1 N AH0 T / M AY0 N UW1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-minute-noun.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-minute-noun.ogg, en-us-minute-adjective.ogg, en-uk-a minute.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是形容词，前面常有 a 或 very"
+    },
+    {
+      "id": "het_object_noun",
+      "group": "heteronym_reading",
+      "word": "object",
+      "ipaUs": "/ˈɑːbdʒekt/",
+      "pos": "n.",
+      "meaningZh": "物体；宾语；反对的对象",
+      "meaningEn": "a thing you can see or touch; a noun after a verb",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/object",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈɑːb.dʒekt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/object",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈɒb.d͡ʒɛkt/, /ˈɑb.d͡ʒɛkt/, /əbˈd͡ʒɛkt/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（object）：AA1 B JH EH0 K T / AH0 B JH EH1 K T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-object-noun.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-object-noun.ogg, en-us-object-verb.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是名词，前面常有 a/the，可以作主语"
+    },
+    {
+      "id": "het_object_verb",
+      "group": "heteronym_reading",
+      "word": "object",
+      "ipaUs": "/əbˈdʒekt/",
+      "pos": "v.",
+      "meaningZh": "反对；不赞成",
+      "meaningEn": "to say that you disagree with something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/object",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「əbˈdʒekt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/object",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈɒb.d͡ʒɛkt/, /ˈɑb.d͡ʒɛkt/, /əbˈd͡ʒɛkt/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（object）：AA1 B JH EH0 K T / AH0 B JH EH1 K T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-object-noun.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "同一拼写有两种读音（异音同形词），文件名无法判定对应哪一条读音，故本条不下发 audio，候选文件留待人工审听后分配：en-us-object-noun.ogg, en-us-object-verb.ogg"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "语境提示：句中是动词，后面常跟介词 to"
+    },
+    {
+      "id": "ph_thank_you",
+      "group": "phrase",
+      "word": "thank you",
+      "ipaUs": "/ˈθæŋk juː/",
+      "pos": "phrase",
+      "meaningZh": "谢谢（第二个词轻读）",
+      "meaningEn": "a polite expression of thanks",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/thank-you",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈθæŋk ˌjuː」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/thank_you",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈθæŋk ˌju/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 thank you 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-thank_you_1.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，19866 字节），作者 Mx. Granger，许可 CC0，描述「American English pronunciation of \"thank you\" by a male speaker.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-thank you 1.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-thank_you_1.ogg",
+        "author": "Mx. Granger",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "spokenForm": "thank you",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，重音落在第一个词"
+    },
+    {
+      "id": "ph_at_all",
+      "group": "phrase",
+      "word": "at all",
+      "ipaUs": "/ət ˈɑːl/",
+      "pos": "phrase",
+      "meaningZh": "根本；一点儿（at 弱读为 /ət/）",
+      "meaningEn": "used to emphasize a negative or a question",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/at-all",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˌət ˈɑːl」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/at_all",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 at all 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-at_all.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，21996 字节），作者 Steve Shives，许可 CC0，描述「Recording of an American man pronouncing the expression ‘at all’.」；仅登记元数据，未打包、未审听；注意：该文件名未标注 unstressed，很可能读的是强读形式，与本文弱读标音不一定相符，审听时必须专门确认"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-at all.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-at_all.ogg",
+        "author": "Steve Shives",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "spokenForm": "at all",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，第一个词弱读"
+    },
+    {
+      "id": "ph_good_morning",
+      "group": "phrase",
+      "word": "good morning",
+      "ipaUs": "/ˌɡʊd ˈmɔːrnɪŋ/",
+      "pos": "phrase",
+      "meaningZh": "早上好",
+      "meaningEn": "a greeting used in the morning",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/good-morning",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˌɡʊd ˈmɔːr.nɪŋ」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/good_morning",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˌɡʊd ˈmɔɹnɪŋ/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 good morning 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-good_morning.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，9910 字节），作者 Dvortygirl（Commons 推定作者），许可 CC BY-SA 3.0，描述「None」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-good morning.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-good_morning.ogg",
+        "author": "Dvortygirl（Commons 推定作者）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "good morning",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，重音在第二个词"
+    },
+    {
+      "id": "ph_look_after",
+      "group": "phrase",
+      "word": "look after",
+      "ipaUs": "/ˈlʊk ˌæftər/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "照顾；照看",
+      "meaningEn": "to take care of someone or something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/look-after",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：lʊk；与本条 ipaUs 不同，未采用；各成分词条 US 转写：look /lʊk/，after /ˈæftər/（整短语转写系按连读/重音规则拼合，未逐字核验）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/look_after",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 look after 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-au-look_after.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（En-au-look after.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "unverified",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词"
+    },
+    {
+      "id": "ph_pick_up",
+      "group": "phrase",
+      "word": "pick up",
+      "ipaUs": "/ˈpɪk ʌp/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "拿起；接（人）",
+      "meaningEn": "to lift something; to collect someone",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/pick-up",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：pɪk；与本条 ipaUs 不同，未采用；各成分词条 US 转写：pick /pɪk/，up /ʌp/（整短语转写系按连读/重音规则拼合，未逐字核验）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/pick_up",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 pick up 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Flame,_not_lame-pick_up.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Flame, not lame-pick up.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "unverified",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词"
+    },
+    {
+      "id": "ph_hold_on",
+      "group": "phrase",
+      "word": "hold on",
+      "ipaUs": "/ˌhoʊld ˈɑːn/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "等一下；抓紧",
+      "meaningEn": "to wait; to keep holding something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/hold-on",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：hoʊld / held；与本条 ipaUs 不同，未采用；各成分词条 US 转写：hold /hoʊld/，on /ɑːn/（整短语转写系按连读/重音规则拼合，未逐字核验）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/hold_on",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 hold on 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-au-hold_on.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（en-au-hold on.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "unverified",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词"
+    },
+    {
+      "id": "ph_turn_on",
+      "group": "phrase",
+      "word": "turn on",
+      "ipaUs": "/ˈtɜːrn ɑːn/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "打开（电器）",
+      "meaningEn": "to switch a device on",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/turn-on",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：tɝːn / tɜrn；与本条 ipaUs 不同，未采用；各成分词条 US 转写：turn /tɜːrn/，on /ɑːn/（整短语转写系按连读/重音规则拼合，未逐字核验）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/turn_on",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 turn on 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-au-turn_on.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（En-au-turn on.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "unverified",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词"
+    },
+    {
+      "id": "ph_come_in",
+      "group": "phrase",
+      "word": "come in",
+      "ipaUs": "/ˈkʌm ɪn/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "进来",
+      "meaningEn": "to enter a room or building",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/come-in",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：kʌm / keɪm；与本条 ipaUs 不同，未采用；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/come_in",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /ˌkʌm ˈɪn/ 音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 come in 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-come_in.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Vealhurl-come in.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词"
+    },
+    {
+      "id": "ph_find_out",
+      "group": "phrase",
+      "word": "find out",
+      "ipaUs": "/ˌfaɪnd ˈaʊt/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "查明；弄清",
+      "meaningEn": "to discover a fact",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/find-out",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200），但该页美式转写为：faɪnd / fɑɪnd / fɑʊnd；与本条 ipaUs 不同，未采用；各成分词条 US 转写：find /faɪnd/，out /aʊt/（整短语转写系按连读/重音规则拼合，未逐字核验）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/find_out",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 find out 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-au-find_out.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（en-au-find out.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "unverified",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词"
+    },
+    {
+      "id": "ph_wanna",
+      "group": "phrase",
+      "word": "wanna",
+      "ipaUs": "/ˈwɑːnə/",
+      "pos": "phrase (informal)",
+      "meaningZh": "想要（want to 的口语连读形式）",
+      "meaningEn": "informal written form of want to",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/wanna",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈwɑː.nə」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/wanna",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈwɑ.nə/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（wanna）：W AA1 N AH0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-wanna.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，9269 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-wanna.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-wanna.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "wanna",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：单个词，非正式口语"
+    },
+    {
+      "id": "ph_how_are_you",
+      "group": "phrase",
+      "word": "how are you",
+      "ipaUs": "/haʊ ˈɑːr juː/",
+      "pos": "phrase",
+      "meaningZh": "你好吗（口语问候，are 在语流中常弱读）",
+      "meaningEn": "a greeting asking about someone's health",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/how-are-you",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200）但无美式转写块，未核验；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/how_are_you",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /haʊ ˈɑɹ ju/ 音段与重音一致，仅长音符号 ː 标注不同；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 how are you 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-how_are_you.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，16261 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听；注意：该文件名未标注 unstressed，很可能读的是强读形式，与本文弱读标音不一定相符，审听时必须专门确认"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-how_are_you.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-how_are_you.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "how are you",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句三词，中间词弱读"
+    },
+    {
+      "id": "ph_piece_of_cake",
+      "group": "phrase",
+      "word": "piece of cake",
+      "ipaUs": "/ˌpiːs əv ˈkeɪk/",
+      "pos": "phrase (idiom)",
+      "meaningZh": "小菜一碟；很容易的事",
+      "meaningEn": "something very easy to do",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/piece-of-cake",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200）但无美式转写块，未核验；各成分词条 US 转写：piece /piːs/，of /əv/，cake /keɪk/（整短语转写系按连读/重音规则拼合，未逐字核验）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/piece_of_cake",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈpiːsə(v)ˈkeɪk/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 piece of cake 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-piece_of_cake.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14769 字节），作者 Dvortygirl（Commons 推定作者），许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English, recorded by Dvortygirl, 29 August 2005」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "unverified",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-piece of cake.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-piece_of_cake.ogg",
+        "author": "Dvortygirl（Commons 推定作者）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "piece of cake",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句三词，of 弱读"
+    },
+    {
+      "id": "ph_get_up",
+      "group": "phrase",
+      "word": "get up",
+      "ipaUs": "/ˈɡet̬ ʌp/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "起床；站起来",
+      "meaningEn": "to get out of bed; to stand up",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/get-up",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈɡet̬.ʌp」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/get_up",
+          "checkedOn": "2026-11-24",
+          "note": "页面可达（HTTP 200）但未抽出英语 IPA 模板"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 get up 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:EN-AU_ck1_get_up.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（EN-AU ck1 get up.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，重音在第一个词"
+    },
+    {
+      "id": "ph_put_on",
+      "group": "phrase",
+      "word": "put on",
+      "ipaUs": "/ˈpʊt ɑːn/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "穿上；戴上",
+      "meaningEn": "to dress yourself in something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/put-on",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈpʊt.ɑːn」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/put_on",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˌpʊt ˈɒn/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 put on 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-uk-to_put_on.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（En-uk-to put on.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，重音在第一个词"
+    },
+    {
+      "id": "ph_set_up",
+      "group": "phrase",
+      "word": "set up",
+      "ipaUs": "/ˈset̬ ʌp/",
+      "pos": "phrase (phrasal v.)",
+      "meaningZh": "建立；设置",
+      "meaningEn": "to arrange or establish something",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/set-up",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈset̬.ʌp」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/set_up",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˌsɛt ˈʌp/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 set up 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-set_up.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Vealhurl-set up.wav），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，重音在第一个词"
+    },
+    {
+      "id": "ph_all_right",
+      "group": "phrase",
+      "word": "all right",
+      "ipaUs": "/ˌɑːl ˈraɪt/",
+      "pos": "phrase",
+      "meaningZh": "没事；还好；行",
+      "meaningEn": "good enough; safe and well",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/all-right",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˌɑːl ˈraɪt」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/all_right",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˌɑlˈɹaɪt/，音段与重音一致，仅长音符号 ː 标注不同"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 all right 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-all_right1.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，8938 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the word 'all right' (ambivalent) in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-all_right1.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-all_right1.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "all right",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，重音在第二个词"
+    },
+    {
+      "id": "ph_of_course",
+      "group": "phrase",
+      "word": "of course",
+      "ipaUs": "/əv ˈkɔːrs/",
+      "pos": "phrase",
+      "meaningZh": "当然",
+      "meaningEn": "used to say yes or that something is obvious",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/of-course",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 页面可达（HTTP 200）但无美式转写块，未核验；本条 ipaUs 最终依据 Wiktionary 英条目核对通过（见下条 sourceRef）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/of_course",
+          "checkedOn": "2026-11-24",
+          "note": "英条目转写 /əv ˈkɔɹs/ 音段与重音一致，仅长音符号 ː 标注不同；本条 ipaUs 由此核对通过"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "CMUdict 中无 of course 单条（短语或未收录），未用于核验"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-of_course.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，10477 字节），作者 Scriptur，许可 CC0，描述「Pronunciation of the term in US English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-of course.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-of_course.ogg",
+        "author": "Scriptur",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "spokenForm": "of course",
+        "audioAudited": false
+      },
+      "homophoneGroup": null,
+      "disambiguationHintZh": "收听卡：整句两词，of 弱读"
+    },
+    {
+      "id": "hph_flower",
+      "group": "homophone",
+      "word": "flower",
+      "ipaUs": "/ˈflaʊər/",
+      "pos": "n.",
+      "meaningZh": "花",
+      "meaningEn": "the coloured part of a plant",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/flower",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈflaʊ.ɚ」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/flower",
+          "checkedOn": "2026-11-24",
+          "note": "英条目 IPA 模板：/ˈflaʊ̯.ə/, /ˈflawə/, /ˈfluː.ɐ/, /ˈflæɔ.ə/, /ˈflæʊ.ə/, /ˈflaː.ə/（写法与本条不同，未采用）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（flower）：F L AW1 ER0；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-flower.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，14282 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-flower.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-flower.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "flower",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_flower_flour",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_flour",
+      "group": "homophone",
+      "word": "flour",
+      "ipaUs": "/ˈflaʊər/",
+      "pos": "n.",
+      "meaningZh": "面粉",
+      "meaningEn": "powder made from grain, used for baking",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/flour",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「ˈflaʊ.ɚ」与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/flour",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈflaʊ.ɚ/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（flour）：F L AW1 ER0 / F L AW1 R；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-flour.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12010 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'flour' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-flour.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-flour.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "flour",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_flower_flour",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_pair",
+      "group": "homophone",
+      "word": "pair",
+      "ipaUs": "/ˈper/",
+      "pos": "n.",
+      "meaningZh": "一对；一双",
+      "meaningEn": "two things that go together",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/pair",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「per」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/pair",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /peɹ/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（pair）：P EH1 R；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-pair.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12180 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'pair' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-pair.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-pair.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "pair",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_pair_pear_pare",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_pear",
+      "group": "homophone",
+      "word": "pear",
+      "ipaUs": "/ˈper/",
+      "pos": "n.",
+      "meaningZh": "梨",
+      "meaningEn": "a sweet juicy fruit with a round base",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/pear",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「per」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/pear",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈpeɹ/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（pear）：P EH1 R；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-pear.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，9858 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-pear.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-pear.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "pear",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_pair_pear_pare",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_pare",
+      "group": "homophone",
+      "word": "pare",
+      "ipaUs": "/ˈper/",
+      "pos": "v.",
+      "meaningZh": "削（皮）；削减",
+      "meaningEn": "to cut away the skin of fruit; to reduce",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/pare",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「per」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/pare",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ˈpeɹ/，与 ipaUs 归一化后逐字符一致"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（pare）：P EH1 R；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-pare.wav",
+          "checkedOn": "2026-11-24",
+          "note": "Wiktionary 只链接到非美式录音（LL-Q1860 (eng)-Vealhurl-pare.wav, en-au-pair.ogg），与本矩阵 en-US 要求不符，未采用"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": null,
+      "homophoneGroup": "hom_pair_pear_pare",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_right",
+      "group": "homophone",
+      "word": "right",
+      "ipaUs": "/ˈraɪt/",
+      "pos": "adj./n./adv.",
+      "meaningZh": "右边的；正确的；权利",
+      "meaningEn": "correct; the opposite of left; a moral or legal claim",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/right",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「raɪt」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/right",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ɹaɪt/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（right）：R AY1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-right.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11549 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-right.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-right.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "right",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_right_write_rite",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_write",
+      "group": "homophone",
+      "word": "write",
+      "ipaUs": "/ˈraɪt/",
+      "pos": "v.",
+      "meaningZh": "写；书写",
+      "meaningEn": "to make letters or words on a surface",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/write",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「raɪt」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/write",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ɹaɪt/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（write）：R AY1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-write.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，15642 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-write.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-write.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "write",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_right_write_rite",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_rite",
+      "group": "homophone",
+      "word": "rite",
+      "ipaUs": "/ˈraɪt/",
+      "pos": "n.",
+      "meaningZh": "仪式；典礼",
+      "meaningEn": "a formal religious ceremony",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/rite",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「raɪt」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/rite",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /ɹaɪt/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（rite）：R AY1 T；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-rite.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12547 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Audio pronunciation of the term 'rite' in United States English.」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-rite.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-rite.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "rite",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_right_write_rite",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_sea",
+      "group": "homophone",
+      "word": "sea",
+      "ipaUs": "/ˈsiː/",
+      "pos": "n.",
+      "meaningZh": "海；大海",
+      "meaningEn": "the large area of salt water on Earth",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sea",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「siː」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sea",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /siː/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sea）：S IY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-sea.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，11542 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-sea.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-sea.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "sea",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_sea_see",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_see",
+      "group": "homophone",
+      "word": "see",
+      "ipaUs": "/ˈsiː/",
+      "pos": "v.",
+      "meaningZh": "看见；明白",
+      "meaningEn": "to notice with your eyes; to understand",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/see",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「siː」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/see",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /siː/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（see）：S IY1；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:En-us-see.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，12442 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "En-us-see.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:En-us-see.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "see",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_sea_see",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_son",
+      "group": "homophone",
+      "word": "son",
+      "ipaUs": "/ˈsʌn/",
+      "pos": "n.",
+      "meaningZh": "儿子",
+      "meaningEn": "a male child of a parent",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/son",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「sʌn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/son",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /sʌn/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（son）：S AH1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-son.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，10612 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-son.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-son.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "son",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_son_sun",
+      "disambiguationHintZh": null
+    },
+    {
+      "id": "hph_sun",
+      "group": "homophone",
+      "word": "sun",
+      "ipaUs": "/ˈsʌn/",
+      "pos": "n.",
+      "meaningZh": "太阳",
+      "meaningEn": "the star that gives Earth light and heat",
+      "sourceRefs": [
+        {
+          "type": "cambridge",
+          "url": "https://dictionary.cambridge.org/dictionary/english/sun",
+          "checkedOn": "2026-11-24",
+          "note": "Cambridge 美式页 US 转写「sʌn」音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "wiktionary",
+          "url": "https://en.wiktionary.org/wiki/sun",
+          "checkedOn": "2026-11-24",
+          "note": "英条目亦列出 /sʌn/，音段完全一致，仅重音符标注不同（重音符按本条实际读音取舍）"
+        },
+        {
+          "type": "cmudict",
+          "url": "https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict",
+          "checkedOn": "2026-11-24",
+          "note": "ARPAbet 辅助对照（sun）：S AH1 N；仅作音素/重音交叉参考，不作为 IPA 权威"
+        },
+        {
+          "type": "commons",
+          "url": "https://commons.wikimedia.org/wiki/File:en-us-son.ogg",
+          "checkedOn": "2026-11-24",
+          "note": "en-US 文件存在（application/ogg，10612 字节），作者 Dvortygirl，许可 CC BY-SA 3.0，描述「Pronunciation of the term in US English」；仅登记元数据，未打包、未审听"
+        }
+      ],
+      "verificationStatus": "source_checked",
+      "audio": {
+        "origin": "commons",
+        "fileName": "en-us-son.ogg",
+        "pageUrl": "https://commons.wikimedia.org/wiki/File:en-us-son.ogg",
+        "author": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "spokenForm": "sun",
+        "audioAudited": false
+      },
+      "homophoneGroup": "hom_son_sun",
+      "disambiguationHintZh": null
+    }
+  ]
+}
