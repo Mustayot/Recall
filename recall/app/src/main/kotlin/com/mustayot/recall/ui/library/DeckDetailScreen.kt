@@ -147,7 +147,6 @@ fun DeckDetailContent(
         ) {
             item(key = "head") {
                 PageHead(
-                    eyebrow = "COLLECTION",
                     title = state.deckName.ifBlank { "词库" },
                     subtitle = "${state.senseCount} 个词义 · ${state.dueCount} 张待复习",
                 )

@@ -162,7 +162,7 @@ class StudyViewModel(private val container: AppContainer) : ViewModel() {
                 withContext(Dispatchers.IO) {
                     val session: SessionStart? = when {
                         mode != StudyMode.FORMAL -> container.study.startPracticeSession(mode, deckIds)
-                        resume -> container.study.resumeSession() ?: container.study.startSession(mode, deckIds)
+                        resume -> container.study.resumeSession(deckIds) ?: container.study.startSession(mode, deckIds)
                         else -> container.study.startSession(mode, deckIds)
                     }
                     session

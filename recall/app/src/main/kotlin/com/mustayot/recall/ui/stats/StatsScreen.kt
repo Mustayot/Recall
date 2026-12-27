@@ -1,5 +1,6 @@
 package com.mustayot.recall.ui.stats
 
+import com.mustayot.recall.ui.components.RecallMotif
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -97,9 +98,8 @@ fun StatsContent(state: StatsUiState, onRefresh: () -> Unit) {
     ) {
         item(key = "head") {
             PageHead(
-                eyebrow = "INSIGHTS",
-                title = "你的积累",
-                subtitle = "学习行为统计，不等同于英语能力。",
+                motif = RecallMotif.STATS,
+                title = "学习统计",
             )
         }
 
@@ -261,12 +261,6 @@ fun StatsContent(state: StatsUiState, onRefresh: () -> Unit) {
                     }
                 }
 
-                item(key = "footNote") {
-                    NoticePanel(
-                        text = "正确率只统计正式有效评分（撤销记录与自由练习不计），" +
-                            "没有任何评分时显示「暂无数据」而不是 0%。",
-                    )
-                }
             }
         }
     }

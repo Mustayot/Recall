@@ -1,5 +1,6 @@
 package com.mustayot.recall.ui.settings
 
+import com.mustayot.recall.ui.components.RecallMotif
 import android.content.Context
 import android.content.Intent
 import android.os.Process
@@ -175,8 +176,7 @@ fun SettingsScreen(
     if (backup.needsRestart) {
         ConfirmDialog(
             title = "恢复完成，必须重启应用",
-            message = "${backup.outcome?.detail ?: ""}\n\n" +
-                "数据库文件已经换成备份里的内容，进程内还留着旧实例，必须重启应用才能看到恢复后的数据。",
+            message = backup.outcome?.detail ?: "重启后即可继续学习。",
             confirmLabel = "立即重启",
             dismissLabel = "稍后手动重启",
             onConfirm = {
@@ -222,9 +222,8 @@ fun SettingsOverview(
         verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
     ) {
         PageHead(
-            eyebrow = "PREFERENCES",
+            motif = RecallMotif.SETTINGS,
             title = "偏好设置",
-            subtitle = "按照自己的方式学习。",
         )
 
         state.message?.let { message ->
@@ -238,7 +237,7 @@ fun SettingsOverview(
         state.error?.let { NoticePanel(text = it) }
 
         // ---------------- 学习 ----------------
-        SectionHeader(title = "学习", supporting = "修改只影响之后的正式调度，不会批量重排已有的到期时间")
+        SectionHeader(title = "学习")
         GroupPanel {
             Column(
                 modifier = Modifier.padding(RecallDimens.spacing16),
@@ -246,7 +245,7 @@ fun SettingsOverview(
             ) {
                 SectionLabel(text = "每日新词义额度")
                 Text(
-                    text = "${state.dailyNewSenseQuota} 个/天（0–200，全局共享，不按词库乘算）",
+                    text = "${state.dailyNewSenseQuota} 个/天 · 所有词库共享",
                     color = colors.onSurface,
                     style = typography.body,
                 )
@@ -264,7 +263,7 @@ fun SettingsOverview(
             ) {
                 SectionLabel(text = "目标保留率")
                 Text(
-                    text = "%.2f（0.70–0.99，默认 0.90）".format(state.desiredRetention),
+                    text = "%.2f（默认 0.90）".format(state.desiredRetention),
                     color = colors.onSurface,
                     style = typography.body,
                 )
@@ -283,7 +282,7 @@ fun SettingsOverview(
             ) {
                 SectionLabel(text = "学习时区")
                 Text(
-                    text = "当前：${state.zoneId}（每日 04:00 切换学习日；旅行时不会自动切换）",
+                    text = "当前：${state.zoneId} · 每日 04:00 更新",
                     color = colors.onSurfaceSecondary,
                     style = typography.caption,
                 )
@@ -299,7 +298,7 @@ fun SettingsOverview(
         }
 
         // ---------------- 外观 ----------------
-        SectionHeader(title = "外观", supporting = "不使用动态取色；跟随系统时用系统浅色/深色")
+        SectionHeader(title = "外观")
         GroupPanel {
             Column(
                 modifier = Modifier.padding(RecallDimens.spacing16),
@@ -334,7 +333,7 @@ fun SettingsOverview(
             GroupPanel {
                 GroupRow(
                     title = "发音能力 / 语音选择",
-                    subtitle = "引擎与逐个 voice 校验、缓存与批量下载",
+                    subtitle = "语音、缓存与批量下载",
                     onClick = onOpenPronunciation,
                 )
             }
@@ -345,7 +344,7 @@ fun SettingsOverview(
         GroupPanel {
             GroupRow(
                 title = "每日提醒",
-                subtitle = "只在有待学习内容时近似时间提醒",
+                subtitle = "有待学内容时提醒",
                 value = state.reminderSummary,
                 onClick = onOpenReminder,
             )
@@ -368,7 +367,7 @@ fun SettingsOverview(
             GroupDivider()
             GroupRow(
                 title = "备份与恢复",
-                subtitle = "导出历史、创建备份、校验预览与恢复结果",
+                subtitle = "备份或恢复本机学习数据",
                 onClick = onOpenBackup,
             )
         }
@@ -378,14 +377,11 @@ fun SettingsOverview(
         GroupPanel {
             GroupRow(
                 title = "关于与开源许可",
-                subtitle = "版本、调度参数与第三方许可证",
+                subtitle = "版本与第三方许可",
                 onClick = onOpenAbout,
             )
         }
 
-        NoticePanel(
-            text = "本应用不申请任何账号、统计或广告服务；除按需获取发音音频外不联网。",
-        )
     }
 }
 

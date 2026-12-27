@@ -32,6 +32,39 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = Application::class)
 class RatingTransactionTest : StudyTestSupport() {
 
+    @Test
+    fun changingScopeKeepsProgressAndRejectsUnrelatedResume() = runBlocking {
+        val a = newDeck("A").id
+        val b = newDeck("B").id
+        newSense(a, "apple", "苹果")
+        newSense(a, "orange", "橙子")
+        newSense(b, "pear", "梨")
+        val first = study.startSession(StudyMode.FORMAL, setOf(a))
+        rate(first.sessionId, first.presentation!!)
+        assertNull(study.resumeSession(setOf(b)))
+        assertEquals(first.sessionId, study.resumeSession(setOf(a))?.sessionId)
+        val second = study.startSession(StudyMode.FORMAL, setOf(b))
+        rate(second.sessionId, second.presentation!!)
+        assertEquals(2, study.homeMetrics(setOf(a)).introducedToday)
+        assertEquals(1, study.homeMetrics(setOf(a)).newSensesAvailable)
+        assertEquals(0, study.homeMetrics(setOf(b)).newSensesAvailable)
+        assertEquals(2, db.memoryStateDao().count())
+    }
+
+    @Test
+    fun siblingIsolationFollowsTheWordAcrossDecks() = runBlocking {
+        val a = newDeck("A").id
+        val b = newDeck("B").id
+        val empty = newDeck("Empty").id
+        newSense(a, "bank", "银行", "bank account", "银行｜____ account")
+        newSense(b, "bank", "河岸", "river bank", "河岸｜river ____")
+        val first = study.startSession(StudyMode.FORMAL, setOf(a))
+        rate(first.sessionId, first.presentation!!)
+        assertEquals(0, study.homeMetrics(setOf(b)).newSensesAvailable)
+        assertNull(study.startSession(StudyMode.FORMAL, setOf(b)).presentation)
+        assertTrue(!study.homeMetrics(setOf(empty)).hasAnySense)
+    }
+
     private suspend fun assertNoFormalWrites() {
         assertEquals("不得写记忆状态", 0, db.memoryStateDao().count())
         assertEquals("不得写复习事件", 0, db.reviewEventDao().count())

@@ -337,8 +337,9 @@ class StudyRepository(
     }
 
     /** Resumes the single active session; rebuilds the queue when the learning day moved on. */
-    suspend fun resumeSession(): SessionStart? {
+    suspend fun resumeSession(scope: Set<String>? = null): SessionStart? {
         val session = db.sessionDao().activeFormal() ?: return null
+        if (scope != null && JsonCodec.decodeStrings(session.deckIdsJson).toSet() != scope) return null
         val now = timeProvider.nowUtcMillis()
         val learningDay = settings.calendar().learningDayOf(now).toString()
         var known: Map<String, AudioAvailability> = emptyMap()
@@ -889,6 +890,7 @@ class StudyRepository(
         val dueLearning: Int,
         val newSensesAvailable: Int,
         val newQuotaRemaining: Int,
+        val introducedToday: Int,
         val totalSenses: Int,
         val weakCount: Int,
         val hasAnySense: Boolean,
@@ -912,11 +914,16 @@ class StudyRepository(
         val audioAvailability = availabilityFor(audioIds)
         val introducedToday = db.ledgerDao().countForDay(learningDay)
         val quotaRemaining = (settingsRow.dailyNewSenseQuota - introducedToday).coerceAtLeast(0)
+        val isolated = db.siblingDao().isolatedLexemes(learningDay).toHashSet()
         val newSenseIds = HashSet<String>()
         var dueReviews = 0
         var dueLearning = 0
         var nextDue: Long? = null
         for (row in rawRows) {
+            if (row.pausedAtUtcMillis != null) continue
+            val learning = row.lastReviewUtcMillis != null &&
+                (row.state == FsrsState.LEARNING.code || row.state == FsrsState.RELEARNING.code)
+            if (row.lexemeId in isolated && !learning) continue
             val prompt = row.prompt
             val direction = CardDirection.fromCode(prompt.direction)
             if (direction == CardDirection.AUDIO_TO_MEANING) {
@@ -930,21 +937,21 @@ class StudyRepository(
             }
             val due = row.dueUtcMillis
             if (due != null && due > now && (nextDue == null || due < nextDue)) nextDue = due
-            if (row.pausedAtUtcMillis != null) continue
-            if (row.state == null && newSenseIds.size < quotaRemaining) newSenseIds += prompt.senseId
+            if (!row.introduced && row.state == null && newSenseIds.size < quotaRemaining) newSenseIds += prompt.senseId
             if (due == null || due > now) continue
             when (row.state) {
                 FsrsState.REVIEW.code -> dueReviews++
                 FsrsState.LEARNING.code, FsrsState.RELEARNING.code -> dueLearning++
             }
         }
-        val weak = studyDao.weakCardCount(WEAK_LAPSE_THRESHOLD)
-        val totalSenses = db.senseDao().countVisible()
+        val weak = studyDao.weakCardCount(WEAK_LAPSE_THRESHOLD, deckIds.isEmpty(), deckIds.toList())
+        val totalSenses = rawRows.mapTo(hashSetOf()) { it.prompt.senseId }.size
         return HomeMetrics(
             dueReviews = dueReviews,
             dueLearning = dueLearning,
             newSensesAvailable = newSenseIds.size,
             newQuotaRemaining = quotaRemaining,
+            introducedToday = introducedToday,
             totalSenses = totalSenses,
             weakCount = weak,
             hasAnySense = totalSenses > 0,
@@ -1245,6 +1252,7 @@ class StudyRepository(
         val plan = planner.plan(
             nowUtcMillis = now,
             cards = cards,
+            learningDay = learningDay,
             isolatedLexemeIds = db.siblingDao().isolatedLexemes(learningDay).toSet(),
             dailyNewQuota = dailyNewQuota,
             newSensesIntroducedToday = db.ledgerDao().countForDay(learningDay),
@@ -1290,6 +1298,7 @@ class StudyRepository(
             difficulty = difficulty,
             lastReviewUtcMillis = lastReviewUtcMillis,
             senseEverRated = senseEverRated > 0,
+            deckId = deckId.orEmpty(),
             senseIntroducedToday = introducedToday > 0,
             senseIntroducedAnyDay = introducedAnyDay > 0,
             // R04：可播放 = PronunciationPolicy 的听音准入结论，不再是 audioEnabled / 媒体条数。

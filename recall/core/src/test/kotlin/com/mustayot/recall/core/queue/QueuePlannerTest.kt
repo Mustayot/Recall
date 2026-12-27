@@ -29,6 +29,28 @@ import org.junit.Test
  */
 class QueuePlannerTest {
 
+    @Test
+    fun inputOrderCannotDetermineNewQuota() {
+        val cards = (1..20).map { card("word-$it") }
+        assertEquals(plan(*cards.toTypedArray(), quota = 4).items,
+            plan(*cards.reversed().toTypedArray(), quota = 4).items)
+    }
+
+    @Test
+    fun rotateEvenWhenRebuiltAndFillFromRemainingDeck() {
+        val cards = (1..6).map { card("a$it").copy(deckId = "a") } + card("b").copy(deckId = "b")
+        fun pick(input: List<QueueCard>, used: Int) =
+            planner.plan(now, input, emptySet(), 5, used, learningDay = "2026-12-27")
+                .items.map { it.card }
+        val first = pick(cards, 0)
+        assertEquals(setOf("a", "b"), first.take(2).map { it.deckId }.toSet())
+        assertEquals(4, first.count { it.deckId == "a" })
+        val tomorrow = planner.plan(now, cards, emptySet(), 1, 0, learningDay = "2026-12-28")
+        assertTrue(first.first().deckId != tomorrow.items.single().card.deckId)
+        assertEquals(first, pick(cards.reversed(), 0))
+        assertEquals(first.drop(1), pick(cards - first.first(), 1))
+    }
+
     private val planner = QueuePlanner()
     private val now = 1_700_000_000_000L
 

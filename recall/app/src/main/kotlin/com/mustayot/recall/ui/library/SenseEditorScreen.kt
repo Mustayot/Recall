@@ -422,7 +422,6 @@ private fun SenseEditBody(
         verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
     ) {
         PageHead(
-            eyebrow = "EDITOR",
             title = if (state.isNew) "新增词义" else "编辑词义",
             subtitle = "词形与中文释义必填；其余字段按需填写。",
         )

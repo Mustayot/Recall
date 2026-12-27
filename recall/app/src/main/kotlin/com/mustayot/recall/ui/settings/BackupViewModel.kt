@@ -220,7 +220,19 @@ class BackupViewModel(private val container: AppContainer) : ViewModel() {
                         },
                     )
                     val input = opener() ?: throw IllegalStateException("无法读取备份文件")
-                    container.backup.restore(input, request)
+                    val restored = container.backup.restore(input, request)
+                    if (restored is RestoreOutcome.Committed) {
+                        // Commit is final. A catalog failure cannot be reported as a failed restore.
+                        // Its transaction rolls back and the startup gate retries on restart.
+                        try {
+                            com.mustayot.recall.data.BuiltinCatalog(container.context, container.database).prepare()
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (error: Exception) {
+                            android.util.Log.w("Recall", "词库更新将在重启后重试", error)
+                        }
+                    }
+                    restored
                 }
             }
             result.onSuccess { outcome ->
@@ -258,29 +270,13 @@ class BackupViewModel(private val container: AppContainer) : ViewModel() {
     private fun RestoreOutcome.toUi(): RestoreOutcomeUi = when (this) {
         is RestoreOutcome.Committed -> RestoreOutcomeUi(
             title = "恢复完成，需要重启应用",
-            detail = buildString {
-                append("恢复前后内容")
-                append(if (changed) "确有变化。" else "一致（备份内容与当前数据相同）。")
-                append("\n世代号：")
-                append(generation)
-                preRestoreDbPath?.let {
-                    append("\n旧库副本：")
-                    append(it.substringAfterLast('/'))
-                }
-                append("\n\n")
-                append(diff.summary())
-            },
+            detail = "词库、学习记录和设置已恢复。重启后即可继续学习。",
             success = true,
         )
 
         is RestoreOutcome.JournalUnavailable -> RestoreOutcomeUi(
-            title = "恢复无法开始，现有数据未改动",
-            detail = buildString {
-                append(detail)
-                append("\n\n恢复日志（journal）写不进去，通常是磁盘空间不足或目录权限异常；")
-                append("这一步在动任何文件之前就中止了，所以库与媒体都保持原样。清理空间后重试即可。")
-                journalId?.let { append("\njournal：").append(it) }
-            },
+            title = "无法开始恢复",
+            detail = "请检查存储空间和文件权限后重试。现有数据未改动。",
             success = false,
         )
 
@@ -328,11 +324,11 @@ class BackupViewModel(private val container: AppContainer) : ViewModel() {
 
     companion object {
         private fun phaseLabel(phase: String): String = when (phase) {
-            "checkpoint" -> "正在做 WAL checkpoint…"
+            "checkpoint" -> "正在准备备份…"
             "data" -> "正在导出数据…"
             "media" -> "正在导出媒体文件…"
             "finish" -> "正在收尾…"
-            else -> "正在导出（$phase）…"
+            else -> "正在导出…"
         }
 
         /** 人类可读的字节数（1 位小数）。 */

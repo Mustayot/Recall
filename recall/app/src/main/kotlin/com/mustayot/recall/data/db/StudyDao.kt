@@ -12,6 +12,7 @@ import androidx.room3.Query
  * 多义词有没有消歧语境」可以在**同一次查询**里判定，不需要为每张卡再查一次词义（禁止 N+1）。
  */
 data class QueueRow(
+    val deckId: String? = null,
     val cardId: String,
     val senseId: String,
     val lexemeId: String,
@@ -90,6 +91,9 @@ data class PromptAuditRow(
 )
 
 data class HomeCardRow(
+    val lexemeId: String,
+    val lastReviewUtcMillis: Long?,
+    val introduced: Boolean,
     @Embedded val prompt: PromptAuditRow,
     val state: Int?,
     val dueUtcMillis: Long?,
@@ -117,7 +121,10 @@ interface StudyDao {
         """
         SELECT c.id AS cardId, s.id AS senseId, l.displayText AS word, c.direction,
                s.meaningZh, s.promptEnToZh, s.promptZhToEn, m.state, m.dueUtcMillis,
+               l.id AS lexemeId, m.lastReviewUtcMillis,
                c.pausedAtUtcMillis,
+               (EXISTS (SELECT 1 FROM daily_ledger dl WHERE dl.senseId = s.id)
+                 OR EXISTS (SELECT 1 FROM review_events re WHERE re.senseId = s.id AND re.undone = 0)) AS introduced,
                (SELECT COUNT(*) FROM senses sibling
                 WHERE sibling.lexemeId = l.id AND sibling.deletedAtUtcMillis IS NULL) AS lexemeSenseCount
           FROM cards c
@@ -135,7 +142,9 @@ interface StudyDao {
 
     @Query(
         """
-        SELECT c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
+        SELECT (SELECT MIN(dm.deckId) FROM deck_memberships dm JOIN decks d ON d.id = dm.deckId
+                 WHERE dm.senseId = s.id AND d.deletedAtUtcMillis IS NULL) AS deckId,
+               c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
                s.meaningZh AS meaningZh, c.direction AS direction,
                c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
                s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,
@@ -171,7 +180,7 @@ interface StudyDao {
 
     @Query(
         """
-        SELECT c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
+        SELECT MIN(dm.deckId) AS deckId, c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
                s.meaningZh AS meaningZh, c.direction AS direction,
                c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
                s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,
@@ -310,13 +319,16 @@ interface StudyDao {
         JOIN senses s ON s.id = c.senseId
         JOIN lexemes l ON l.id = s.lexemeId
         WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+          AND (:allDecks OR EXISTS (
+              SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
+          ))
         """,
     )
-    suspend fun weakCardCount(threshold: Int): Int
+    suspend fun weakCardCount(threshold: Int, allDecks: Boolean = true, deckIds: List<String> = emptyList()): Int
 
     @Query(
         """
-        SELECT c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
+        SELECT NULL AS deckId, c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
                s.meaningZh AS meaningZh, c.direction AS direction,
                c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
                s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,
@@ -379,7 +391,7 @@ interface StudyDao {
 
     @Query(
         """
-        SELECT c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
+        SELECT NULL AS deckId, c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
                s.meaningZh AS meaningZh, c.direction AS direction,
                c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
                s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,

@@ -218,7 +218,7 @@ fun RecallApp(
                             onStartStudy = { mode, deckIds, resume ->
                                 navController.openPage(entry, RecallRoutes.study(mode, deckIds, resume))
                             },
-                            onOpenLibrary = { navController.openPage(entry, RecallRoutes.LIBRARY) },
+                            onOpenLibrary = { navController.selectTab(RecallRoutes.LIBRARY) },
                             onOpenImport = { navController.openPage(entry, RecallRoutes.IMPORT) },
                         )
                     }
@@ -363,10 +363,12 @@ private fun NavHostController.closePage(from: NavBackStackEntry) {
 }
 
 private fun NavHostController.selectTab(route: String) {
+    if (currentDestination?.route == route) return
+    // Home is the root. Restoring the saved stack here can reopen the page just left.
+    if (route == RecallRoutes.HOME && popBackStack(RecallRoutes.HOME, inclusive = false)) return
     navigate(route) {
-        popUpTo(RecallRoutes.HOME) { saveState = true }
+        popUpTo(RecallRoutes.HOME) { inclusive = false }
         launchSingleTop = true
-        restoreState = true
     }
 }
 

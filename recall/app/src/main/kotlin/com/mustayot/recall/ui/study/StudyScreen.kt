@@ -168,7 +168,7 @@ fun StudyScreen(
                         },
                     )
                     Text(
-                        text = "第 ${(state.cursor + 1).coerceAtMost(state.queueSize)} 张 · 共 ${state.queueSize} 张",
+                        text = "本轮 ${(state.cursor + 1).coerceAtMost(state.queueSize)} / ${state.queueSize}",
                         color = colors.onSurfaceSecondary,
                         style = typography.caption,
                         modifier = Modifier.semantics {
