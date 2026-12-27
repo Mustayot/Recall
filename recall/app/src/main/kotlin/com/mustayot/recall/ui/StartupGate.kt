@@ -35,16 +35,22 @@ fun RecallStartupGate(
     content: @Composable () -> Unit,
 ) {
     var gate by remember { mutableStateOf<AppContainer.RecoveryGate>(container.gate) }
-    LaunchedEffect(Unit) {
-        gate = container.ensureRecovered()
+    var attempts by remember { mutableStateOf(0) }
+    LaunchedEffect(attempts) {
+        gate = container.ensureRecovered(retryCatalog = attempts > 0)
     }
     when (val current = gate) {
         is AppContainer.RecoveryGate.Pending -> StartupNotice(
             title = "正在准备数据",
-            body = "正在完成上次未结束的数据恢复，完成后会自动进入应用。",
+            body = "正在准备词库和学习记录…",
         )
         is AppContainer.RecoveryGate.Ready -> content()
-        is AppContainer.RecoveryGate.Blocked -> StartupNotice(
+        is AppContainer.RecoveryGate.Blocked -> if (current.retryCatalog) {
+            StartupNotice("未能准备词库", current.reason, danger = true, retry = {
+                gate = AppContainer.RecoveryGate.Pending
+                attempts++
+            })
+        } else StartupNotice(
             title = "数据需要人工检查",
             body = current.reason +
                 "\n\n为避免覆盖仍未恢复完的数据，应用已停止写入。请保留设备数据并联系维护者；" +
@@ -59,6 +65,7 @@ private fun StartupNotice(
     title: String,
     body: String,
     danger: Boolean = false,
+    retry: (() -> Unit)? = null,
 ) {
     val colors = RecallThemeColors.current
     val typography = RecallTypographyTokens.current
@@ -82,5 +89,6 @@ private fun StartupNotice(
             color = colors.onSurfaceSecondary,
             modifier = Modifier.padding(top = RecallDimens.spacing12),
         )
+        if (retry != null) androidx.compose.material3.Button(onClick = retry) { Text("重试") }
     }
 }

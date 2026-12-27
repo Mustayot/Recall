@@ -60,7 +60,7 @@ import com.mustayot.recall.ui.theme.RecallDimens
 
 /**
  * 词库页（对照原型 `library`）：
- * `RECALL / LIBRARY` + 「你的词库」+「每一个词，都是积累。」→ 搜索 → 导入/新建 →
+ * 「你的词库」→ 搜索 → 导入/新建 →
  * 词库分组列表（真实词义数 / 待复习数）→ 管理（未分类、回收站、待修正提示、新增词义）。
  *
  * 数据全部来自 [LibraryViewModel] 的真实查询；没有词库/词义时是空状态而不是 0 或示例数字。
@@ -98,6 +98,7 @@ fun LibraryScreen(
         onCreateDeckNamed = viewModel::createDeck,
         onConsumeMessage = viewModel::consumeMessage,
         onRetry = viewModel::retry,
+        onEnableBuiltin = viewModel::enableBuiltin,
     )
 }
 
@@ -118,6 +119,7 @@ fun LibraryContent(
     onCreateDeckNamed: (String) -> Unit,
     onConsumeMessage: () -> Unit,
     onRetry: () -> Unit,
+    onEnableBuiltin: (String) -> Unit = {},
 ) {
     val colors = LocalRecallColors.current
     val typography = LocalRecallTypographyTokens.current
@@ -138,8 +140,8 @@ fun LibraryContent(
         item(key = "head") {
             PageHead(
                 eyebrow = "RECALL / LIBRARY",
+                motif = RecallMotif.LIBRARY,
                 title = "你的词库",
-                subtitle = "每一个词，都是积累。",
             )
         }
 
@@ -208,7 +210,13 @@ fun LibraryContent(
                     supporting = "共 ${state.decks.size} 个",
                 )
             }
-            if (state.decks.isEmpty()) {
+            items(state.available, key = { "builtin-$it" }) { name ->
+                GroupPanel {
+                    GroupRow(title = name, value = if (state.installing) "正在启用…" else "启用内置词库",
+                        onClick = { onEnableBuiltin(name) })
+                }
+            }
+            if (state.decks.isEmpty() && state.available.isEmpty()) {
                 item(key = "deckEmpty") {
                     EmptyState(
                         title = "还没有词库",
@@ -226,9 +234,8 @@ fun LibraryContent(
                             horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             Box(Modifier.size(64.dp).background(Brush.linearGradient(listOf(colors.brandContainer, colors.surface)),
                                 RoundedCornerShape(17.dp)), contentAlignment = Alignment.Center) {
-                                val variant = Math.floorMod(deck.id.hashCode(), 3)
                                 RecallMotionMark(Modifier.size(60.dp),
-                                    motif = listOf(RecallMotif.BOOK, RecallMotif.BOOKMARK, RecallMotif.LAYERS)[variant],
+                                    motif = deckMotif(deck),
                                     animateEntrance = false)
                             }
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -258,13 +265,13 @@ fun LibraryContent(
                     GroupDivider()
                     GroupRow(
                         title = "待修正提示",
-                        subtitle = "提示泄露答案或缺消歧语境的卡片（暂时不进学习队列）",
+                        subtitle = "修正后可继续学习",
                         onClick = onOpenPromptFixes,
                     )
                     GroupDivider()
                     GroupRow(
                         title = "新增词义",
-                        subtitle = "手动添加一个词义（不属于任何词库也可以）",
+                        subtitle = "可选择所属词库",
                         onClick = onCreateDeck,
                     )
                 }
@@ -365,4 +372,10 @@ fun LibraryContent(
             },
         )
     }
+}
+
+internal fun deckMotif(deck: LibraryDeckRow): RecallMotif = when (deck.builtin ?: deck.name) {
+    "CET-4" -> RecallMotif.BOOK
+    "CET-6" -> RecallMotif.LAYERS
+    else -> listOf(RecallMotif.BOOKMARK, RecallMotif.LIBRARY, RecallMotif.MEMORY)[Math.floorMod(deck.id.hashCode(), 3)]
 }

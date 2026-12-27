@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.unit.sp
 import com.mustayot.recall.ui.components.RecallMotionMark
 import com.mustayot.recall.ui.components.RecallMotif
 import com.mustayot.recall.ui.components.EditorialEntrance
@@ -30,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mustayot.recall.ui.theme.LocalRecallColors
 import com.mustayot.recall.ui.theme.LocalRecallTypographyTokens
 import com.mustayot.recall.ui.theme.RecallDimens
@@ -51,16 +51,15 @@ enum class RecallChipTone { NEUTRAL, DANGER }
 enum class RecallNoticeTone { INFO, DANGER }
 
 /**
- * 页头：英文小标签（可选）+ 中文大标题 + 中文说明。
- *
- * 对应原型 `header()`：`RECALL / LIBRARY` 小字 → `你的词库` → `每一个词，都是积累。`
+ * 页头显示英文小标题、中文标题和可选说明。
  * 中文标题只用 `pageTitleZh` 令牌，不自造字号。
  */
 @Composable
 fun PageHead(
+    eyebrow: String,
     title: String,
     modifier: Modifier = Modifier,
-    eyebrow: String? = null,
+    motif: RecallMotif = RecallMotif.LAYERS,
     subtitle: String? = null,
 ) {
     val colors = LocalRecallColors.current
@@ -68,24 +67,17 @@ fun PageHead(
     EditorialEntrance(modifier = modifier.fillMaxWidth()) {
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing8)) {
-        if (eyebrow != null) {
-            Text(
-                text = eyebrow,
-                color = colors.accent,
-                style = typography.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp),
-            )
-        }
+        Text(
+            text = eyebrow,
+            color = colors.accent,
+            style = typography.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp),
+        )
         Text(text = title, color = colors.onSurface, style = typography.pageTitleZh)
         if (subtitle != null) {
             Text(text = subtitle, color = colors.onSurfaceSecondary, style = typography.caption)
         }
        }
-       if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.25f) RecallMotionMark(Modifier.size(80.dp).editorialBreathing(), motif = when (eyebrow) {
-           "RECALL / LIBRARY" -> RecallMotif.LIBRARY
-           "INSIGHTS" -> RecallMotif.STATS
-           "PREFERENCES" -> RecallMotif.SETTINGS
-           else -> RecallMotif.LAYERS
-       }, animateEntrance = false)
+       if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.25f) RecallMotionMark(Modifier.size(80.dp).editorialBreathing(), motif = motif, animateEntrance = false)
       }
     }
 }

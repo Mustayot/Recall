@@ -101,7 +101,6 @@ fun ImportScreen(
                 PageHead(
                     eyebrow = "IMPORT",
                     title = "导入词库",
-                    subtitle = "JSON 文本或 .flashdeck 增强包，先校验再提交。",
                 )
             }
 

@@ -27,6 +27,7 @@ data class QueueCard(
     val hasPlayableAudio: Boolean,
     val paused: Boolean,
     val senseDeleted: Boolean = false,
+    val deckId: String = "",
 ) {
     val isLearningState: Boolean get() = state == FsrsState.LEARNING || state == FsrsState.RELEARNING
     val isNewCard: Boolean get() = state == FsrsState.LEARNING && lastReviewUtcMillis == null && step == 0

@@ -10,6 +10,12 @@
 
 A fully offline Android flashcard app for vocabulary, with a Chinese UI. Built with Compose + Material3, it ships a from-scratch FSRS-6 spaced-repetition scheduler.
 
+## Built-in vocabulary
+
+CET-4 and CET-6 are available offline on first launch. CET-6 covers the additional level-six vocabulary. Selecting both decks alternates new senses between them after due reviews. Changing the selection keeps learning history and the daily allowance.
+
+The [vocabulary datasets](recall/app/src/main/assets/cet/NOTICE.txt) are licensed separately under CC BY-NC-SA 4.0. The MIT license applies to the app code.
+
 ## Directory Structure
 
 ```

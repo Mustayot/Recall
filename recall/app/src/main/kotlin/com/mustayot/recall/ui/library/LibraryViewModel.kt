@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.mustayot.recall.AppContainer
+import com.mustayot.recall.data.BuiltinCatalog
 import com.mustayot.recall.core.domain.PartOfSpeech
 import com.mustayot.recall.data.db.CatalogSenseRow
 import kotlinx.coroutines.CancellationException
@@ -24,6 +25,7 @@ data class LibraryDeckRow(
     val name: String,
     val senseCount: Int,
     val dueCount: Int,
+    val builtin: String? = null,
 )
 
 data class LibrarySenseRow(
@@ -37,6 +39,8 @@ data class LibrarySenseRow(
 data class LibraryUiState(
     val loading: Boolean = true,
     val searching: Boolean = false,
+    val available: List<String> = emptyList(),
+    val installing: Boolean = false,
     val error: String? = null,
     val query: String = "",
     val decks: List<LibraryDeckRow> = emptyList(),
@@ -85,19 +89,39 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     /** 词库列表 + 每个词库的真实词义数/待复习数。 */
+    fun enableBuiltin(name: String) {
+        if (_state.value.installing) return
+        _state.update { it.copy(installing = true) }
+        viewModelScope.launch {
+            try {
+                BuiltinCatalog(container.context, container.database).enable(name)
+                refresh()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _state.update { it.copy(message = "词库启用失败，请重试") }
+            } finally {
+                _state.update { it.copy(installing = false) }
+            }
+        }
+    }
+
     private fun observeDecks() {
         statsJob?.cancel()
         statsJob = viewModelScope.launch {
+            val installed = BuiltinCatalog(container.context, container.database).installed()
             container.study.observeDeckStats().catch { emit(emptyList()) }.collect { rows ->
                 _state.update { current ->
                     current.copy(
                         loading = false,
+                        available = BuiltinCatalog.legacy.keys.filterNot { it in installed.values },
                         decks = rows.map {
                             LibraryDeckRow(
                                 id = it.deckId,
                                 name = it.deckName,
                                 senseCount = it.senseCount,
                                 dueCount = it.dueCount,
+                                builtin = installed[it.deckId],
                             )
                         },
                     )

@@ -65,7 +65,6 @@ fun BackupPage(
                 PageHead(
                     eyebrow = "DATA",
                     title = "备份与恢复",
-                    subtitle = "先只读校验备份，再事务式替换；失败不改动现有数据。",
                 )
             }
 
@@ -193,14 +192,6 @@ fun BackupPage(
                                 color = colors.onSurfaceSecondary,
                                 style = typography.caption,
                             )
-                            if (state.needsRestart) {
-                                Text(
-                                    text = "数据库文件已经换成备份里的内容，进程内还留着旧实例，" +
-                                        "必须重启应用才能看到恢复后的数据。",
-                                    color = colors.scores.again,
-                                    style = typography.caption,
-                                )
-                            }
                             SecondaryButton(
                                 text = "知道了",
                                 onClick = onDismissOutcome,
@@ -211,12 +202,6 @@ fun BackupPage(
                 }
             }
 
-            item(key = "note") {
-                NoticePanel(
-                    text = "恢复流程：只读校验 → 建临时库并比对行数 → 关闭旧库 → 原子替换文件 → " +
-                        "重建仓储图 → 写回媒体。任何一步失败都会回滚，不会留下「恢复了一半」的状态。",
-                )
-            }
         }
     }
 

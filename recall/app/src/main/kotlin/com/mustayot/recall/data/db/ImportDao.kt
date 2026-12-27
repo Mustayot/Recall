@@ -13,6 +13,24 @@ import androidx.room3.Query
  */
 @Dao
 interface ImportDao {
+    @Query("""
+        SELECT s.* FROM senses s JOIN lexemes l ON l.id = s.lexemeId
+        JOIN deck_memberships dm ON dm.senseId = s.id
+        WHERE dm.deckId = :deck AND l.displayText = :word AND s.pos = :pos
+          AND s.promptEnToZh = :prompt
+          AND s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+    """)
+    suspend fun originalSense(deck: String, word: String, pos: String, prompt: String): List<SenseEntity>
+
+    @Query("""
+        UPDATE pronunciations SET ipaUs = :replacement
+        WHERE ipaUs = :original AND dialect = 'en-US' AND readingConfirmed = 0
+          AND id IN (SELECT pronunciationId FROM sense_pronunciations WHERE senseId = :sense AND isDefault = 1)
+          AND NOT EXISTS (SELECT 1 FROM sense_pronunciations other
+                          WHERE other.pronunciationId = pronunciations.id AND other.senseId != :sense)
+    """)
+    suspend fun reviseDefaultReading(sense: String, original: String, replacement: String)
+
 
     @Query("SELECT COUNT(*) FROM import_batches WHERE fingerprint = :fingerprint")
     suspend fun batchCountByFingerprint(fingerprint: String): Int

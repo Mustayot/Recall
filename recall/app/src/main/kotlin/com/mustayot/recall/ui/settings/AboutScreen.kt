@@ -52,45 +52,14 @@ fun AboutPage(onBack: () -> Unit) {
                 )
             }
 
-            item(key = "brand") {
-                GroupPanel {
-                    Column(
-                        modifier = Modifier.padding(RecallDimens.spacing20),
-                        verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing8),
-                    ) {
-                        Text(
-                            text = "recall.",
-                            color = colors.onSurface,
-                            style = typography.brandWord,
-                        )
-                        Text(
-                            text = "Little by little.\nWord by word.",
-                            color = colors.onSurface,
-                            style = typography.pageTitleEn,
-                        )
-                        Text(
-                            text = "离线优先的私人英语词汇工具：中文界面、无账号、无统计与广告 SDK、无 AI 服务。" +
-                                "联网仅用于按需获取发音音频（HTTPS），音频本地持久缓存后可离线播放。",
-                            color = colors.onSurfaceSecondary,
-                            style = typography.caption,
-                        )
-                    }
-                }
+            item(key = "privacy") {
+                NoticePanel(text = "学习记录保存在本机。更换设备前，请先导出备份。")
             }
-
-            item(key = "scheduler") {
-                NoticePanel(
-                    text = "FSRS-6 调度：目标保留率默认 0.90，学习步骤 1m / 10m，重新学习 10m，" +
-                        "默认每日新增 20 个词义。以上都是真实生效的调度参数，不是演示值。",
-                )
+            item(key = "catalog") {
+                SectionHeader(title = "词库与许可")
+                NoticePanel(text = "CET-4、CET-6 基于 CETVocabulary 选词，按 CC BY-NC-SA 4.0 共享。美式发音参考 CMUdict。")
             }
-
-            item(key = "licenseHeader") {
-                SectionHeader(
-                    title = "开源组件与许可",
-                    supporting = "只列出本项目实际使用的依赖",
-                )
-            }
+            item(key = "licenseHeader") { SectionHeader(title = "开源组件与许可") }
             items(SettingsViewModel.LICENSES, key = { it }) { line ->
                 GroupPanel {
                     Text(

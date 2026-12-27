@@ -35,6 +35,7 @@ data class HomeUiState(
     val dueLearning: Int = 0,
     val newSensesAvailable: Int = 0,
     val newQuotaRemaining: Int = 0,
+    val introducedToday: Int = 0,
     val weakCount: Int = 0,
     val totalSenses: Int = 0,
     val hasAnySense: Boolean = false,
@@ -87,7 +88,7 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
                     val existing = decks.map { it.id }.toSet()
                     val selection = requestedSelection.intersect(existing)
                     val metrics = container.study.homeMetrics(selection)
-                    val resume = container.study.resumeSession()
+                    val resume = container.study.resumeSession(selection)
                     HomeSnapshot(
                         dayLabel = studyDayLabel(now, zone),
                         metrics = metrics,
@@ -109,6 +110,7 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
                         dueLearning = snapshot.metrics.dueLearning,
                         newSensesAvailable = snapshot.metrics.newSensesAvailable,
                         newQuotaRemaining = snapshot.metrics.newQuotaRemaining,
+                        introducedToday = snapshot.metrics.introducedToday,
                         weakCount = snapshot.metrics.weakCount,
                         totalSenses = snapshot.metrics.totalSenses,
                         hasAnySense = snapshot.metrics.hasAnySense,

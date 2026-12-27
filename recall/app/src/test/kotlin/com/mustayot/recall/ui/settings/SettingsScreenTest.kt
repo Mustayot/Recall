@@ -85,9 +85,9 @@ class SettingsScreenTest {
     @Test
     fun `学习参数展示真实生效范围`() {
         showOverview()
-        compose.onNodeWithText("20 个/天（0–200，全局共享，不按词库乘算）").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("0.90（0.70–0.99，默认 0.90）").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("当前：Asia/Shanghai（每日 04:00 切换学习日；旅行时不会自动切换）")
+        compose.onNodeWithText("20 个/天 · 所有词库共享").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("0.90（默认 0.90）").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("当前：Asia/Shanghai · 每日 04:00 更新")
             .performScrollTo()
             .assertIsDisplayed()
     }

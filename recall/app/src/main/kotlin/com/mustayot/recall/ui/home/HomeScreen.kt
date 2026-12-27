@@ -10,6 +10,8 @@ import com.mustayot.recall.ui.components.RecallHeroEmblem
 import com.mustayot.recall.ui.components.EditorialEntrance
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -64,7 +66,7 @@ import com.mustayot.recall.ui.theme.RecallDimens
 /**
  * 首页（V1.1 契约 §6.1）。
  *
- * `recall.` + 真实日期 + 英文编辑式标题 + 副文案；主区域是**一张**浅紫容器，里面并列
+ * `recall.` + 真实日期 + 英文编辑式标题；主区域是**一张**浅紫容器，里面并列
  * 「待复习 / 待学新词义」两项真实指标，下方是全宽开始/继续按钮；再下面是对等的
  * 自由练习 / 薄弱词汇两个入口；学习范围（多词库）保留在开始之前。
  *
@@ -120,8 +122,6 @@ fun HomeScreen(
                     }, color = colors.onSurface, style = typography.pageTitleEn, modifier = Modifier.weight(1f))
                     if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.25f) RecallHeroEmblem(Modifier.size(112.dp))
                 }
-                Text("每天前进一点，让语言成为自己的东西。", color = colors.onSurfaceSecondary,
-                    style = typography.caption)
             }
         }
 
@@ -134,12 +134,12 @@ fun HomeScreen(
 
             else -> {
                 EditorialEntrance(modifier = Modifier.fillMaxWidth(), delayMillis = 65) {
-                DailySessionPanel(
-                    state = state,
-                    onContinue = { onStartStudy(StudyMode.FORMAL, state.selectedDeckIds, true) },
-                    onStart = { onStartStudy(StudyMode.FORMAL, state.selectedDeckIds, false) },
-                    onImport = onOpenImport,
-                )
+                    DailySessionPanel(
+                        state = state,
+                        onContinue = { onStartStudy(StudyMode.FORMAL, state.selectedDeckIds, true) },
+                        onStart = { onStartStudy(StudyMode.FORMAL, state.selectedDeckIds, false) },
+                        onImport = if (state.decks.isEmpty()) onOpenImport else onOpenLibrary,
+                    )
                 }
 
                 // 开始前的多词库选择（真实词库与本机记住的上次选择）。
@@ -198,7 +198,7 @@ fun HomeScreen(
                     text = "自由练习与薄弱词汇只写练习记录，不改变正式记忆进度，也不消耗每日新词义额度。",
                 )
 
-                if (!state.hasAnySense) {
+                if (!state.hasAnySense && state.decks.isEmpty()) {
                     Spacer(modifier = Modifier.height(RecallDimens.spacing12))
                     EmptyState(
                         title = "还没有词库",
@@ -257,8 +257,8 @@ private fun DailySessionPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Brush.linearGradient(listOf(colors.brandContainer, colors.surface.copy(alpha = .55f))))
-                .padding(RecallDimens.spacing24),
-            verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
+                .padding(horizontal = RecallDimens.spacing16, vertical = RecallDimens.spacing24),
+            verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing16),
         ) {
             Text(
                 text = "DAILY SESSION",
@@ -270,15 +270,18 @@ private fun DailySessionPanel(
                 color = colors.onSurface,
                 style = typography.body.copy(fontWeight = FontWeight.SemiBold),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(RecallDimens.spacing16)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
+            ) {
                 MetricBlock(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     value = state.dueTotal.toString(),
                     label = "待复习",
                     supporting = "到期 ${state.dueReviews} · 学习中 ${state.dueLearning}",
                 )
                 MetricBlock(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     value = state.newSensesAvailable.toString(),
                     label = "待学新词义",
                     supporting = "今日剩余额度 ${state.newQuotaRemaining}",
@@ -288,7 +291,8 @@ private fun DailySessionPanel(
             val label = when {
                 state.hasResume -> "继续学习 →"
                 state.hasAnySense -> "开始今日学习 →"
-                else -> "导入第一份词库 →"
+                state.decks.isEmpty() -> "导入第一份词库 →"
+                else -> "当前范围没有词义，管理词库 →"
             }
             PrimaryButton(
                 text = label,
@@ -328,7 +332,7 @@ private fun MetricBlock(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
             .background(colors.surface.copy(alpha = .72f))
-            .padding(12.dp)
+            .padding(horizontal = RecallDimens.spacing12, vertical = RecallDimens.spacing16)
             .semantics(mergeDescendants = true) { contentDescription = "$label $value" },
         verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing4),
     ) {
@@ -339,7 +343,12 @@ private fun MetricBlock(
             maxLines = 2,
             textAlign = TextAlign.Start,
         )
-        Text(text = label, color = colors.onSurface, style = typography.body)
+        Text(
+            text = label,
+            modifier = Modifier.padding(top = RecallDimens.spacing4),
+            color = colors.onSurface,
+            style = typography.body,
+        )
         Text(text = supporting, color = colors.onSurfaceSecondary, style = typography.caption)
     }
 }
