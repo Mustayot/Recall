@@ -10,6 +10,8 @@ import com.mustayot.recall.ui.components.RecallHeroEmblem
 import com.mustayot.recall.ui.components.EditorialEntrance
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -255,8 +257,8 @@ private fun DailySessionPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(Brush.linearGradient(listOf(colors.brandContainer, colors.surface.copy(alpha = .55f))))
-                .padding(RecallDimens.spacing24),
-            verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
+                .padding(horizontal = RecallDimens.spacing16, vertical = RecallDimens.spacing24),
+            verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing16),
         ) {
             Text(
                 text = "DAILY SESSION",
@@ -268,15 +270,18 @@ private fun DailySessionPanel(
                 color = colors.onSurface,
                 style = typography.body.copy(fontWeight = FontWeight.SemiBold),
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(RecallDimens.spacing16)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
+            ) {
                 MetricBlock(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     value = state.dueTotal.toString(),
                     label = "待复习",
                     supporting = "到期 ${state.dueReviews} · 学习中 ${state.dueLearning}",
                 )
                 MetricBlock(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     value = state.newSensesAvailable.toString(),
                     label = "待学新词义",
                     supporting = "今日剩余额度 ${state.newQuotaRemaining}",
@@ -327,7 +332,7 @@ private fun MetricBlock(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
             .background(colors.surface.copy(alpha = .72f))
-            .padding(12.dp)
+            .padding(horizontal = RecallDimens.spacing12, vertical = RecallDimens.spacing16)
             .semantics(mergeDescendants = true) { contentDescription = "$label $value" },
         verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing4),
     ) {
@@ -338,7 +343,12 @@ private fun MetricBlock(
             maxLines = 2,
             textAlign = TextAlign.Start,
         )
-        Text(text = label, color = colors.onSurface, style = typography.body)
+        Text(
+            text = label,
+            modifier = Modifier.padding(top = RecallDimens.spacing4),
+            color = colors.onSurface,
+            style = typography.body,
+        )
         Text(text = supporting, color = colors.onSurfaceSecondary, style = typography.caption)
     }
 }
