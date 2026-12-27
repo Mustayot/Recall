@@ -46,6 +46,7 @@ fun AboutPage(onBack: () -> Unit) {
         ) {
             item(key = "head") {
                 PageHead(
+                    eyebrow = "ABOUT",
                     title = "关于 Recall",
                     subtitle = "版本 $version",
                 )

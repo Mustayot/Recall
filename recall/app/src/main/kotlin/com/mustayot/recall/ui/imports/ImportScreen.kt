@@ -99,6 +99,7 @@ fun ImportScreen(
         ) {
             item(key = "head") {
                 PageHead(
+                    eyebrow = "IMPORT",
                     title = "导入词库",
                 )
             }
@@ -187,6 +188,7 @@ fun ImportScreen(
                     val report = step.report
                     item(key = "doneHead") {
                         PageHead(
+                            eyebrow = "IMPORT / RESULT",
                             title = "导入完成",
                             subtitle = "词库「${report.deckName}」已更新。",
                         )

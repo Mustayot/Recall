@@ -37,6 +37,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -45,6 +49,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mustayot.recall.AppContainer
 import com.mustayot.recall.core.domain.StudyMode
 import com.mustayot.recall.ui.common.HintLine
+import com.mustayot.recall.ui.common.SectionLabel
 import com.mustayot.recall.ui.components.EmptyState
 import com.mustayot.recall.ui.components.ErrorState
 import com.mustayot.recall.ui.components.LoadingIndicator
@@ -59,7 +64,7 @@ import com.mustayot.recall.ui.theme.RecallDimens
 /**
  * 首页（V1.1 契约 §6.1）。
  *
- * `recall.` + 真实日期 + 今日学习进度；主区域是**一张**浅紫容器，里面并列
+ * `recall.` + 真实日期 + 英文编辑式标题；主区域是**一张**浅紫容器，里面并列
  * 「待复习 / 待学新词义」两项真实指标，下方是全宽开始/继续按钮；再下面是对等的
  * 自由练习 / 薄弱词汇两个入口；学习范围（多词库）保留在开始之前。
  *
@@ -104,6 +109,22 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(RecallDimens.spacing24))
 
+        EditorialEntrance(modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth()) {
+                Text("THE ART OF REMEMBERING", color = colors.accent,
+                    style = typography.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.4.sp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(buildAnnotatedString {
+                        append("One word\n")
+                        withStyle(SpanStyle(color = colors.accent, fontStyle = FontStyle.Italic)) { append("at a time.") }
+                    }, color = colors.onSurface, style = typography.pageTitleEn, modifier = Modifier.weight(1f))
+                    if (androidx.compose.ui.platform.LocalDensity.current.fontScale <= 1.25f) RecallHeroEmblem(Modifier.size(112.dp))
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(RecallDimens.spacing12))
+
         when {
             state.loading -> LoadingIndicator(text = "正在读取今日任务…")
 
@@ -140,11 +161,16 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.height(RecallDimens.spacing24))
 
+                Text(
+                    text = "按自己的节奏",
+                    color = colors.onSurface,
+                    style = typography.body.copy(fontWeight = FontWeight.SemiBold),
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(RecallDimens.spacing8)) {
                     PracticeTile(
                         modifier = Modifier.weight(1f),
                         title = "自由练习",
-                        detail = "不计入学习进度",
+                        detail = "不改变正式进度",
                         actionLabel = "开始",
                         enabled = state.hasAnySense,
                         onClick = {
@@ -166,6 +192,27 @@ fun HomeScreen(
                         },
                     )
                 }
+                HintLine(
+                    text = "自由练习与薄弱词汇只写练习记录，不改变正式记忆进度，也不消耗每日新词义额度。",
+                )
+
+                if (!state.hasAnySense && state.decks.isEmpty()) {
+                    Spacer(modifier = Modifier.height(RecallDimens.spacing12))
+                    EmptyState(
+                        title = "还没有词库",
+                        description = "导入 JSON 或 .flashdeck 词库文件后就能开始学习。",
+                        actionLabel = "去导入",
+                        onAction = onOpenImport,
+                    )
+                }
+
+                if (state.nextAvailableLabel != null && state.dueTotal == 0 &&
+                    state.newSensesAvailable == 0
+                ) {
+                    Spacer(modifier = Modifier.height(RecallDimens.spacing12))
+                    HintLine(text = "当前没有到期卡片，下一张可用时间：${state.nextAvailableLabel}")
+                }
+
                 Spacer(modifier = Modifier.height(RecallDimens.spacing12))
                 TopBarTextAction(text = "管理词库", onClick = onOpenLibrary)
             }
@@ -211,14 +258,16 @@ private fun DailySessionPanel(
                 .padding(RecallDimens.spacing24),
             verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("今日学习", color = colors.onSurface, style = typography.pageTitleZh)
-                    Text("今日已学新词义 ${state.introducedToday}", color = colors.onSurfaceSecondary,
-                        style = typography.caption)
-                }
-                RecallHeroEmblem(Modifier.size(64.dp))
-            }
+            Text(
+                text = "DAILY SESSION",
+                color = colors.onSurfaceSecondary,
+                style = typography.caption.copy(fontWeight = FontWeight.Medium, letterSpacing = 1.2.sp),
+            )
+            Text(
+                text = "今日学习",
+                color = colors.onSurface,
+                style = typography.body.copy(fontWeight = FontWeight.SemiBold),
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(RecallDimens.spacing16)) {
                 MetricBlock(
                     modifier = Modifier.weight(1f),
@@ -357,6 +406,7 @@ private fun DeckSelectionDialog(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
             ) {
+                SectionLabel(text = "不选任何词库 = 使用全部词库")
                 DeckRow(
                     title = "全部词库",
                     subtitle = "包含所有词库与未分类词义",

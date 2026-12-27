@@ -81,6 +81,7 @@ fun TrashContent(
         ) {
             item(key = "head") {
                 PageHead(
+                    eyebrow = "TRASH",
                     title = "回收站",
                     subtitle = "永久删除不可撤销：会清理关联卡片、复习历史与媒体引用。",
                 )

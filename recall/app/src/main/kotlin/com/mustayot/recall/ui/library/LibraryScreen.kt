@@ -139,6 +139,7 @@ fun LibraryContent(
     ) {
         item(key = "head") {
             PageHead(
+                eyebrow = "RECALL / LIBRARY",
                 motif = RecallMotif.LIBRARY,
                 title = "你的词库",
             )

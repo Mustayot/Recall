@@ -83,6 +83,7 @@ fun PronunciationPage(
         ) {
             item(key = "head") {
                 PageHead(
+                    eyebrow = "AUDIO",
                     title = "发音能力",
                     subtitle = "发音优先使用已缓存的真人录音；语音合成只是后备。",
                 )

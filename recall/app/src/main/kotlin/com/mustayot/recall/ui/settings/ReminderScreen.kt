@@ -52,6 +52,7 @@ fun ReminderPage(
         ) {
             item(key = "head") {
                 PageHead(
+                    eyebrow = "REMINDERS",
                     title = "每日提醒",
                     subtitle = "只有当天确实有内容需要学习时才提醒。",
                 )

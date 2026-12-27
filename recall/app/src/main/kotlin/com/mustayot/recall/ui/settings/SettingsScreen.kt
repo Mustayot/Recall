@@ -222,6 +222,7 @@ fun SettingsOverview(
         verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing12),
     ) {
         PageHead(
+            eyebrow = "PREFERENCES",
             motif = RecallMotif.SETTINGS,
             title = "偏好设置",
         )

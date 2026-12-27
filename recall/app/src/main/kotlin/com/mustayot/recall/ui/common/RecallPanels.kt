@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mustayot.recall.ui.theme.LocalRecallColors
 import com.mustayot.recall.ui.theme.LocalRecallTypographyTokens
 import com.mustayot.recall.ui.theme.RecallDimens
@@ -50,11 +51,12 @@ enum class RecallChipTone { NEUTRAL, DANGER }
 enum class RecallNoticeTone { INFO, DANGER }
 
 /**
- * 页头显示标题和可选说明。
+ * 页头显示英文小标题、中文标题和可选说明。
  * 中文标题只用 `pageTitleZh` 令牌，不自造字号。
  */
 @Composable
 fun PageHead(
+    eyebrow: String,
     title: String,
     modifier: Modifier = Modifier,
     motif: RecallMotif = RecallMotif.LAYERS,
@@ -65,6 +67,11 @@ fun PageHead(
     EditorialEntrance(modifier = modifier.fillMaxWidth()) {
       Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing8)) {
+        Text(
+            text = eyebrow,
+            color = colors.accent,
+            style = typography.caption.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp),
+        )
         Text(text = title, color = colors.onSurface, style = typography.pageTitleZh)
         if (subtitle != null) {
             Text(text = subtitle, color = colors.onSurfaceSecondary, style = typography.caption)

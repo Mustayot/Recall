@@ -98,6 +98,7 @@ fun StatsContent(state: StatsUiState, onRefresh: () -> Unit) {
     ) {
         item(key = "head") {
             PageHead(
+                eyebrow = "INSIGHTS",
                 motif = RecallMotif.STATS,
                 title = "学习统计",
             )

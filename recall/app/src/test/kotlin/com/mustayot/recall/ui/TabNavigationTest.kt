@@ -32,7 +32,12 @@ class TabNavigationTest {
                 awaitText("管理词库")
             }
             awaitText("管理词库")
+            compose.onNodeWithText("THE ART OF REMEMBERING").assertExists()
+            compose.onNodeWithText("One word\nat a time.").assertExists()
+            compose.onNodeWithText("DAILY SESSION").assertExists()
+            compose.onNodeWithText("每天前进一点，让语言成为自己的东西。").assertDoesNotExist()
             compose.onNodeWithText("管理词库").performScrollTo().performClick()
+            compose.onNodeWithText("RECALL / LIBRARY").assertIsDisplayed()
             compose.onNodeWithText("你的词库").assertIsDisplayed()
             home()
             for (tab in listOf("统计", "设置", "词库")) {

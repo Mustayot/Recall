@@ -63,6 +63,7 @@ fun BackupPage(
         ) {
             item(key = "head") {
                 PageHead(
+                    eyebrow = "DATA",
                     title = "备份与恢复",
                 )
             }
