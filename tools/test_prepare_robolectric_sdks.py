@@ -22,7 +22,7 @@ class RuntimeCacheTest(unittest.TestCase):
 
     def write_verified_fixture(self, url, destination):
         self.assertEqual(
-            url, f"{sdks.MAVEN_CENTRAL}/{self.artifact.version}/{self.target.name}"
+            url, f"{sdks.MAVEN_CENTRAL}/{sdks.ARTIFACT_PATH}/{self.artifact.version}/{self.target.name}"
         )
         self.assertNotEqual(self.target, destination)
         destination.write_bytes(self.content)
@@ -76,6 +76,17 @@ class RuntimeCacheTest(unittest.TestCase):
         with patch.object(sdks, "download", side_effect=fail_after_partial):
             with self.assertRaises(subprocess.CalledProcessError):
                 sdks.prepare(self.artifact, self.directory)
+        self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_selected_source_does_not_fall_back_after_http_failure(self):
+        with patch.object(sdks, "download", side_effect=subprocess.CalledProcessError(22, "curl")) as download:
+            with self.assertRaises(subprocess.CalledProcessError):
+                sdks.prepare(self.artifact, self.directory, source="google-mirror")
+            download.assert_called_once()
+        url, _ = download.call_args.args
+        self.assertEqual(
+            url, f"{sdks.GOOGLE_CENTRAL_MIRROR}/{sdks.ARTIFACT_PATH}/{self.artifact.version}/{self.target.name}"
+        )
         self.assertEqual(list(self.directory.iterdir()), [])
 
     def test_verify_only_reports_missing_and_corrupt_without_download(self):

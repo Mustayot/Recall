@@ -10,7 +10,10 @@ import tempfile
 from typing import NamedTuple
 
 
-MAVEN_CENTRAL = "https://repo.maven.apache.org/maven2/org/robolectric/android-all-instrumented"
+MAVEN_CENTRAL = "https://repo.maven.apache.org/maven2"
+GOOGLE_CENTRAL_MIRROR = "https://maven-central.storage-download.googleapis.com/maven2"
+SOURCES = {"central": MAVEN_CENTRAL, "google-mirror": GOOGLE_CENTRAL_MIRROR}
+ARTIFACT_PATH = "org/robolectric/android-all-instrumented"
 
 
 class Artifact(NamedTuple):
@@ -57,16 +60,18 @@ def download(url: str, target: Path) -> None:
     status, byte_count, mime, length, content_range = fields[-5:]
     # Only these public transfer fields are exposed; never output the body or raw headers.
     print(
-        f"Maven Central HTTP {status}, download={byte_count} bytes, "
+        f"SDK source HTTP {status}, download={byte_count} bytes, "
         f"type={mime}, content-length={length or '-'}, range={content_range or '-'}",
         flush=True,
     )
     response.check_returncode()
     if status != "200":
-        raise ValueError(f"Maven Central did not return a complete HTTP 200 response for {target.name}")
+        raise ValueError(f"SDK source did not return a complete HTTP 200 response for {target.name}")
 
 
-def prepare(artifact: Artifact, directory: Path, verify_only: bool = False) -> None:
+def prepare(
+    artifact: Artifact, directory: Path, verify_only: bool = False, source: str = "central"
+) -> None:
     target = directory / artifact.filename
     if (not target.is_symlink() and target.is_file() and target.stat().st_size == artifact.bytes
             and sha256(target) == artifact.sha256):
@@ -76,11 +81,11 @@ def prepare(artifact: Artifact, directory: Path, verify_only: bool = False) -> N
         raise ValueError(f"Missing or invalid SDK jar: {target.name}")
 
     reason = "invalid cache entry" if target.exists() or target.is_symlink() else "missing jar"
-    print(f"Fetching {target.name} from Maven Central ({reason})", flush=True)
+    print(f"Fetching {target.name} from {source} ({reason})", flush=True)
     # Same filesystem so a partial or invalid download never replaces the cache entry.
     with tempfile.TemporaryDirectory(prefix=".download-", dir=directory) as temporary:
         staged = Path(temporary) / target.name
-        download(f"{MAVEN_CENTRAL}/{artifact.version}/{target.name}", staged)
+        download(f"{SOURCES[source]}/{ARTIFACT_PATH}/{artifact.version}/{target.name}", staged)
         size = staged.stat().st_size
         if size != artifact.bytes:
             raise ValueError(f"Incomplete SDK jar {target.name}: expected {artifact.bytes} bytes, got {size}")
@@ -97,12 +102,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Private local SDK cache directory")
     parser.add_argument("--verify-only", action="store_true", help="Do not download missing or invalid jars")
+    parser.add_argument("--source", choices=SOURCES, default="central", help="Choose one Maven Central endpoint")
     args = parser.parse_args()
     try:
         if not args.verify_only:
             args.directory.mkdir(parents=True, exist_ok=True)
         for artifact in ARTIFACTS:
-            prepare(artifact, args.directory, args.verify_only)
+            prepare(artifact, args.directory, args.verify_only, args.source)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"Robolectric SDK preparation failed: {error}", file=sys.stderr)
         return 1

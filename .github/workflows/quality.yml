@@ -54,8 +54,8 @@ jobs:
           key: recall-robolectric-sdks-v1-${{ hashFiles('tools/prepare_robolectric_sdks.py') }}
       - name: Verify and prefetch Robolectric Android SDK jars
         run: |
-          python3 -m unittest discover -s ../tools -p test_prepare_robolectric_sdks.py
-          python3 ../tools/prepare_robolectric_sdks.py "$RUNNER_TEMP/recall-robolectric-sdks"
+          python3 -B -m unittest discover -s ../tools -p test_prepare_robolectric_sdks.py
+          python3 ../tools/prepare_robolectric_sdks.py --source google-mirror "$RUNNER_TEMP/recall-robolectric-sdks"
       - name: Run host tests, debug lint, and debug assembly
         env:
           RECALL_ROBOLECTRIC_SDK_DIR: ${{ runner.temp }}/recall-robolectric-sdks
