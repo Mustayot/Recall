@@ -76,6 +76,11 @@ tasks.withType<Test>().configureEach {
         ?: System.getProperty("recall.realNetwork") ?: "0"))
     // 发音功能生产默认关闭；JVM 单元测试默认打开，保持发音域回归口径。
     systemProperty("recall.pronunciation.enabled", "true")
+    providers.environmentVariable("RECALL_ROBOLECTRIC_SDK_DIR").orNull?.let { sdkDir ->
+        systemProperty("robolectric.dependency.dir", file(sdkDir).absolutePath)
+        systemProperty("robolectric.offline", "true")
+        systemProperty("robolectric.usePreinstrumentedJars", "true")
+    }
     // 本机没有 `pwsh`；gradle 的测试 worker 会继承这些属性。
     testLogging {
         events("passed", "skipped", "failed")
