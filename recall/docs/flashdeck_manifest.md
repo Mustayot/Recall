@@ -77,20 +77,19 @@ audio/<sha256>.<ogg|mp3|wav|m4a>
 | `apiSource` | `media_assets.apiSource` |
 | `durationMs` / `sampleRateHz` / `channels` | `media_assets` 同名列（只有实测过才写） |
 
-导出（`exportFlashdeck`）与导入严格对称：往返一次后上面这些字段必须逐一相等
-（见 `app/src/test/.../data/ImportRepositoryTest.kt` 的往返用例）。
+导出（`exportFlashdeck`）和导入使用上述字段映射。[`FlashdeckImportTest.kt`](../app/src/test/kotlin/com/mustayot/recall/importing/FlashdeckImportTest.kt) 的往返用例会把导出包导入新库，核对读音关联、授权信息和音频哈希。
 
 ## 5. 资源上限（R03）
 
-常量全部定义在 `core/.../core/importing/ImportLimits.kt`（本表与代码逐项对应，改代码必须同步改本表）：
+常量见 [`ImportLimits.kt`](../core/src/main/kotlin/com/mustayot/recall/core/importing/ImportLimits.kt)（改代码时应同步更新本表）：
 
 | 项 | 上限 | 理由 |
 |---|---|---|
 | JSON 文档（`deck.json` / 粘贴文本） | 64 MiB | 10,000 词义的合理上界 |
 | 单字段（UTF-8） | 16 KiB | 防止单条超长文本把内存吃光 |
-| 单次导入词义数 | 10,000 | 契约硬限制 |
-| 单条目最多读音 | 4 | 契约 §13.3 |
-| 单个列表字段 | 50 项 | 同上 |
+| 单次导入词义数 | 10,000 | 单次处理规模上限 |
+| 单条目最多读音 | 4 | 单词义读音数上限 |
+| 单个列表字段 | 50 项 | 限制列表处理规模 |
 | 词库名 | 256 字节 | 展示与索引成本 |
 | JSON 嵌套深度 | 8 | 防深递归解析 |
 | 单次读取块 | 32 KiB | 流式读取的计数粒度 |
