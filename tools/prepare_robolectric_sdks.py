@@ -16,6 +16,7 @@ MAVEN_CENTRAL = "https://repo.maven.apache.org/maven2/org/robolectric/android-al
 class Artifact(NamedTuple):
     version: str
     sha256: str
+    bytes: int
 
     @property
     def filename(self) -> str:
@@ -25,8 +26,8 @@ class Artifact(NamedTuple):
 # Robolectric 4.14.1 selects i7. API 34 is explicit in tests; API 35 is the
 # manifest-target default and the highest SDK used for compile-time resources.
 ARTIFACTS = (
-    Artifact("14-robolectric-10818077-i7", "3fdac2d463f431c6b8d83b9d0ca739e795de75fffedee648c6761bd4bd864701"),
-    Artifact("15-robolectric-12650502-i7", "33c2d7cc4186d4605269d5d411fa1818972c5b30a9f70bfbbd3d430b076af52f"),
+    Artifact("14-robolectric-10818077-i7", "3fdac2d463f431c6b8d83b9d0ca739e795de75fffedee648c6761bd4bd864701", 151142227),
+    Artifact("15-robolectric-12650502-i7", "33c2d7cc4186d4605269d5d411fa1818972c5b30a9f70bfbbd3d430b076af52f", 199527464),
 )
 
 
@@ -40,17 +41,35 @@ def sha256(path: Path) -> str:
 
 def download(url: str, target: Path) -> None:
     # Retry only transient transfer errors handled by curl, not integrity failures.
-    subprocess.run(
+    response = subprocess.run(
         ["curl", "--fail", "--silent", "--show-error", "--proto", "=https",
          "--connect-timeout", "15", "--max-time", "180", "--retry", "4",
-         "--retry-max-time", "180", "--output", str(target), url],
-        check=True,
+         "--retry-max-time", "180", "--output", str(target), "--write-out",
+         "%{http_code}\\n%{size_download}\\n%{content_type}\\n"
+         "%header{content-length}\\n%header{content-range}\\n", url],
+        stdout=subprocess.PIPE,
+        text=True,
     )
+    fields = response.stdout.splitlines()
+    if len(fields) < 5:
+        response.check_returncode()
+        raise ValueError("curl did not return transfer diagnostics")
+    status, byte_count, mime, length, content_range = fields[-5:]
+    # Only these public transfer fields are exposed; never output the body or raw headers.
+    print(
+        f"Maven Central HTTP {status}, download={byte_count} bytes, "
+        f"type={mime}, content-length={length or '-'}, range={content_range or '-'}",
+        flush=True,
+    )
+    response.check_returncode()
+    if status != "200":
+        raise ValueError(f"Maven Central did not return a complete HTTP 200 response for {target.name}")
 
 
 def prepare(artifact: Artifact, directory: Path, verify_only: bool = False) -> None:
     target = directory / artifact.filename
-    if not target.is_symlink() and target.is_file() and sha256(target) == artifact.sha256:
+    if (not target.is_symlink() and target.is_file() and target.stat().st_size == artifact.bytes
+            and sha256(target) == artifact.sha256):
         print(f"Verified cached {target.name}", flush=True)
         return
     if verify_only:
@@ -62,6 +81,9 @@ def prepare(artifact: Artifact, directory: Path, verify_only: bool = False) -> N
     with tempfile.TemporaryDirectory(prefix=".download-", dir=directory) as temporary:
         staged = Path(temporary) / target.name
         download(f"{MAVEN_CENTRAL}/{artifact.version}/{target.name}", staged)
+        size = staged.stat().st_size
+        if size != artifact.bytes:
+            raise ValueError(f"Incomplete SDK jar {target.name}: expected {artifact.bytes} bytes, got {size}")
         actual = sha256(staged)
         if actual != artifact.sha256:
             raise ValueError(

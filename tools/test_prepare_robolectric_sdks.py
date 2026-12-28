@@ -12,7 +12,7 @@ import prepare_robolectric_sdks as sdks
 
 class RuntimeCacheTest(unittest.TestCase):
     content = b"synthetic runtime fixture"
-    artifact = sdks.Artifact("test-i7", hashlib.sha256(content).hexdigest())
+    artifact = sdks.Artifact("test-i7", hashlib.sha256(content).hexdigest(), len(content))
 
     def setUp(self):
         directory = TemporaryDirectory()
@@ -48,11 +48,25 @@ class RuntimeCacheTest(unittest.TestCase):
 
     def test_wrong_download_checksum_never_replaces_cache(self):
         self.target.write_bytes(b"bad cache data")
-        with patch.object(sdks, "download", side_effect=lambda _, p: p.write_bytes(b"wrong jar")):
+        with patch.object(sdks, "download", side_effect=lambda _, p: p.write_bytes(b"x" * len(self.content))):
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 sdks.prepare(self.artifact, self.directory)
         self.assertEqual(self.target.read_bytes(), b"bad cache data")
         self.assertEqual(list(self.directory.iterdir()), [self.target])
+
+    def test_short_download_rejected_before_install(self):
+        with patch.object(sdks, "download", side_effect=lambda _, p: p.write_bytes(b"short")):
+            with self.assertRaisesRegex(ValueError, "Incomplete SDK jar"):
+                sdks.prepare(self.artifact, self.directory)
+        self.assertEqual(list(self.directory.iterdir()), [])
+
+    def test_http_partial_response_is_not_admitted(self):
+        response = subprocess.CompletedProcess(
+            ["curl"], 0, stdout="206\n5\napplication/java-archive\n5\nbytes 0-4/350\n"
+        )
+        with patch.object(sdks.subprocess, "run", return_value=response):
+            with self.assertRaisesRegex(ValueError, "complete HTTP 200"):
+                sdks.download("https://repo.maven.apache.org/example", self.target)
 
     def test_failed_download_does_not_leave_a_partial_jar(self):
         def fail_after_partial(_, path):
