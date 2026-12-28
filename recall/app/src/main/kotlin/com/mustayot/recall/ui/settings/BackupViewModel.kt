@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.InputStream
 import java.io.OutputStream
@@ -126,11 +127,13 @@ class BackupViewModel(private val container: AppContainer) : ViewModel() {
                         }
                     }
                     val manifest = openOutput()?.use { stream ->
-                        container.backup.export(
-                            output = stream,
-                            deviceTimezone = ZoneId.systemDefault().id,
-                            observer = observer,
-                        )
+                        container.autoBackups.lock.withLock {
+                            container.backup.export(
+                                output = stream,
+                                deviceTimezone = ZoneId.systemDefault().id,
+                                observer = observer,
+                            )
+                        }
                     } ?: throw IllegalStateException("无法写入所选文件")
                     manifest
                 }
@@ -220,11 +223,14 @@ class BackupViewModel(private val container: AppContainer) : ViewModel() {
                         },
                     )
                     val input = opener() ?: throw IllegalStateException("无法读取备份文件")
-                    val restored = container.backup.restore(input, request)
+                    val restored = input.use {
+                        container.autoBackups.lock.withLock { container.backup.restore(it, request) }
+                    }
                     if (restored is RestoreOutcome.Committed) {
                         // Commit is final. A catalog failure cannot be reported as a failed restore.
                         // Its transaction rolls back and the startup gate retries on restart.
                         try {
+                            com.mustayot.recall.ui.home.HomeViewModel.restoreSelection(container)
                             com.mustayot.recall.data.BuiltinCatalog(container.context, container.database).prepare()
                         } catch (cancelled: kotlinx.coroutines.CancellationException) {
                             throw cancelled

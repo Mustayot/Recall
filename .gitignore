@@ -37,3 +37,9 @@ Desktop.ini
 
 # 注意：evidence/ 下的 *.log 和 *.xml 是测试证据，属于有意保留的内容，
 # 不要在这里加 *.log 之类的全局忽略规则。
+
+# 本机迁移备份和发布签名材料
+/.temp/
+*.jks
+*.keystore
+*.p12

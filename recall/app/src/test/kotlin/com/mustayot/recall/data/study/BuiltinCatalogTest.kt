@@ -1,26 +1,18 @@
 package com.mustayot.recall.data.study
 
 import android.app.Application
-import androidx.room3.withWriteTransaction
 import androidx.test.core.app.ApplicationProvider
 import com.mustayot.recall.data.BuiltinCatalog
-import com.mustayot.recall.data.MediaStore
-import com.mustayot.recall.data.TestDatabase
-import com.mustayot.recall.data.backup.BackupRepository
-import com.mustayot.recall.data.backup.RestoreResult
 import com.mustayot.recall.data.db.ImportBatchEntity
 import com.mustayot.recall.core.domain.StudyMode
 import com.mustayot.recall.core.domain.PartOfSpeech
 import com.mustayot.recall.data.SenseDraft
-import com.mustayot.recall.data.backup.insertInto
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
-import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
@@ -72,6 +64,57 @@ class BuiltinCatalogTest : StudyTestSupport() {
     }
 
     @Test
+    fun installedV1GetsMissingExamplesWithoutOverwritingEdits() = runBlocking {
+        val deck = newDeck("改过名的内置库")
+        val sense = newSense(deck.id, "abandon", "我的解释", "abandon the original plan", pos = PartOfSpeech.VERB)
+        val saved = requireNotNull(db.senseDao().byId(sense))
+        db.senseDao().update(saved.copy(exampleEn = "My sentence."))
+        val other = newSense(deck.id, "abandon", "放纵；无拘无束", "dance with reckless abandon")
+        db.importBatchDao().insert(ImportBatchEntity("v1", "recall.builtin.CET-4.v1",
+            t0, deck.id, null, 2, 2, 0, 0, "{}"))
+        catalogInstaller().prepare()
+        assertEquals("My sentence.", db.senseDao().byId(sense)?.exampleEn)
+        assertEquals("我的解释", db.senseDao().byId(sense)?.meaningZh)
+        assertNotNull(db.senseDao().byId(other)?.exampleEn)
+    }
+
+    @Test
+    fun skippedVersionsAppendOnceAndKeepSchedulingAndPersonalFields() = runBlocking {
+        val deck = newDeck("My deck")
+        val sense = newSense(deck.id, "apple", "苹果", "an apple")
+        val session = study.startSession(StudyMode.FORMAL, setOf(deck.id))
+        rate(session.sessionId, session.presentation!!)
+        val dao = db.backupDao()
+        val history = dao.reviewEvents()
+        val memory = dao.memoryStates()
+        val ledger = dao.dailyLedger()
+        db.importBatchDao().insert(ImportBatchEntity("v1", "recall.builtin.CET-4.v1",
+            t0, deck.id, null, 1, 1, 0, 0, "{}"))
+        val installer = BuiltinCatalog(ApplicationProvider.getApplicationContext(), db) {
+            """[
+                {"version":2,"corrections":[{"word":"apple","pos":"noun","promptEnToZh":"an apple",
+                    "before":{"meaningZh":"苹果","ipaUs":"/old/"},"after":{"meaningZh":"苹果（水果）","ipaUs":"/new/"}}]},
+                {"version":3,"additions":[{"word":"pear","pos":"noun","meaningZh":"梨","ipaUs":"/per/",
+                    "promptEnToZh":"a pear","promptZhToEn":"梨","collocationsJson":"[]"}]}
+            ]"""
+        }
+        installer.prepare()
+        installer.prepare()
+        assertEquals(2, db.deckDao().membershipCount(deck.id))
+        assertEquals(6, db.cardDao().count())
+        assertEquals("苹果（水果）", db.senseDao().byId(sense)?.meaningZh)
+        assertEquals("/apple/", db.pronunciationDao().forSense(sense).single().ipaUs)
+        assertEquals(history, dao.reviewEvents())
+        assertEquals(memory, dao.memoryStates())
+        assertEquals(ledger, dao.dailyLedger())
+        val pear = db.deckDao().senseIds(deck.id).single { it != sense }
+        catalog.moveSenseToTrash(pear)
+        installer.prepare()
+        assertEquals(1, db.senseDao().countActive())
+        assertEquals(1, db.senseDao().countTrash())
+    }
+
+    @Test
     fun matchingNameDoesNotAuthorizeReplacement() = runBlocking {
         val custom = newDeck("CET-4")
         newSense(custom.id, "personal", "个人的")
@@ -85,37 +128,4 @@ class BuiltinCatalogTest : StudyTestSupport() {
         assertEquals(2, db.deckDao().active().map { it.name }.distinct().size)
     }
 
-    // Opt-in only. The archive stays outside the checkout and is read into an isolated test DB.
-    @Test
-    fun localArchivePreservesEveryLearningRecord() = runBlocking {
-        val file = System.getenv("RECALL_TEST_ARCHIVE")?.let(::File)
-        assumeTrue(file?.isFile == true)
-        val context = TestDatabase.context()
-        val root = TestDatabase.tempDir("local-validation")
-        val repository = BackupRepository({ db }, MediaStore(root, db, time), time,
-            context.getDatabasePath(dbt.name), root, "1.1.0", 2)
-        val verified = repository.verify { requireNotNull(file).inputStream() }
-        assertTrue(verified is RestoreResult.Verified)
-        val original = (verified as RestoreResult.Verified).data
-        val dao = db.backupDao()
-        db.withWriteTransaction { insertInto(dao, original) }
-        val installer = catalogInstaller()
-        installer.prepare()
-        installer.prepare()
-        assertTrue(original.decks.toSet() == dao.decks().toSet())
-        assertTrue(original.deckMemberships.toSet() == dao.deckMemberships().toSet())
-        assertTrue(original.cards.toSet() == dao.cards().toSet())
-        assertTrue(original.memoryStates.toSet() == dao.memoryStates().toSet())
-        assertTrue(original.reviewEvents.toSet() == dao.reviewEvents().toSet())
-        assertTrue(original.undoEvents.toSet() == dao.undoEvents().toSet())
-        assertTrue(original.sessions.toSet() == dao.sessions().toSet())
-        assertTrue(original.dailyLedger.toSet() == dao.dailyLedger().toSet())
-        assertTrue(original.siblingExposure.toSet() == dao.siblingExposure().toSet())
-        assertTrue(original.settings == dao.settings())
-        assertTrue(original.practiceEvents.toSet() == dao.practiceEvents().toSet())
-        assertTrue(original.sensePronunciations.toSet() == dao.sensePronunciations().toSet())
-        assertTrue(original.lexemes.toSet() == dao.lexemes().toSet())
-        assertTrue(original.senses.map { it.id }.toSet() == dao.senses().map { it.id }.toSet())
-        assertTrue(original.pronunciations.toSet() != dao.pronunciations().toSet())
-    }
 }

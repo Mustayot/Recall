@@ -294,7 +294,7 @@ class BackupRepository(
         try {
             work.mkdirs()
             val archive = File(work, "archive.zip")
-            copyArchive(openInput(), archive, work)
+            openInput().use { copyArchive(it, archive, work) }
             val staged = File(work, "staged")
             return when (val validation = validator.validate(archive, staged)) {
                 is ArchiveValidation.Rejected -> RestoreResult.Corrupt(

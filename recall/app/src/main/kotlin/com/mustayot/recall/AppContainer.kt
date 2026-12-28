@@ -39,6 +39,7 @@ class AppContainer(val context: Context) {
     val timeProvider: TimeProvider = SystemTimeProvider
     val baseDir: File = context.filesDir
     val tts = TtsManager(context)
+    internal val autoBackups = com.mustayot.recall.data.backup.AutoBackups(context)
     val reminders = ReminderScheduler(context)
     val networkResume = NetworkResumeScheduler(context)
 

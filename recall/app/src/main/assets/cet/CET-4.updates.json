@@ -1,0 +1,33 @@
+[
+  {
+    "version": 2,
+    "corrections": [
+      {
+        "word": "abandon",
+        "pos": "noun",
+        "promptEnToZh": "dance with reckless abandon",
+        "before": {
+          "exampleEn": null,
+          "exampleZh": null
+        },
+        "after": {
+          "exampleEn": "The children danced with reckless abandon.",
+          "exampleZh": "孩子们尽情地跳舞。"
+        }
+      },
+      {
+        "word": "abandon",
+        "pos": "verb",
+        "promptEnToZh": "abandon the original plan",
+        "before": {
+          "exampleEn": null,
+          "exampleZh": null
+        },
+        "after": {
+          "exampleEn": "Heavy rain forced us to abandon the original plan.",
+          "exampleZh": "大雨迫使我们放弃了原定计划。"
+        }
+      }
+    ]
+  }
+]

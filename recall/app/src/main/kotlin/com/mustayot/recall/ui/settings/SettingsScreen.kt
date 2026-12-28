@@ -155,6 +155,13 @@ fun SettingsScreen(
 
         SettingsSubPage.BACKUP -> BackupPage(
             state = backup,
+            automatic = container.autoBackups.enabled.collectAsStateWithLifecycle().value,
+            automaticFailed = container.autoBackups.failed.collectAsStateWithLifecycle().value,
+            snapshots = container.autoBackups.files.collectAsStateWithLifecycle().value,
+            onToggleAutomatic = container.autoBackups::toggle,
+            onPreviewSnapshot = { file ->
+                backupViewModel.pickBackup("自动备份 " + file.name.take(10)) { file.inputStream() }
+            },
             onBack = { page = SettingsSubPage.OVERVIEW },
             onExportCsv = { csvLauncher.launch("recall-history.csv") },
             onCreateBackup = { backupLauncher.launch("recall-backup.zip") },

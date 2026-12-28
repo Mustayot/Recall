@@ -1,0 +1,20 @@
+[
+  {
+    "version": 2,
+    "corrections": [
+      {
+        "word": "abbreviation",
+        "pos": "noun",
+        "promptEnToZh": "an abbreviation for a technical term",
+        "before": {
+          "exampleEn": null,
+          "exampleZh": null
+        },
+        "after": {
+          "exampleEn": "The label uses an abbreviation for a technical term.",
+          "exampleZh": "标签上用了一个专业术语的缩写。"
+        }
+      }
+    ]
+  }
+]
