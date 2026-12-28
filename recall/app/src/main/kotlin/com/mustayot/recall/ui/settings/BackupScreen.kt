@@ -35,6 +35,11 @@ import com.mustayot.recall.ui.theme.RecallDimens
 @Composable
 fun BackupPage(
     state: BackupUiState,
+    automatic: Boolean,
+    automaticFailed: Boolean,
+    snapshots: List<java.io.File>,
+    onToggleAutomatic: () -> Unit,
+    onPreviewSnapshot: (java.io.File) -> Unit,
     onBack: () -> Unit,
     onExportCsv: () -> Unit,
     onCreateBackup: () -> Unit,
@@ -104,6 +109,26 @@ fun BackupPage(
                 item(key = "exportPhase") { NoticePanel(text = phase) }
             }
 
+            item(key = "automatic") {
+                GroupPanel {
+                    GroupRow(
+                        title = "本机自动备份",
+                        subtitle = "退到后台后更新，每天一份，最多保留 7 天。卸载会清除本机副本，换机前请另存完整备份。",
+                        enabled = !state.busy,
+                        onClick = onToggleAutomatic,
+                        trailing = {
+                            androidx.compose.material3.Switch(
+                                checked = automatic, onCheckedChange = null, enabled = !state.busy,
+                            )
+                        },
+                    )
+                }
+            }
+            if (automatic && automaticFailed) {
+                item(key = "automaticFailure") {
+                    NoticePanel(text = "上次自动备份失败，请检查剩余空间或手动创建完整备份。", tone = RecallNoticeTone.DANGER)
+                }
+            }
             item(key = "restoreHeader") { SectionHeader(title = "从备份恢复") }
             item(key = "pick") {
                 Column(verticalArrangement = Arrangement.spacedBy(RecallDimens.spacing8)) {
@@ -113,6 +138,26 @@ fun BackupPage(
                         enabled = !state.busy,
                         fillWidth = true,
                     )
+                }
+            }
+
+            if (snapshots.isNotEmpty() && state.preview == null) {
+                item(key = "snapshots") {
+                    GroupPanel {
+                        snapshots.forEachIndexed { index, file ->
+                            if (index > 0) GroupDivider()
+                            GroupRow(
+                                title = "自动备份 " + file.name.take(10),
+                                subtitle = java.time.Instant.ofEpochMilli(file.lastModified())
+                                    .atZone(java.time.ZoneId.systemDefault())
+                                    .format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")) +
+                                    " · " + BackupViewModel.formatBytes(file.length()),
+                                value = "预览",
+                                enabled = !state.busy,
+                                onClick = { onPreviewSnapshot(file) },
+                            )
+                        }
+                    }
                 }
             }
 

@@ -16,6 +16,12 @@ CET-4 and CET-6 are available offline on first launch. CET-6 covers the addition
 
 The [vocabulary datasets](recall/app/src/main/assets/cet/NOTICE.txt) are licensed separately under CC BY-NC-SA 4.0. The MIT license applies to the app code.
 
+## Release baseline and backups
+
+Version 1.0.0 (code 1) is the first signed release. Before uninstalling a debug build, export a complete ZIP outside the app and verify its preview. Install the release, restore the ZIP and restart. The CSV cannot restore scheduling state.
+
+Android schedules local backups after the app goes into the background. Settings lets you turn them off or restore a verified daily snapshot. Up to seven days are kept in app-private storage. Uninstalling or clearing app data removes them. Future upgrades apply [catalog revisions](docs/catalog-updates.md) in order while preserving study records and user edits.
+
 ## Directory Structure
 
 ```

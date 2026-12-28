@@ -1,4 +1,4 @@
-Recall CET-4 and CET-6 vocabulary data, revision 1
+Recall CET-4 and CET-6 vocabulary data, revision 2 (revision 1 base plus example sentences)
 
 Vocabulary selection based on CETVocabulary by exam-data
 https://github.com/exam-data/CETVocabulary

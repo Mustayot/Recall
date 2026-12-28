@@ -120,7 +120,8 @@ internal class DataJsonStreamReader(
             if (!firstElement) expect(',')
             firstElement = false
             skipWhitespace()
-            val raw = captureElement()
+            val limit = if (field == BackupData.FIELD_SESSIONS) MAX_SESSION_CHARS else MAX_ELEMENT_CHARS
+            val raw = captureElement(limit)
             sink.onElement(field, raw)
             rows++
         }
@@ -128,7 +129,7 @@ internal class DataJsonStreamReader(
     }
 
     /** 抓取一个数组元素：按括号配对 + 字符串状态，直到配对归零。 */
-    private fun captureElement(): String {
+    private fun captureElement(limit: Int): String {
         val start = peek()
         if (start == '{'.code || start == '['.code) {
             val builder = StringBuilder(512)
@@ -139,8 +140,8 @@ internal class DataJsonStreamReader(
                 val ch = nextChar()
                 if (ch < 0) throw invalid("元素在文件结尾被截断")
                 builder.append(ch.toChar())
-                if (builder.length > MAX_ELEMENT_CHARS) {
-                    throw invalid("单个元素超过 $MAX_ELEMENT_CHARS 字符")
+                if (builder.length > limit) {
+                    throw invalid("单个元素超过 $limit 字符")
                 }
                 if (inString) {
                     when {
@@ -268,6 +269,8 @@ internal class DataJsonStreamReader(
     companion object {
         /** 单个元素（一行记录）的字符上限：正常实体约 0.5~1 KB，这里留足 64 KiB。 */
         const val MAX_ELEMENT_CHARS = 64 * 1024
+        // A full-deck practice session stores thousands of card IDs in queueCardIdsJson.
+        const val MAX_SESSION_CHARS = 2 * 1024 * 1024
     }
 }
 
@@ -338,6 +341,8 @@ internal class StreamingDataLoader(
                     if (rawJson.length > maxElementChars) maxElementChars = rawJson.length
                     elementCount++
                     sink.accept(rawJson)
+                    // Never accumulate a page of large session queues in memory.
+                    if (rawJson.length > DataJsonStreamReader.MAX_ELEMENT_CHARS) sink.flush()
                 }
 
                 override suspend fun onTableEnd(field: String, rows: Int) {

@@ -15,6 +15,14 @@ class MainActivity : ComponentActivity() {
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* result ignored */ }
 
+    override fun onStop() {
+        super.onStop()
+        val container = (application as RecallApplication).container
+        if (!isChangingConfigurations && container.gate is AppContainer.RecoveryGate.Ready) {
+            container.autoBackups.schedule()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

@@ -163,6 +163,14 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
     )
 
     companion object {
+        // Previous ZIP formats store the source decks on the session, not in preferences.
+        internal suspend fun restoreSelection(container: AppContainer) {
+            val session = container.database.sessionDao().activeFormal()
+            val ids = session?.let { com.mustayot.recall.data.JsonCodec.decodeStrings(it.deckIdsJson).toSet() }
+            container.context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit().putStringSet(KEY_SELECTED_DECKS, ids).apply()
+        }
+
         private const val PREFS_NAME = "recall.ui_prefs"
         private const val KEY_SELECTED_DECKS = "home.selected_deck_ids"
 
