@@ -6,8 +6,12 @@ pluginManagement {
             maven("https://maven.aliyun.com/repository/central")
         } else {
             google()
+            // Kotlin publishes distinct marker POMs to the Portal and Central.
+            // Resolve plugin markers from the Portal, matching the existing checksums.
+            gradlePluginPortal {
+                content { includeModuleByRegex(".*", ".*\\.gradle\\.plugin") }
+            }
             mavenCentral()
-            gradlePluginPortal()
         }
     }
 }
