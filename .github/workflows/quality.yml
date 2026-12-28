@@ -1,0 +1,68 @@
+name: Android quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality:
+    name: Android quality gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      RECALL_REAL_NETWORK: '0'
+    defaults:
+      run:
+        working-directory: recall
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up JDK 21
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate Gradle Wrapper and configure caching
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: Ensure Android SDK packages are installed
+        run: |
+          set -euo pipefail
+          : "${ANDROID_HOME:?Android SDK is missing from the runner}"
+          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ||
+                ! -x "$ANDROID_HOME/build-tools/36.0.0/aapt2" ]]; then
+            sdkmanager --sdk_root="$ANDROID_HOME" --licenses < <(yes) > /dev/null
+            sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.0.0"
+          fi
+      - name: Run host tests, debug lint, and debug assembly
+        run: ./gradlew --no-daemon --console=plain :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+      - name: Check committed Room schemas
+        run: |
+          git status --porcelain -- app/schemas
+          if [[ -n "$(git status --porcelain -- app/schemas)" ]]; then
+            echo "::error::Room schema exports changed. Review and commit the generated schemas and relevant migration tests."
+            exit 1
+          fi
+      - name: Upload test and lint reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: android-quality-reports
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            recall/core/build/test-results/test/*.xml
+            recall/app/build/test-results/testDebugUnitTest/*.xml
+            recall/app/build/reports/lint-results-debug.*
