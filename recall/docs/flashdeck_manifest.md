@@ -1,8 +1,7 @@
 # `.flashdeck` 包格式与读音关联（v1）
 
-> R1 整改 R05 的落地文档。实现见 `core/.../core/flashdeck/**`、
-> `app/.../data/ImportRepository.kt`（`importFlashdeck` / `exportFlashdeck`）。
-> 与本文件配套的 JSON 协议见 `docs/import_v1.schema.json`。
+> 实现见 [Core Flashdeck 模块](../core/src/main/kotlin/com/mustayot/recall/core/flashdeck)和 [`ImportRepository.kt`](../app/src/main/kotlin/com/mustayot/recall/data/ImportRepository.kt)（`importFlashdeck` / `exportFlashdeck`）。
+> 与本文件配套的 JSON 协议见[导入 schema](import_v1.schema.json)。
 
 ## 1. 这是什么
 

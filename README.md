@@ -8,7 +8,7 @@
 
 # Recall
 
-A fully offline Android flashcard app for vocabulary, with a Chinese UI. Built with Compose + Material3, it ships a from-scratch FSRS-6 spaced-repetition scheduler.
+An offline Android flashcard app for vocabulary, with a Chinese UI. It uses Compose and Material 3 and an FSRS-6 scheduler.
 
 ## Built-in vocabulary
 
@@ -22,34 +22,27 @@ Version 1.0.0 (code 1) is the first signed release. Before uninstalling a debug 
 
 Android schedules local backups after the app goes into the background. Settings lets you turn them off or restore a verified daily snapshot. Up to seven days are kept in app-private storage. Uninstalling or clearing app data removes them. Future upgrades apply [catalog revisions](docs/catalog-updates.md) in order while preserving study records and user edits.
 
-## Directory Structure
+## Documentation
 
-```
-project-english\
-├─ recall\                Android project
-│  ├─ app\                  Compose UI layer + Room database + deck import + pronunciation
-│  │  └─ schemas\            Room database v1~v3 schema exports
-│  ├─ core\                 Pure JVM logic: FSRS-6 scheduling, queue planning, import validation
-│  ├─ docs\                  Project docs: shared contracts, import schema, third-party licenses, user guide
-│  ├─ gradle\               wrapper + version catalog + dependency verification
-│  ├─ build.gradle.kts / settings.gradle.kts / gradle.properties
-│  └─ gradlew / gradlew.bat
-├─ docs\                   Project documentation
-│  ├─ icon.png               App icon (transparent, 512×512)
-│  ├─ HANDOFF.md             Dev handoff notes (environment, known issues, open items)
-│  ├─ TESTING.md             Test summary: 506 cases, results and breakdown
-│  ├─ Recall_V1_*_Contract.md   Per-phase implementation contracts
-│  └─ *_REPORT.md            Per-phase delivery & remediation reports
-├─ tools\env.ps1           Toolchain environment script
-├─ LICENSE                 MIT
-└─ README.md
+- [User guide (Chinese)](recall/docs/USER_GUIDE.md)
+- [Deck import schema](recall/docs/import_v1.schema.json) · [Flashdeck format](recall/docs/flashdeck_manifest.md) · [Backup format](recall/docs/backup-format.md)
+- [Catalog revisions (Chinese)](docs/catalog-updates.md) · [Pronunciation status](docs/pronunciation.md)
+
+## Directory structure
+
+```text
+recall/
+  app/       Android app and Room schema exports
+  core/      Scheduling, queue planning and input validation
+  docs/      User guide, import and backup formats, examples and credits
+  gradle/    Wrapper, version catalog and dependency verification
+docs/        Catalog updates, verification and pronunciation status
+tools/       Local environment and CI helper scripts
 ```
 
 ## Third-Party & Credits
 
-- **FSRS-6 algorithm**: The scheduler implementation references the Kotlin reference
-  implementation and FSRS spec at [yalexaner/fsrs-kt](https://github.com/yalexaner/fsrs-kt).
-  This project's `:core` module is self-written and does not bundle upstream code.
+The Kotlin scheduler is a minimal port of [Py-FSRS 6.3.3](https://github.com/open-spaced-repetition/py-fsrs). See the [third-party notices](recall/docs/THIRD_PARTY_LICENSES.md) for attribution and the separate vocabulary licenses.
 
 ## License
 
@@ -57,4 +50,4 @@ project-english\
 
 ## Engineering
 
-[Engineering setup and CI](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
+[Engineering setup and CI](CONTRIBUTING.md) · [Verification guide](docs/verification.md) · [Agent instructions](AGENTS.md) · [Historical documents](https://github.com/Mustayot/Recall/tree/3bdf2e5851ad6152345ac7462f47d8a1d483e6dc/docs)
