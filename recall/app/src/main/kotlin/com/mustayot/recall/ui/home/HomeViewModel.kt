@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** 可选词库（首页「学习范围」选择器）。 */
+/** 可选词库（首页「新词范围」选择器）。 */
 data class DeckOption(
     val id: String,
     val name: String,
@@ -56,7 +56,7 @@ data class HomeUiState(
 }
 
 /**
- * 首页状态：今日指标、会话能否继续、学习范围（多词库选择，记住上次选择）。
+ * 首页状态：今日指标、会话能否继续、新词范围（多词库选择，记住上次选择）。
  *
  * 所有数值来自 `container.study.homeMetrics()` 与 `container.study.resumeSession()`，不使用任何演示数字。
  */

@@ -12,7 +12,7 @@ A fully offline Android flashcard app for vocabulary, with a Chinese UI. Built w
 
 ## Built-in vocabulary
 
-CET-4 and CET-6 are available offline on first launch. CET-6 covers the additional level-six vocabulary. Selecting both decks alternates new senses between them after due reviews. Changing the selection keeps learning history and the daily allowance.
+CET-4 and CET-6 are available offline on first launch. CET-6 covers the additional level-six vocabulary. In daily study, the home screen selection controls which decks supply new senses. Multiple decks take turns introducing new senses. Previously studied senses from all decks remain on their review schedule. Switching decks preserves completed work and the shared daily allowance. This applies to built-in, imported and custom decks.
 
 The [vocabulary datasets](recall/app/src/main/assets/cet/NOTICE.txt) are licensed separately under CC BY-NC-SA 4.0. The MIT license applies to the app code.
 
