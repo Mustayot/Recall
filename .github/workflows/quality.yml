@@ -46,7 +46,19 @@ jobs:
             sdkmanager --sdk_root="$ANDROID_HOME" --licenses < <(yes) > /dev/null
             sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;36.0.0"
           fi
+      - name: Restore pinned Robolectric SDK cache
+        id: robolectric_cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/recall-robolectric-sdks
+          key: recall-robolectric-sdks-v1-${{ hashFiles('tools/prepare_robolectric_sdks.py') }}
+      - name: Verify and prefetch Robolectric Android SDK jars
+        run: |
+          python3 -m unittest discover -s ../tools -p test_prepare_robolectric_sdks.py
+          python3 ../tools/prepare_robolectric_sdks.py "$RUNNER_TEMP/recall-robolectric-sdks"
       - name: Run host tests, debug lint, and debug assembly
+        env:
+          RECALL_ROBOLECTRIC_SDK_DIR: ${{ runner.temp }}/recall-robolectric-sdks
         run: ./gradlew --no-daemon --console=plain :core:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
       - name: Check committed Room schemas
         run: |
@@ -55,6 +67,12 @@ jobs:
             echo "::error::Room schema exports changed. Review and commit the generated schemas and relevant migration tests."
             exit 1
           fi
+      - name: Save verified Robolectric SDK cache on main
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.robolectric_cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/recall-robolectric-sdks
+          key: ${{ steps.robolectric_cache.outputs.cache-primary-key }}
       - name: Upload test and lint reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
