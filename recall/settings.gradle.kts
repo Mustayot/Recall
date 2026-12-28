@@ -1,10 +1,17 @@
 pluginManagement {
     repositories {
-        // Local policy proxy blocks dl.google.com; the aliyun mirrors are reachable and
-        // serve the same artifacts (recorded in evidence/p0/environment/).
-        maven("https://maven.aliyun.com/repository/gradle-plugin")
-        maven("https://maven.aliyun.com/repository/google")
-        maven("https://maven.aliyun.com/repository/central")
+        if (providers.gradleProperty("recallUseMirrors").orNull == "true") {
+            maven("https://maven.aliyun.com/repository/gradle-plugin")
+            maven("https://maven.aliyun.com/repository/google")
+            maven("https://maven.aliyun.com/repository/central")
+        } else {
+            google()
+            // Kotlin publishes distinct marker POMs to the Portal and Central.
+            // Resolve plugin markers from the Portal, matching the existing checksums.
+            gradlePluginPortal {
+                content { includeModuleByRegex(".*", ".*\\.gradle\\.plugin") }
+            }
+        }
         mavenCentral()
     }
 }
@@ -12,8 +19,12 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        maven("https://maven.aliyun.com/repository/google")
-        maven("https://maven.aliyun.com/repository/central")
+        if (providers.gradleProperty("recallUseMirrors").orNull == "true") {
+            maven("https://maven.aliyun.com/repository/google")
+            maven("https://maven.aliyun.com/repository/central")
+        } else {
+            google()
+        }
         mavenCentral()
     }
 }

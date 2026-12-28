@@ -54,3 +54,7 @@ project-english\
 ## License
 
 [MIT](LICENSE) © 2026 Mustayot
+
+## Engineering
+
+[Engineering setup and CI](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
