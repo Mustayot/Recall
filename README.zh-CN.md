@@ -44,8 +44,7 @@ tools/       本地构建环境与 CI 辅助脚本
 
 ## 第三方与致谢
 
-- **FSRS-6 算法**：调度器实现参考 [yalexaner/fsrs-kt](https://github.com/yalexaner/fsrs-kt)
-  的 Kotlin 参考实现与 FSRS 规范。本项目的 `:core` 模块为自行编写，未包含上游代码。
+Recall 自行实现应用、学习队列和导入等逻辑，FSRS-6 调度器则是 [Py-FSRS 6.3.3](https://github.com/open-spaced-repetition/py-fsrs) 的 Kotlin 最小移植（MIT）。应用不链接上游 Python 包；署名及词库许可见[第三方声明](recall/docs/THIRD_PARTY_LICENSES.md)。
 
 ## 许可
 
