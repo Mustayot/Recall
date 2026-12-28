@@ -91,6 +91,7 @@ data class PromptAuditRow(
 )
 
 data class HomeCardRow(
+    val inScope: Boolean,
     val lexemeId: String,
     val lastReviewUtcMillis: Long?,
     val introduced: Boolean,
@@ -123,6 +124,9 @@ interface StudyDao {
                s.meaningZh, s.promptEnToZh, s.promptZhToEn, m.state, m.dueUtcMillis,
                l.id AS lexemeId, m.lastReviewUtcMillis,
                c.pausedAtUtcMillis,
+               (:allDecks OR EXISTS (
+                   SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
+               )) AS inScope,
                (EXISTS (SELECT 1 FROM daily_ledger dl WHERE dl.senseId = s.id)
                  OR EXISTS (SELECT 1 FROM review_events re WHERE re.senseId = s.id AND re.undone = 0)) AS introduced,
                (SELECT COUNT(*) FROM senses sibling
@@ -133,9 +137,7 @@ interface StudyDao {
           LEFT JOIN memory_states m ON m.cardId = c.id
          WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
            AND (:includeAudio OR c.direction != 'audio_to_meaning')
-           AND (:allDecks OR EXISTS (
-               SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
-           ))
+           AND (inScope OR introduced OR m.lastReviewUtcMillis IS NOT NULL)
         """,
     )
     suspend fun homeCardRows(allDecks: Boolean, deckIds: List<String>, includeAudio: Boolean): List<HomeCardRow>
@@ -197,7 +199,7 @@ interface StudyDao {
           FROM cards c
           JOIN senses s ON s.id = c.senseId
           JOIN lexemes l ON l.id = s.lexemeId
-          JOIN deck_memberships dm ON dm.senseId = s.id
+          LEFT JOIN deck_memberships dm ON dm.senseId = s.id AND dm.deckId IN (:deckIds)
           LEFT JOIN memory_states m ON m.cardId = c.id
           LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM review_events WHERE undone = 0 GROUP BY senseId) re
                  ON re.senseId = s.id
@@ -211,11 +213,12 @@ interface StudyDao {
           LEFT JOIN (SELECT lexemeId AS lexemeId, COUNT(*) AS c FROM senses
                       WHERE deletedAtUtcMillis IS NULL GROUP BY lexemeId) sc ON sc.lexemeId = l.id
          WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
-           AND dm.deckId IN (:deckIds)
+           AND (dm.deckId IS NOT NULL OR
+                (:includeLearned AND (m.lastReviewUtcMillis IS NOT NULL OR re.c IS NOT NULL OR dla.c IS NOT NULL)))
          GROUP BY c.id
         """
     )
-    suspend fun queueRowsForDecks(learningDay: String, deckIds: List<String>): List<QueueRow>
+    suspend fun queueRowsForDecks(learningDay: String, deckIds: List<String>, includeLearned: Boolean): List<QueueRow>
 
     @Query(
         """

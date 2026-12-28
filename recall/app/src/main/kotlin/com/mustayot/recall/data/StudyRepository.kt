@@ -336,10 +336,11 @@ class StudyRepository(
         )
     }
 
-    /** Resumes the single active session; rebuilds the queue when the learning day moved on. */
+    /** Replan the unfinished session on a new day or a change of new-word sources. */
     suspend fun resumeSession(scope: Set<String>? = null): SessionStart? {
         val session = db.sessionDao().activeFormal() ?: return null
-        if (scope != null && JsonCodec.decodeStrings(session.deckIdsJson).toSet() != scope) return null
+        val previousScope = JsonCodec.decodeStrings(session.deckIdsJson).toSet()
+        val deckIds = scope ?: previousScope
         val now = timeProvider.nowUtcMillis()
         val learningDay = settings.calendar().learningDayOf(now).toString()
         var known: Map<String, AudioAvailability> = emptyMap()
@@ -347,10 +348,8 @@ class StudyRepository(
         var excludedByReason: Map<String, Int> = emptyMap()
         var excludedCount = 0
         var audioExcluded = 0
-        val current = if (session.learningDay != learningDay) {
-            // Cross-day: re-validate the whole queue; already rated data is untouched.
+        val current = if (session.learningDay != learningDay || deckIds != previousScope) {
             val settingsRow = settings.current()
-            val deckIds = JsonCodec.decodeStrings(session.deckIdsJson).toSet()
             val outcome = planQueue(
                 deckIds = deckIds,
                 learningDay = learningDay,
@@ -363,13 +362,21 @@ class StudyRepository(
             excludedByReason = outcome.excludedByReason
             excludedCount = outcome.plan.excluded.size
             audioExcluded = outcome.audioUnavailable.size
+            // Keep today's completed slots. Their cursor is part of the unique rating ID,
+            // and a learning card may already be due again when the source changes.
+            val completed = if (session.learningDay == learningDay) {
+                decodeQueue(session).take(session.queueCursor)
+            } else {
+                emptyList()
+            }
             val rebuilt = session.copy(
+                deckIdsJson = JsonCodec.encodeStrings(deckIds.toList()),
                 learningDay = learningDay,
                 queueCardIdsJson = JsonCodec.json.encodeToString(
                     cardIdsSerializer,
-                    outcome.plan.items.map { it.card.cardId },
+                    completed + outcome.plan.items.map { it.card.cardId },
                 ),
-                queueCursor = 0,
+                queueCursor = completed.size,
                 currentPresentationCardId = null,
                 currentPresentationId = null,
                 revealed = false,
@@ -737,7 +744,7 @@ class StudyRepository(
         val rawRows = if (deckIds.isEmpty()) {
             db.studyDao().practiceRows()
         } else {
-            db.studyDao().queueRowsForDecks(learningDay, deckIds.toList())
+            db.studyDao().queueRowsForDecks(learningDay, deckIds.toList(), includeLearned = false)
         }
 
         // R04：练习会话同样不允许把没有可播放发音的听音卡放出来（放出来也用不了）。
@@ -945,7 +952,8 @@ class StudyRepository(
             }
         }
         val weak = studyDao.weakCardCount(WEAK_LAPSE_THRESHOLD, deckIds.isEmpty(), deckIds.toList())
-        val totalSenses = rawRows.mapTo(hashSetOf()) { it.prompt.senseId }.size
+        // Practice remains limited to the selected decks, even when formal reviews come from elsewhere.
+        val totalSenses = rawRows.asSequence().filter { it.inScope }.map { it.prompt.senseId }.toSet().size
         return HomeMetrics(
             dueReviews = dueReviews,
             dueLearning = dueLearning,
@@ -954,7 +962,7 @@ class StudyRepository(
             introducedToday = introducedToday,
             totalSenses = totalSenses,
             weakCount = weak,
-            hasAnySense = totalSenses > 0,
+            hasAnySense = rawRows.isNotEmpty(),
             nextAvailableUtcMillis = nextDue,
         )
     }
@@ -1024,7 +1032,7 @@ class StudyRepository(
         var cursor = working.queueCursor
 
         // Extend the queue with cards that became due while studying (e.g. 1m/10m steps).
-        if (cursor >= queue.size) {
+        if (working.mode == StudyMode.FORMAL.code && cursor >= queue.size) {
             val extended = extendQueue(working, queue)
             if (extended.size != queue.size) {
                 queue = extended
@@ -1222,7 +1230,7 @@ class StudyRepository(
         val rawRows = if (deckIds.isEmpty()) {
             db.studyDao().queueRowsAllDecks(learningDay)
         } else {
-            db.studyDao().queueRowsForDecks(learningDay, deckIds.toList())
+            db.studyDao().queueRowsForDecks(learningDay, deckIds.toList(), includeLearned = true)
         }
         // 发音功能暂停：听音卡不进入学习队列、不计入待复习/学习任务统计（保留历史记录与代码）。
         val rows = if (AudioFeatureGate.pronunciationEnabled) {

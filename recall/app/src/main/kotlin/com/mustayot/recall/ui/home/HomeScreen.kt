@@ -68,7 +68,7 @@ import com.mustayot.recall.ui.theme.RecallDimens
  *
  * `recall.` + 真实日期 + 英文编辑式标题；主区域是**一张**浅紫容器，里面并列
  * 「待复习 / 待学新词义」两项真实指标，下方是全宽开始/继续按钮；再下面是对等的
- * 自由练习 / 薄弱词汇两个入口；学习范围（多词库）保留在开始之前。
+ * 自由练习 / 薄弱词汇两个入口；新词范围（多词库）保留在开始之前。
  *
  * 所有数字来自 `container.study.homeMetrics(deckIds)` 与 `resumeSession()`，
  * 没有任何演示数值；「本周活动」在没有可靠口径时不显示（契约允许省略）。
@@ -146,17 +146,17 @@ fun HomeScreen(
                 if (state.decks.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(RecallDimens.spacing12))
                     SectionHeader(
-                        title = "学习范围",
+                        title = "新词范围",
                         supporting = state.selectionLabel,
                         trailing = { TopBarTextAction(text = "更改", onClick = { showDeckDialog = true }) },
                     )
                     HintLine(
                         text = if (state.selectedDeckIds.isEmpty()) {
-                            "当前使用全部词库。"
+                            "已学词按原计划复习。"
                         } else {
                             state.decks.filter { it.id in state.selectedDeckIds }
                                 .joinToString("、") { it.name }
-                                .ifBlank { "当前使用全部词库。" }
+                                .ifBlank { "全部词库" }
                         },
                     )
                 }
@@ -174,7 +174,7 @@ fun HomeScreen(
                         title = "自由练习",
                         detail = "不改变正式进度",
                         actionLabel = "开始",
-                        enabled = state.hasAnySense,
+                        enabled = state.totalSenses > 0,
                         onClick = {
                             onStartStudy(StudyMode.FREE_PRACTICE, state.selectedDeckIds, false)
                         },
@@ -393,7 +393,7 @@ private fun PracticeTile(
     }
 }
 
-/** 学习范围选择：勾选若干词库，或回到「全部词库」。 */
+/** 新词范围选择：勾选若干词库，或回到「全部词库」。 */
 @Composable
 private fun DeckSelectionDialog(
     decks: List<DeckOption>,
@@ -409,14 +409,14 @@ private fun DeckSelectionDialog(
         containerColor = colors.surface,
         titleContentColor = colors.onSurface,
         textContentColor = colors.onSurfaceSecondary,
-        title = { Text(text = "选择词库", style = typography.body.copy(fontWeight = FontWeight.SemiBold)) },
+        title = { Text(text = "选择新词范围", style = typography.body.copy(fontWeight = FontWeight.SemiBold)) },
         text = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState()),
             ) {
-                SectionLabel(text = "不选任何词库 = 使用全部词库")
+                SectionLabel(text = "新词从所选词库加入，已学词照常复习。")
                 DeckRow(
                     title = "全部词库",
                     subtitle = "包含所有词库与未分类词义",

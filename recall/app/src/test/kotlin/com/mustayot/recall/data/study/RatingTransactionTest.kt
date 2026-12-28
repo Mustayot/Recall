@@ -33,17 +33,18 @@ import org.robolectric.annotation.Config
 class RatingTransactionTest : StudyTestSupport() {
 
     @Test
-    fun changingScopeKeepsProgressAndRejectsUnrelatedResume() = runBlocking {
+    fun changingScopeKeepsSessionAndReplacesUnseenWords() = runBlocking {
         val a = newDeck("A").id
         val b = newDeck("B").id
         newSense(a, "apple", "苹果")
         newSense(a, "orange", "橙子")
-        newSense(b, "pear", "梨")
+        val pear = newSense(b, "pear", "梨")
         val first = study.startSession(StudyMode.FORMAL, setOf(a))
         rate(first.sessionId, first.presentation!!)
-        assertNull(study.resumeSession(setOf(b)))
-        assertEquals(first.sessionId, study.resumeSession(setOf(a))?.sessionId)
-        val second = study.startSession(StudyMode.FORMAL, setOf(b))
+        val second = study.resumeSession(setOf(b))!!
+        assertEquals(first.sessionId, second.sessionId)
+        assertEquals(pear, second.presentation!!.senseId)
+        assertEquals(second.presentation, study.resumeSession()?.presentation)
         rate(second.sessionId, second.presentation!!)
         assertEquals(2, study.homeMetrics(setOf(a)).introducedToday)
         assertEquals(1, study.homeMetrics(setOf(a)).newSensesAvailable)
@@ -62,7 +63,69 @@ class RatingTransactionTest : StudyTestSupport() {
         rate(first.sessionId, first.presentation!!)
         assertEquals(0, study.homeMetrics(setOf(b)).newSensesAvailable)
         assertNull(study.startSession(StudyMode.FORMAL, setOf(b)).presentation)
-        assertTrue(!study.homeMetrics(setOf(empty)).hasAnySense)
+        assertEquals(0, study.homeMetrics(setOf(empty)).totalSenses)
+    }
+
+    @Test
+    fun changingNewDeckKeepsDueLearningAndGlobalQuota() = runBlocking {
+        val old = newDeck("旧词库").id
+        val next = newDeck("自建词库").id
+        newSense(old, "apple", "苹果")
+        newSense(old, "orange", "橙子")
+        val fresh = newSense(next, "pear", "梨")
+        val first = study.startSession(StudyMode.FORMAL, setOf(old))
+        val learned = first.presentation!!
+        rate(first.sessionId, learned, Rating.AGAIN)
+        val remaining = study.homeMetrics(setOf(old)).newQuotaRemaining
+        time.set(t0 + 120_000L)
+        val metrics = study.homeMetrics(setOf(next))
+        assertEquals(1, metrics.dueLearning)
+        assertEquals(1, metrics.newSensesAvailable)
+        assertEquals(remaining, metrics.newQuotaRemaining)
+        val changed = study.resumeSession(setOf(next))!!
+        assertEquals(learned.cardId, changed.presentation!!.cardId)
+        assertEquals(1, changed.presentation!!.cursor)
+        assertEquals(3, changed.queueSize)
+        rate(changed.sessionId, changed.presentation!!, Rating.GOOD)
+        assertEquals(fresh, study.resumeSession(setOf(next))!!.presentation!!.senseId)
+        assertEquals(remaining, study.homeMetrics(setOf(next)).newQuotaRemaining)
+    }
+
+    @Test
+    fun emptyNewDeckStillReviewsUnfiledAndOtherDeckCards() = runBlocking {
+        val scope = setOf(newDeck("空词库").id)
+        val other = newDeck("其他词库").id
+        val a = newSense(null, "apple", "苹果")
+        val b = newSense(other, "orange", "橙子")
+        newSense(other, "pear", "梨")
+        seedDueReview(cardIdOf(a, CardDirection.EN_TO_ZH))
+        seedDueReview(cardIdOf(b, CardDirection.EN_TO_ZH))
+        val metrics = study.homeMetrics(scope)
+        assertEquals(2, metrics.dueReviews)
+        assertEquals(0, metrics.newSensesAvailable)
+        assertEquals(2, study.startSession(StudyMode.FORMAL, scope).queueSize)
+        assertNull(study.startPracticeSession(StudyMode.FREE_PRACTICE, scope).presentation)
+    }
+
+
+    @Test
+    fun exhaustedNewQuotaDoesNotBlockOtherDeckReviews() = runBlocking {
+        settings.update { it.copy(dailyNewSenseQuota = 1) }
+        val old = newDeck("A").id
+        val next = newDeck("B").id
+        newSense(old, "apple", "苹果")
+        newSense(next, "pear", "梨")
+        val session = study.startSession(StudyMode.FORMAL, setOf(old))
+        val card = session.presentation!!
+        rate(session.sessionId, card, Rating.AGAIN)
+        time.set(t0 + 120_000L)
+        val scope = setOf(next)
+        assertEquals(0, study.homeMetrics(scope).newSensesAvailable)
+        val resumed = study.resumeSession(scope)!!
+        assertEquals(card.cardId, resumed.presentation!!.cardId)
+        rate(resumed.sessionId, resumed.presentation!!, Rating.GOOD)
+        assertEquals(1, study.homeMetrics(scope).introducedToday)
+        assertEquals(0, study.homeMetrics(scope).newQuotaRemaining)
     }
 
     private suspend fun assertNoFormalWrites() {
