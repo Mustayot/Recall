@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  R1-A：发音音频改为「在线获取 + 本地持久缓存」，因此允许 INTERNET，但只允许 HTTPS。
-  见 docs/R1_CONTRACT.md 与 docs/R1_A_AUDIO.md。
--->
 <network-security-config>
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>

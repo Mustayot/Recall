@@ -8,7 +8,7 @@
 
 # Recall
 
-一个纯离线、中文界面的 Android 单词记忆应用。自研 FSRS-6 间隔重复调度，Compose + Material3 打造。
+一个中文界面的 Android 离线单词记忆应用。使用 FSRS-6 间隔重复调度与 Compose、Material 3。
 
 ## 内置词库与升级
 
@@ -24,33 +24,27 @@
 
 应用代码采用 MIT 许可。[内置词库数据](recall/app/src/main/assets/cet/NOTICE.txt) 单独采用 CC BY-NC-SA 4.0 许可。
 
+## 使用文档
+
+- [使用指南](recall/docs/USER_GUIDE.md)
+- [词库导入 schema](recall/docs/import_v1.schema.json) · [Flashdeck 格式](recall/docs/flashdeck_manifest.md) · [备份格式（英文）](recall/docs/backup-format.md)
+- [词库修订](docs/catalog-updates.md) · [发音状态（英文）](docs/pronunciation.md)
+
 ## 目录结构
 
-```
-project-english\
-├─ recall\                Android 工程
-│  ├─ app\                  Compose UI 层 + Room 数据库 + 词库导入 + 发音
-│  │  └─ schemas\            Room 数据库 v1~v3 schema 导出
-│  ├─ core\                 FSRS-6 调度、队列规划、导入校验等纯 JVM 逻辑
-│  ├─ docs\                 工程文档：共享契约、导入 schema、第三方许可、用户指南
-│  ├─ gradle\               wrapper + 版本目录 + 依赖校验
-│  ├─ build.gradle.kts / settings.gradle.kts / gradle.properties
-│  └─ gradlew / gradlew.bat
-├─ docs\                  项目文档
-│  ├─ icon.png              应用图标（透明底，512×512）
-│  ├─ HANDOFF.md            开发期交接手记（环境、已知问题、未完成事项）
-│  ├─ TESTING.md            测试概况：506 用例的结论与分布
-│  ├─ Recall_V1_*_Contract.md   各阶段实现契约
-│  └─ *_REPORT.md           各阶段交付与整改报告
-├─ tools\env.ps1          工具链环境变量脚本
-├─ LICENSE                MIT
-└─ README.md
+```text
+recall/
+  app/       Android 应用、Room schema
+  core/      调度、队列与导入校验
+  docs/      使用指南、导入与备份格式、示例和第三方声明
+  gradle/    Wrapper、版本目录与依赖校验
+docs/        词库修订、测试验证和发音状态
+tools/       本地构建环境与 CI 辅助脚本
 ```
 
 ## 第三方与致谢
 
-- **FSRS-6 算法**：调度器实现参考 [yalexaner/fsrs-kt](https://github.com/yalexaner/fsrs-kt)
-  的 Kotlin 参考实现与 FSRS 规范。本项目的 `:core` 模块为自行编写，未包含上游代码。
+Recall 自行实现应用、学习队列和导入等逻辑，FSRS-6 调度器则是 [Py-FSRS 6.3.3](https://github.com/open-spaced-repetition/py-fsrs) 的 Kotlin 最小移植（MIT）。应用不链接上游 Python 包；署名及词库许可见[第三方声明](recall/docs/THIRD_PARTY_LICENSES.md)。
 
 ## 许可
 
@@ -58,4 +52,4 @@ project-english\
 
 ## 工程开发
 
-[Engineering setup and CI](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
+[工程规范与 CI](CONTRIBUTING.md) · [验证说明](docs/verification.md) · [Agent 指南](AGENTS.md) · [历史文档](https://github.com/Mustayot/Recall/tree/3bdf2e5851ad6152345ac7462f47d8a1d483e6dc/docs)
