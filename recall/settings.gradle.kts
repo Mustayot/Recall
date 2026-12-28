@@ -11,8 +11,8 @@ pluginManagement {
             gradlePluginPortal {
                 content { includeModuleByRegex(".*", ".*\\.gradle\\.plugin") }
             }
-            mavenCentral()
         }
+        mavenCentral()
     }
 }
 
