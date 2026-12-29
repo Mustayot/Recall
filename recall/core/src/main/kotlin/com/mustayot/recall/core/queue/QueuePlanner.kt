@@ -8,6 +8,7 @@ import com.mustayot.recall.core.domain.QueueCard
 import com.mustayot.recall.core.domain.QueuePlan
 import com.mustayot.recall.core.domain.QueuedItem
 import java.time.LocalDate
+import java.util.PriorityQueue
 
 /**
  * Pure formal-queue planner. Frozen ordering (contract §13.3):
@@ -119,31 +120,22 @@ class QueuePlanner(
             }
         }
 
-        val orderedShortTerm = shortTerm.sortedWith(
-            compareBy({ it.card.dueUtcMillis }, { it.card.cardId }),
-        ).let { interleaveSiblings(it) }
-
-        val orderedInterval = interval.sortedWith(
-            compareBy({ it.card.dueUtcMillis }, { it.card.cardId }),
-        )
-
-        val orderedIntroduced = introducedNewDirection
-            .sortedWith(compareBy({ directionOrder(it.card.direction) }, { it.card.cardId }))
-            .let { distinctBySense(it) }
+        val byDue = compareBy<QueuedItem>({ it.card.dueUtcMillis }, { it.card.cardId })
+        shortTerm.sortWith(byDue)
+        interval.sortWith(byDue)
+        val orderedIntroduced = preferredDirections(introducedNewDirection).sortedWith(byDirection)
 
         // Select a direction per sense before allocating the global quota. Neither SQL
         // insertion order nor the number of cards attached to a sense affects its chances.
-        val candidates = brandNew.sortedWith(compareBy({ directionOrder(it.card.direction) }, { it.card.cardId }))
-            .distinctBy { it.card.senseId }
-        val orderedNew = rotateNew(candidates, learningDay, newSensesIntroducedToday, quotaRemaining)
+        val orderedNew = rotateNew(brandNew, learningDay, newSensesIntroducedToday, quotaRemaining)
         val selected = orderedNew.mapTo(hashSetOf()) { it.card.senseId }
         for (item in brandNew) if (item.card.senseId !in selected) {
             excluded += ExcludedCard(item.card.cardId, item.card.senseId, ExclusionReason.NEW_QUOTA_EXHAUSTED)
         }
 
-        val items = mutableListOf<QueuedItem>()
-        items += orderedShortTerm
-        items += orderedInterval
+        val items = ArrayList<QueuedItem>(shortTerm.size + interval.size + orderedIntroduced.size + orderedNew.size)
+        items += interleaveSiblings(shortTerm)
+        items += interval
         items += orderedIntroduced
         items += orderedNew
 
@@ -169,11 +161,8 @@ class QueuePlanner(
     ): List<QueuedItem> {
         if (limit == 0 || candidates.isEmpty()) return emptyList()
         // A stable per-sense rank survives removal of an answered card and process restarts.
-        val decks = candidates.groupBy { it.card.deckId }.toSortedMap().values.map { group ->
-            if (day.isEmpty()) group.iterator() else group.map { item ->
-                val rank = kotlin.random.Random((day + ":" + item.card.senseId).hashCode()).nextLong()
-                rank to item
-            }.sortedBy { it.first }.map { it.second }.iterator()
+        val decks = preferredDirections(candidates).groupBy { it.card.deckId }.toSortedMap().values.map { group ->
+            if (day.isEmpty()) group.sortedWith(byDirection).iterator() else rankedPrefix(group, day, limit).iterator()
         }
         val active = ArrayDeque(decks)
         // Rotate the starting deck across days, even for learners with a quota of one.
@@ -190,10 +179,38 @@ class QueuePlanner(
         }
     }
 
-    /** Keep at most one card per sense inside a bucket so a fresh sense is not shown twice in a row. */
-    private fun distinctBySense(items: List<QueuedItem>): List<QueuedItem> {
-        val seen = mutableSetOf<String>()
-        return items.filter { seen.add(it.card.senseId) }
+    private val byDirection = compareBy<QueuedItem>({ directionOrder(it.card.direction) }, { it.card.cardId })
+
+    private fun preferredDirections(items: List<QueuedItem>): Collection<QueuedItem> {
+        val best = linkedMapOf<String, QueuedItem>()
+        for (item in items) {
+            val previous = best[item.card.senseId]
+            if (previous == null || byDirection.compare(item, previous) < 0) best[item.card.senseId] = item
+        }
+        return best.values
+    }
+
+    private data class Ranked(val rank: Long, val item: QueuedItem)
+
+    /** A deck cannot supply more than the entire quota. Break rank collisions in the
+     * same direction/card order as the stable sort used before deck rotation. */
+    private fun rankedPrefix(group: List<QueuedItem>, day: String, limit: Int): List<QueuedItem> {
+        val order = compareBy<Ranked> { it.rank }.thenComparator { a, b -> byDirection.compare(a.item, b.item) }
+        fun ranked(item: QueuedItem) = Ranked(
+            kotlin.random.Random((day + ":" + item.card.senseId).hashCode()).nextLong(), item,
+        )
+        if (group.size <= limit) return group.map(::ranked).sortedWith(order).map { it.item }
+        val best = PriorityQueue(order.reversed())
+        for (item in group) {
+            val candidate = ranked(item)
+            if (best.size < limit) {
+                best.add(candidate)
+            } else if (order.compare(candidate, best.element()) < 0) {
+                best.remove()
+                best.add(candidate)
+            }
+        }
+        return best.sortedWith(order).map { it.item }
     }
 
     /**
@@ -202,16 +219,19 @@ class QueuePlanner(
      */
     private fun interleaveSiblings(items: List<QueuedItem>): List<QueuedItem> {
         if (items.size < 2) return items
-        val remaining = items.toMutableList()
-        val result = mutableListOf<QueuedItem>()
-        var lastLexeme: String? = null
-        while (remaining.isNotEmpty()) {
-            val index = remaining.indexOfFirst { it.card.lexemeId != lastLexeme }
-                .let { if (it >= 0) it else 0 }
-            val next = remaining.removeAt(index)
-            result += next
-            lastLexeme = next.card.lexemeId
+        // Only siblings of the last card can be waiting. After the next different
+        // lexeme, the oldest waiting sibling is always the earliest eligible card.
+        val waiting = ArrayDeque<QueuedItem>()
+        val result = ArrayList<QueuedItem>(items.size)
+        for (item in items) {
+            if (item.card.lexemeId == result.lastOrNull()?.card?.lexemeId) {
+                waiting.addLast(item)
+            } else {
+                result.add(item)
+                if (waiting.isNotEmpty()) result.add(waiting.removeFirst())
+            }
         }
+        result.addAll(waiting)
         return result
     }
 

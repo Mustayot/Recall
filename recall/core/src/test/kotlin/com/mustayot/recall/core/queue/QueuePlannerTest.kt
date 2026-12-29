@@ -30,6 +30,54 @@ import org.junit.Test
 class QueuePlannerTest {
 
     @Test
+    fun dueSiblingsAlwaysUseTheEarliestDifferentLexemeOrFallBackToTheHead() {
+        val random = kotlin.random.Random(731)
+        repeat(100) {
+            val groups = random.nextInt(1, 6)
+            val cards = List(60) { i ->
+                card("c$i", lexemeId = "lex-${random.nextInt(groups)}", due = now - i, lastReview = now - 500)
+            }
+            val remaining = cards.sortedBy { it.dueUtcMillis }.toMutableList()
+            val expected = mutableListOf<QueueCard>()
+            while (remaining.isNotEmpty()) {
+                val last = expected.lastOrNull()?.lexemeId
+                val next = remaining.indexOfFirst { it.lexemeId != last }.coerceAtLeast(0)
+                expected += remaining.removeAt(next)
+            }
+            val result = planner.plan(now, cards, setOf("lex-0"), 0, 0)
+            assertEquals(expected, result.items.map { it.card })
+            assertEquals(expected.indices.toList(), result.items.map { it.ordinal })
+            assertEquals(expected.filter { it.lexemeId == "lex-0" }.map { it.cardId }.sorted(), result.siblingExceptions)
+        }
+    }
+
+    @Test
+    fun boundedDailySelectionMatchesFullOrderIncludingCollidingRanksAndUnevenDecks() {
+        val day = "2026-12-27"
+        // These IDs have the same string hash, hence the same seeded daily rank.
+        val collisions = listOf(
+            card("a", senseId = "BB", direction = CardDirection.ZH_TO_EN),
+            card("z", senseId = "Aa"),
+        )
+        assertEquals("z", planner.plan(now, collisions, emptySet(), 1, 0, learningDay = day).items.single().card.cardId)
+        val cards = (0..100).flatMap { i ->
+            val deck = if (i < 2) "small" else "large"
+            listOf(
+                card("b$i", senseId = "s$i", direction = CardDirection.ZH_TO_EN).copy(deckId = deck),
+                card("c$i", senseId = "s$i").copy(deckId = deck),
+                card("a$i", senseId = "s$i").copy(deckId = deck),
+            )
+        }
+        val full = planner.plan(now, cards, emptySet(), 0, 2, quotaUnlimited = true, learningDay = day)
+        assertTrue(full.items.all { it.card.cardId.startsWith("a") })
+        for (limit in listOf(0, 1, 2, 7, 99, 101, 102)) {
+            val limited = planner.plan(now, cards.reversed(), emptySet(), limit + 2, 2, learningDay = day)
+            assertEquals(full.items.take(limit), limited.items)
+            assertEquals(3 * (101 - limit).coerceAtLeast(0), limited.excluded.size)
+        }
+    }
+
+    @Test
     fun inputOrderCannotDetermineNewQuota() {
         val cards = (1..20).map { card("word-$it") }
         assertEquals(plan(*cards.toTypedArray(), quota = 4).items,

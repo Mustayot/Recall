@@ -70,6 +70,7 @@ ksp {
 // R1 起：真实联网测试（R1-A 音频抓取）需要把本机策略代理与开关透传给测试 JVM。
 tasks.withType<Test>().configureEach {
     maxHeapSize = "4g"
+    systemProperty("recall.perf.pressure", System.getProperty("recall.perf.pressure", "false"))
     val proxy = System.getenv("HTTP_PROXY") ?: System.getenv("http_proxy") ?: ""
     systemProperty("recall.proxy", proxy)
     systemProperty("recall.realNetwork", (System.getenv("RECALL_REAL_NETWORK")

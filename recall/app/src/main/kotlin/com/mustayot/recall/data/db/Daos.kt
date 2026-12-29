@@ -24,7 +24,15 @@ data class CatalogSenseRow(
     val meaningZh: String,
 )
 
-data class CatalogDeckMembership(val senseId: String, val deckName: String)
+data class CatalogDeckMembership(val senseId: String, val deckName: String, val deckId: String)
+
+data class CatalogCard(val senseId: String, val id: String)
+
+data class CatalogReading(
+    val senseId: String,
+    @Embedded val reading: PronunciationEntity,
+    val hasMedia: Boolean,
+)
 
 data class DeckMembershipCount(@Embedded val deck: DeckEntity, val membershipTotal: Int)
 
@@ -40,6 +48,9 @@ interface LexemeDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(lexeme: LexemeEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertAll(rows: List<LexemeEntity>)
+
     @Update
     suspend fun update(lexeme: LexemeEntity)
 
@@ -49,11 +60,14 @@ interface LexemeDao {
     @Query("SELECT * FROM lexemes WHERE normalizedKey = :key AND deletedAtUtcMillis IS NULL")
     suspend fun byNormalizedKey(key: String): List<LexemeEntity>
 
+    @Query("SELECT * FROM lexemes WHERE normalizedKey IN (:keys) AND deletedAtUtcMillis IS NULL ORDER BY rowid")
+    suspend fun byNormalizedKeys(keys: List<String>): List<LexemeEntity>
+
     @Query("SELECT * FROM lexemes WHERE deletedAtUtcMillis IS NULL ORDER BY displayText")
     fun observeAll(): Flow<List<LexemeEntity>>
 
-    @Query("SELECT * FROM lexemes WHERE deletedAtUtcMillis IS NULL ORDER BY displayText")
-    suspend fun allActiveList(): List<LexemeEntity>
+    @Query("SELECT * FROM lexemes WHERE deletedAtUtcMillis IS NULL ORDER BY displayText LIMIT :limit")
+    suspend fun allActiveList(limit: Int = -1): List<LexemeEntity>
 
     @Query(
         "SELECT * FROM lexemes WHERE deletedAtUtcMillis IS NULL AND " +
@@ -73,6 +87,9 @@ interface SenseDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(sense: SenseEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertAll(rows: List<SenseEntity>)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(sense: SenseEntity)
 
@@ -85,6 +102,15 @@ interface SenseDao {
     @Query("SELECT * FROM senses WHERE lexemeId = :lexemeId AND deletedAtUtcMillis IS NULL ORDER BY pos, meaningZh")
     suspend fun activeForLexeme(lexemeId: String): List<SenseEntity>
 
+    @Query("SELECT * FROM senses WHERE lexemeId IN (:lexemeIds) AND deletedAtUtcMillis IS NULL ORDER BY pos, meaningZh, rowid")
+    suspend fun activeForLexemes(lexemeIds: List<String>): List<SenseEntity>
+
+    @Query(
+        "SELECT s.* FROM deck_memberships dm JOIN senses s ON s.id = dm.senseId " +
+            "WHERE dm.deckId = :deckId AND s.deletedAtUtcMillis IS NULL ORDER BY dm.senseId",
+    )
+    suspend fun activeInDeck(deckId: String): List<SenseEntity>
+
     @Query("SELECT * FROM senses WHERE lexemeId = :lexemeId ORDER BY pos, meaningZh")
     suspend fun allForLexeme(lexemeId: String): List<SenseEntity>
 
@@ -93,6 +119,16 @@ interface SenseDao {
 
     @Query("SELECT * FROM senses WHERE deletedAtUtcMillis IS NOT NULL ORDER BY deletedAtUtcMillis DESC")
     suspend fun trash(): List<SenseEntity>
+
+    @Query(
+        """
+        SELECT s.id AS senseId, COALESCE(l.displayText, '') AS word, s.pos, s.meaningZh
+        FROM senses s LEFT JOIN lexemes l ON l.id = s.lexemeId
+        WHERE s.deletedAtUtcMillis IS NOT NULL
+        ORDER BY s.deletedAtUtcMillis DESC
+        """,
+    )
+    suspend fun trashRows(): List<CatalogSenseRow>
 
     @Query("SELECT COUNT(*) FROM senses WHERE deletedAtUtcMillis IS NOT NULL")
     suspend fun countTrash(): Int
@@ -150,6 +186,9 @@ interface PronunciationDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(pronunciation: PronunciationEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(rows: List<PronunciationEntity>)
+
     @Query("SELECT * FROM pronunciations WHERE id = :id")
     suspend fun byId(id: String): PronunciationEntity?
 
@@ -159,8 +198,22 @@ interface PronunciationDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun linkSense(link: SensePronunciationEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun linkSenses(rows: List<SensePronunciationEntity>)
+
     @Query("SELECT p.* FROM pronunciations p JOIN sense_pronunciations sp ON sp.pronunciationId = p.id WHERE sp.senseId = :senseId")
     suspend fun forSense(senseId: String): List<PronunciationEntity>
+
+    @Query(
+        """
+        SELECT sp.senseId, p.*,
+               EXISTS (SELECT 1 FROM pronunciation_media pm JOIN media_assets m ON m.id = pm.mediaAssetId
+                       WHERE pm.pronunciationId = p.id) AS hasMedia
+        FROM sense_pronunciations sp JOIN pronunciations p ON p.id = sp.pronunciationId
+        WHERE sp.senseId IN (:senseIds)
+        """,
+    )
+    suspend fun readingsForSenses(senseIds: List<String>): List<CatalogReading>
 
     @Query("SELECT * FROM sense_pronunciations WHERE senseId = :senseId AND isDefault = 1 LIMIT 1")
     suspend fun defaultLink(senseId: String): SensePronunciationEntity?
@@ -228,6 +281,9 @@ interface DeckDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addMembership(membership: DeckMembershipEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addMemberships(rows: List<DeckMembershipEntity>)
+
     @Query("DELETE FROM deck_memberships WHERE deckId = :deckId AND senseId = :senseId")
     suspend fun removeMembership(deckId: String, senseId: String)
 
@@ -251,8 +307,8 @@ interface DeckDao {
     suspend fun activeDeckIdsForSense(senseId: String): List<String>
 
     @Query(
-        "SELECT dm.senseId, d.name AS deckName FROM deck_memberships dm JOIN decks d ON d.id = dm.deckId " +
-            "WHERE dm.senseId IN (:senseIds) AND d.deletedAtUtcMillis IS NULL ORDER BY d.name",
+        "SELECT dm.senseId, d.name AS deckName, d.id AS deckId FROM deck_memberships dm JOIN decks d ON d.id = dm.deckId " +
+            "WHERE dm.senseId IN (:senseIds) AND d.deletedAtUtcMillis IS NULL ORDER BY d.name, dm.rowid",
     )
     suspend fun activeDeckNamesForSenses(senseIds: List<String>): List<CatalogDeckMembership>
 
@@ -292,11 +348,17 @@ interface CardDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(card: CardEntity)
 
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertAll(rows: List<CardEntity>)
+
     @Query("SELECT * FROM cards WHERE id = :id")
     suspend fun byId(id: String): CardEntity?
 
     @Query("SELECT * FROM cards WHERE senseId = :senseId")
     suspend fun forSense(senseId: String): List<CardEntity>
+
+    @Query("SELECT senseId, id FROM cards WHERE senseId IN (:senseIds) ORDER BY rowid")
+    suspend fun cardIdsForSenses(senseIds: List<String>): List<CatalogCard>
 
     @Query("SELECT * FROM cards WHERE senseId = :senseId AND direction = :direction AND pronunciationVariantKey = :variantKey LIMIT 1")
     suspend fun find(senseId: String, direction: String, variantKey: String): CardEntity?
@@ -414,6 +476,18 @@ interface SessionDao {
     @Update
     suspend fun update(session: SessionEntity)
 
+    @Query(
+        """
+        UPDATE sessions
+        SET queueCursor = :cursor, currentPresentationCardId = :cardId,
+            currentPresentationId = :presentationId, revealed = :revealed, version = :version
+        WHERE id = :id
+        """,
+    )
+    suspend fun updateProgress(
+        id: String, cursor: Int, cardId: String?, presentationId: String?, revealed: Boolean, version: Long,
+    )
+
     @Query("SELECT * FROM sessions WHERE id = :id")
     suspend fun byId(id: String): SessionEntity?
 
@@ -425,6 +499,9 @@ interface SessionDao {
 
     @Query("UPDATE sessions SET endedAtUtcMillis = :at WHERE id = :id")
     suspend fun end(id: String, at: Long)
+
+    @Query("UPDATE sessions SET endedAtUtcMillis = :at WHERE endedAtUtcMillis IS NULL")
+    suspend fun endAllActive(at: Long)
 
     @Query("UPDATE sessions SET endedAtUtcMillis = :at WHERE endedAtUtcMillis IS NULL AND mode != 'formal'")
     suspend fun endActivePractice(at: Long)

@@ -90,15 +90,18 @@ data class PromptAuditRow(
     val lexemeSenseCount: Int,
 )
 
-data class HomeCardRow(
-    val inScope: Boolean,
+data class ScheduledHomeCard(
     val lexemeId: String,
     val lastReviewUtcMillis: Long?,
-    val introduced: Boolean,
     @Embedded val prompt: PromptAuditRow,
-    val state: Int?,
-    val dueUtcMillis: Long?,
-    val pausedAtUtcMillis: Long?,
+    val state: Int,
+    val dueUtcMillis: Long,
+)
+
+data class NewHomeCard(
+    val cursor: Long,
+    val lexemeId: String,
+    @Embedded val prompt: PromptAuditRow,
 )
 
 data class DeckStatsRow(
@@ -108,117 +111,146 @@ data class DeckStatsRow(
     val dueCount: Int,
 )
 
-data class WordCountRow(
-    val word: String,
-    val senseId: String,
-    val meaningZh: String,
-    val lapseCount: Int,
+data class DeckSenseProgress(val deckId: String, val name: String, val total: Int, val introduced: Int)
+
+data class DeckCardProgress(val deckId: String, val direction: String, val total: Int, val introduced: Int)
+
+data class PracticeCardRow(
+    val lexemeId: String,
+    val pausedAtUtcMillis: Long?,
+    @Embedded val prompt: PromptAuditRow,
 )
+
+data class FormalCardRow(
+    val deckId: String?,
+    val lexemeId: String,
+    val pausedAtUtcMillis: Long?,
+    @Embedded val prompt: PromptAuditRow,
+    val state: Int?,
+    val step: Int?,
+    val dueUtcMillis: Long?,
+    val stability: Double?,
+    val difficulty: Double?,
+    val lastReviewUtcMillis: Long?,
+    val senseEverRated: Boolean,
+    val introducedToday: Boolean,
+    val introducedAnyDay: Boolean,
+)
+
+private const val PROMPT_COLUMNS = """
+    c.id AS cardId, s.id AS senseId, l.displayText AS word, c.direction,
+    s.meaningZh, s.promptEnToZh, s.promptZhToEn,
+    (SELECT COUNT(*) FROM senses sibling
+     WHERE sibling.lexemeId = l.id AND sibling.deletedAtUtcMillis IS NULL) AS lexemeSenseCount
+"""
+
+private const val IN_SCOPE = """(:allDecks OR EXISTS (
+    SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
+))"""
+
+private const val INTRODUCED = """(
+    EXISTS (SELECT 1 FROM daily_ledger dl WHERE dl.senseId = s.id)
+    OR EXISTS (SELECT 1 FROM review_events re WHERE re.senseId = s.id AND re.undone = 0)
+)"""
+
+// Scan the history once, filtering out non-lapses before grouping. The cardId
+// index alone would fetch every wide event row in random card order.
+private const val WEAK_CARDS = """
+    SELECT cardId FROM review_events NOT INDEXED
+    WHERE rating = 1 AND stateBefore = 2 AND undone = 0
+    GROUP BY cardId HAVING COUNT(*) >= :threshold
+"""
 
 @Dao
 interface StudyDao {
-
+    // Library size includes paused cards. A sense with no visible directions does not count.
     @Query(
         """
-        SELECT c.id AS cardId, s.id AS senseId, l.displayText AS word, c.direction,
-               s.meaningZh, s.promptEnToZh, s.promptZhToEn, m.state, m.dueUtcMillis,
-               l.id AS lexemeId, m.lastReviewUtcMillis,
-               c.pausedAtUtcMillis,
-               (:allDecks OR EXISTS (
-                   SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
-               )) AS inScope,
-               (EXISTS (SELECT 1 FROM daily_ledger dl WHERE dl.senseId = s.id)
-                 OR EXISTS (SELECT 1 FROM review_events re WHERE re.senseId = s.id AND re.undone = 0)) AS introduced,
-               (SELECT COUNT(*) FROM senses sibling
-                WHERE sibling.lexemeId = l.id AND sibling.deletedAtUtcMillis IS NULL) AS lexemeSenseCount
+        SELECT COUNT(*) FROM senses s JOIN lexemes l ON l.id = s.lexemeId
+        WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL AND $IN_SCOPE
+          AND EXISTS (SELECT 1 FROM cards c WHERE c.senseId = s.id AND (:includeAudio OR c.direction != 'audio_to_meaning'))
+        """,
+    )
+    suspend fun homeSenseCount(allDecks: Boolean, deckIds: List<String>, includeAudio: Boolean): Int
+
+    // An empty selection can still have reviews or introduced siblings from other decks.
+    @Query(
+        """
+        SELECT EXISTS (
+            SELECT 1 FROM cards c JOIN senses s ON s.id = c.senseId JOIN lexemes l ON l.id = s.lexemeId
+            LEFT JOIN memory_states m ON m.cardId = c.id
+            WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+              AND (:includeAudio OR c.direction != 'audio_to_meaning')
+              AND (m.lastReviewUtcMillis IS NOT NULL OR $INTRODUCED)
+        )
+        """,
+    )
+    suspend fun hasLearnedCards(includeAudio: Boolean): Boolean
+
+    // CROSS JOIN keeps SQLite from starting with every unpaused card in a large
+    // library when only a small fraction have ever been scheduled.
+    @Query(
+        """
+        SELECT $PROMPT_COLUMNS, l.id AS lexemeId, m.state, m.dueUtcMillis, m.lastReviewUtcMillis
+        FROM memory_states m CROSS JOIN cards c ON c.id = m.cardId
+        CROSS JOIN senses s ON s.id = c.senseId CROSS JOIN lexemes l ON l.id = s.lexemeId
+        WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL AND c.pausedAtUtcMillis IS NULL
+          AND (:includeAudio OR c.direction != 'audio_to_meaning')
+          AND (m.lastReviewUtcMillis IS NOT NULL OR $IN_SCOPE OR $INTRODUCED)
+        """,
+    )
+    suspend fun scheduledHomeCards(allDecks: Boolean, deckIds: List<String>, includeAudio: Boolean): List<ScheduledHomeCard>
+
+    // Page through candidates, since several directions can share a sense and prompt
+    // checks may reject a whole page. The cursor is local to one read transaction.
+    @Query(
+        """
+        SELECT c.rowid AS cursor, $PROMPT_COLUMNS, l.id AS lexemeId
+        FROM cards c JOIN senses s ON s.id = c.senseId JOIN lexemes l ON l.id = s.lexemeId
+        WHERE c.rowid >= :firstRow AND c.pausedAtUtcMillis IS NULL
+          AND s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+          AND (:includeAudio OR c.direction != 'audio_to_meaning')
+          AND $IN_SCOPE AND NOT $INTRODUCED
+          AND NOT EXISTS (SELECT 1 FROM memory_states m WHERE m.cardId = c.id)
+        ORDER BY c.rowid LIMIT :limit
+        """,
+    )
+    suspend fun newHomeCards(
+        allDecks: Boolean, deckIds: List<String>, includeAudio: Boolean, firstRow: Long, limit: Int,
+    ): List<NewHomeCard>
+
+    // The planner only needs to know whether a rating or ledger row exists. Stop at
+    // the first match and keep learned cards in scope even outside the selected decks.
+    @Query(
+        """
+        SELECT $PROMPT_COLUMNS, l.id AS lexemeId, c.pausedAtUtcMillis,
+               CASE WHEN :allDecks THEN (
+                   SELECT MIN(dm.deckId) FROM deck_memberships dm JOIN decks d ON d.id = dm.deckId
+                   WHERE dm.senseId = s.id AND d.deletedAtUtcMillis IS NULL
+               ) ELSE (
+                   SELECT MIN(dm.deckId) FROM deck_memberships dm
+                   WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
+               ) END AS deckId,
+               m.state, m.step, m.dueUtcMillis, m.stability, m.difficulty, m.lastReviewUtcMillis,
+               EXISTS (SELECT 1 FROM review_events re WHERE re.senseId = s.id AND re.undone = 0) AS senseEverRated,
+               EXISTS (SELECT 1 FROM daily_ledger dl WHERE dl.senseId = s.id AND dl.learningDay = :learningDay) AS introducedToday,
+               EXISTS (SELECT 1 FROM daily_ledger dl WHERE dl.senseId = s.id) AS introducedAnyDay
           FROM cards c
           JOIN senses s ON s.id = c.senseId
           JOIN lexemes l ON l.id = s.lexemeId
           LEFT JOIN memory_states m ON m.cardId = c.id
          WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
            AND (:includeAudio OR c.direction != 'audio_to_meaning')
-           AND (inScope OR introduced OR m.lastReviewUtcMillis IS NOT NULL)
+           AND (:allDecks OR deckId IS NOT NULL OR m.lastReviewUtcMillis IS NOT NULL
+                OR introducedAnyDay OR senseEverRated)
         """,
     )
-    suspend fun homeCardRows(allDecks: Boolean, deckIds: List<String>, includeAudio: Boolean): List<HomeCardRow>
-
-    @Query(
-        """
-        SELECT (SELECT MIN(dm.deckId) FROM deck_memberships dm JOIN decks d ON d.id = dm.deckId
-                 WHERE dm.senseId = s.id AND d.deletedAtUtcMillis IS NULL) AS deckId,
-               c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
-               s.meaningZh AS meaningZh, c.direction AS direction,
-               c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
-               s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,
-               l.deletedAtUtcMillis AS lexemeDeletedAtUtcMillis,
-               m.state AS state, m.step AS step, m.dueUtcMillis AS dueUtcMillis,
-               m.stability AS stability, m.difficulty AS difficulty,
-               m.lastReviewUtcMillis AS lastReviewUtcMillis,
-               COALESCE(re.c, 0) AS senseEverRated,
-               COALESCE(dl.c, 0) AS introducedToday,
-               COALESCE(dla.c, 0) AS introducedAnyDay,
-               COALESCE(au.c, 0) AS audioAssetCount,
-               s.promptEnToZh AS promptEnToZh, s.promptZhToEn AS promptZhToEn,
-               COALESCE(sc.c, 1) AS lexemeSenseCount
-          FROM cards c
-          JOIN senses s ON s.id = c.senseId
-          JOIN lexemes l ON l.id = s.lexemeId
-          LEFT JOIN memory_states m ON m.cardId = c.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM review_events WHERE undone = 0 GROUP BY senseId) re
-                 ON re.senseId = s.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM daily_ledger WHERE learningDay = :learningDay GROUP BY senseId) dl
-                 ON dl.senseId = s.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM daily_ledger GROUP BY senseId) dla
-                 ON dla.senseId = s.id
-          LEFT JOIN (SELECT sp.senseId AS senseId, COUNT(*) AS c FROM pronunciation_media pm
-                       JOIN sense_pronunciations sp ON sp.pronunciationId = pm.pronunciationId
-                      GROUP BY sp.senseId) au ON au.senseId = s.id
-          LEFT JOIN (SELECT lexemeId AS lexemeId, COUNT(*) AS c FROM senses
-                      WHERE deletedAtUtcMillis IS NULL GROUP BY lexemeId) sc ON sc.lexemeId = l.id
-         WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
-        """
-    )
-    suspend fun queueRowsAllDecks(learningDay: String): List<QueueRow>
-
-    @Query(
-        """
-        SELECT MIN(dm.deckId) AS deckId, c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
-               s.meaningZh AS meaningZh, c.direction AS direction,
-               c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
-               s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,
-               l.deletedAtUtcMillis AS lexemeDeletedAtUtcMillis,
-               m.state AS state, m.step AS step, m.dueUtcMillis AS dueUtcMillis,
-               m.stability AS stability, m.difficulty AS difficulty,
-               m.lastReviewUtcMillis AS lastReviewUtcMillis,
-               COALESCE(re.c, 0) AS senseEverRated,
-               COALESCE(dl.c, 0) AS introducedToday,
-               COALESCE(dla.c, 0) AS introducedAnyDay,
-               COALESCE(au.c, 0) AS audioAssetCount,
-               s.promptEnToZh AS promptEnToZh, s.promptZhToEn AS promptZhToEn,
-               COALESCE(sc.c, 1) AS lexemeSenseCount
-          FROM cards c
-          JOIN senses s ON s.id = c.senseId
-          JOIN lexemes l ON l.id = s.lexemeId
-          LEFT JOIN deck_memberships dm ON dm.senseId = s.id AND dm.deckId IN (:deckIds)
-          LEFT JOIN memory_states m ON m.cardId = c.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM review_events WHERE undone = 0 GROUP BY senseId) re
-                 ON re.senseId = s.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM daily_ledger WHERE learningDay = :learningDay GROUP BY senseId) dl
-                 ON dl.senseId = s.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM daily_ledger GROUP BY senseId) dla
-                 ON dla.senseId = s.id
-          LEFT JOIN (SELECT sp.senseId AS senseId, COUNT(*) AS c FROM pronunciation_media pm
-                       JOIN sense_pronunciations sp ON sp.pronunciationId = pm.pronunciationId
-                      GROUP BY sp.senseId) au ON au.senseId = s.id
-          LEFT JOIN (SELECT lexemeId AS lexemeId, COUNT(*) AS c FROM senses
-                      WHERE deletedAtUtcMillis IS NULL GROUP BY lexemeId) sc ON sc.lexemeId = l.id
-         WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
-           AND (dm.deckId IS NOT NULL OR
-                (:includeLearned AND (m.lastReviewUtcMillis IS NOT NULL OR re.c IS NOT NULL OR dla.c IS NOT NULL)))
-         GROUP BY c.id
-        """
-    )
-    suspend fun queueRowsForDecks(learningDay: String, deckIds: List<String>, includeLearned: Boolean): List<QueueRow>
+    suspend fun formalCards(
+        learningDay: String,
+        allDecks: Boolean,
+        deckIds: List<String>,
+        includeAudio: Boolean,
+    ): List<FormalCardRow>
 
     @Query(
         """
@@ -263,14 +295,12 @@ interface StudyDao {
      */
     @Query(
         """
-        SELECT c.id AS cardId, s.id AS senseId, l.displayText AS word, c.direction AS direction,
-               s.meaningZh AS meaningZh, s.promptEnToZh AS promptEnToZh, s.promptZhToEn AS promptZhToEn,
-               (SELECT COUNT(*) FROM senses s2
-                 WHERE s2.lexemeId = l.id AND s2.deletedAtUtcMillis IS NULL) AS lexemeSenseCount
+        SELECT $PROMPT_COLUMNS
           FROM cards c
           JOIN senses s ON s.id = c.senseId
           JOIN lexemes l ON l.id = s.lexemeId
          WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+           AND c.direction != 'audio_to_meaning'
          ORDER BY l.displayText, c.direction
         """
     )
@@ -297,30 +327,18 @@ interface StudyDao {
 
     @Query(
         """
-        SELECT word, senseId, meaningZh, lapseCount FROM (
-            SELECT l.displayText AS word, s.id AS senseId, s.meaningZh AS meaningZh,
-                   (SELECT COUNT(*) FROM review_events re WHERE re.cardId = c.id AND re.rating = 1
-                      AND re.stateBefore = 2 AND re.undone = 0) AS lapseCount
-              FROM cards c JOIN senses s ON s.id = c.senseId JOIN lexemes l ON l.id = s.lexemeId
-             WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
-             GROUP BY c.id
-        )
-        WHERE lapseCount >= :threshold
-        ORDER BY lapseCount DESC, word
-        """
+        SELECT DISTINCT c.senseId
+        FROM ($WEAK_CARDS) weak CROSS JOIN cards c ON c.id = weak.cardId
+        """,
     )
-    suspend fun weakCards(threshold: Int): List<WordCountRow>
+    suspend fun weakSenseIds(threshold: Int): List<String>
 
     @Query(
         """
-        SELECT COUNT(*) FROM (
-            SELECT cardId FROM review_events
-            WHERE rating = 1 AND stateBefore = 2 AND undone = 0
-            GROUP BY cardId HAVING COUNT(*) >= :threshold
-        ) weak
-        JOIN cards c ON c.id = weak.cardId
-        JOIN senses s ON s.id = c.senseId
-        JOIN lexemes l ON l.id = s.lexemeId
+        SELECT COUNT(*) FROM ($WEAK_CARDS) weak
+        CROSS JOIN cards c ON c.id = weak.cardId
+        CROSS JOIN senses s ON s.id = c.senseId
+        CROSS JOIN lexemes l ON l.id = s.lexemeId
         WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
           AND (:allDecks OR EXISTS (
               SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
@@ -329,68 +347,53 @@ interface StudyDao {
     )
     suspend fun weakCardCount(threshold: Int, allDecks: Boolean = true, deckIds: List<String> = emptyList()): Int
 
+    // All-deck practice historically omits paused cards here. An explicit selection
+    // includes them for the per-reason counts, including cards shared across decks.
     @Query(
         """
-        SELECT NULL AS deckId, c.id AS cardId, s.id AS senseId, l.id AS lexemeId, l.displayText AS word,
-               s.meaningZh AS meaningZh, c.direction AS direction,
-               c.pronunciationId AS pronunciationId, c.pausedAtUtcMillis AS pausedAtUtcMillis,
-               s.deletedAtUtcMillis AS senseDeletedAtUtcMillis,
-               l.deletedAtUtcMillis AS lexemeDeletedAtUtcMillis,
-               m.state AS state, m.step AS step, m.dueUtcMillis AS dueUtcMillis,
-               m.stability AS stability, m.difficulty AS difficulty,
-               m.lastReviewUtcMillis AS lastReviewUtcMillis,
-               COALESCE(re.c, 0) AS senseEverRated,
-               0 AS introducedToday, 1 AS introducedAnyDay,
-               COALESCE(au.c, 0) AS audioAssetCount,
-               s.promptEnToZh AS promptEnToZh, s.promptZhToEn AS promptZhToEn,
-               COALESCE(sc.c, 1) AS lexemeSenseCount
+        SELECT $PROMPT_COLUMNS, l.id AS lexemeId, c.pausedAtUtcMillis
           FROM cards c JOIN senses s ON s.id = c.senseId JOIN lexemes l ON l.id = s.lexemeId
-          LEFT JOIN memory_states m ON m.cardId = c.id
-          LEFT JOIN (SELECT senseId, COUNT(*) AS c FROM review_events WHERE undone = 0 GROUP BY senseId) re
-                 ON re.senseId = s.id
-          LEFT JOIN (SELECT sp.senseId AS senseId, COUNT(*) AS c FROM pronunciation_media pm
-                       JOIN sense_pronunciations sp ON sp.pronunciationId = pm.pronunciationId
-                      GROUP BY sp.senseId) au ON au.senseId = s.id
-          LEFT JOIN (SELECT lexemeId AS lexemeId, COUNT(*) AS c FROM senses
-                      WHERE deletedAtUtcMillis IS NULL GROUP BY lexemeId) sc ON sc.lexemeId = l.id
-         WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL AND c.pausedAtUtcMillis IS NULL
-         ORDER BY l.displayText
-        """
+         WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+           AND ((:allDecks AND c.pausedAtUtcMillis IS NULL) OR EXISTS (
+               SELECT 1 FROM deck_memberships dm WHERE dm.senseId = s.id AND dm.deckId IN (:deckIds)
+           ))
+        """,
     )
-    suspend fun practiceRows(): List<QueueRow>
+    suspend fun practiceCards(allDecks: Boolean, deckIds: List<String>): List<PracticeCardRow>
 
     @Query("SELECT COUNT(DISTINCT senseId) FROM review_events WHERE undone = 0")
     suspend fun introducedSenseCount(): Int
 
+    // Visible sense totals exclude soft deletions. Introduction and card totals have
+    // always used all retained memberships, including histories still in the trash.
     @Query(
-        "SELECT COUNT(DISTINCT re.senseId) FROM review_events re JOIN deck_memberships dm ON dm.senseId = re.senseId " +
-            "WHERE dm.deckId = :deckId AND re.undone = 0",
+        """
+        SELECT d.id AS deckId, d.name,
+               COUNT(CASE WHEN s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL THEN l.id END) AS total,
+               COUNT(CASE WHEN EXISTS (
+                   SELECT 1 FROM review_events re WHERE re.senseId = dm.senseId AND re.undone = 0
+               ) THEN 1 END) AS introduced
+          FROM decks d LEFT JOIN deck_memberships dm ON dm.deckId = d.id
+          LEFT JOIN senses s ON s.id = dm.senseId
+          LEFT JOIN lexemes l ON l.id = s.lexemeId
+         WHERE d.deletedAtUtcMillis IS NULL
+         GROUP BY d.id
+         ORDER BY d.name, d.rowid
+        """,
     )
-    suspend fun introducedSenseCountForDeck(deckId: String): Int
+    suspend fun deckSenseProgress(): List<DeckSenseProgress>
 
     @Query(
-        "SELECT COUNT(DISTINCT m.cardId) FROM memory_states m JOIN cards c ON c.id = m.cardId " +
-            "JOIN deck_memberships dm ON dm.senseId = c.senseId WHERE dm.deckId = :deckId",
+        """
+        SELECT dm.deckId, c.direction, COUNT(*) AS total, COUNT(m.cardId) AS introduced
+          FROM decks d JOIN deck_memberships dm ON dm.deckId = d.id
+          JOIN cards c ON c.senseId = dm.senseId
+          LEFT JOIN memory_states m ON m.cardId = c.id
+         WHERE d.deletedAtUtcMillis IS NULL
+         GROUP BY dm.deckId, c.direction
+        """,
     )
-    suspend fun introducedCardCountForDeck(deckId: String): Int
-
-    @Query(
-        "SELECT COUNT(*) FROM cards c JOIN deck_memberships dm ON dm.senseId = c.senseId WHERE dm.deckId = :deckId",
-    )
-    suspend fun cardCountForDeck(deckId: String): Int
-
-    @Query(
-        "SELECT COUNT(DISTINCT m.cardId) FROM memory_states m JOIN cards c ON c.id = m.cardId " +
-            "JOIN deck_memberships dm ON dm.senseId = c.senseId " +
-            "WHERE dm.deckId = :deckId AND c.direction = :direction",
-    )
-    suspend fun introducedCardCountForDeckAndDirection(deckId: String, direction: String): Int
-
-    @Query(
-        "SELECT COUNT(*) FROM cards c JOIN deck_memberships dm ON dm.senseId = c.senseId " +
-            "WHERE dm.deckId = :deckId AND c.direction = :direction",
-    )
-    suspend fun cardCountForDeckAndDirection(deckId: String, direction: String): Int
+    suspend fun deckCardProgress(): List<DeckCardProgress>
 
     @Query(
         """

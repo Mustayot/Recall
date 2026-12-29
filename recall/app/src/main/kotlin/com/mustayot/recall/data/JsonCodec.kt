@@ -29,7 +29,7 @@ object JsonCodec {
     fun encodeStrings(values: List<String>): String = json.encodeToString(stringList, values)
 
     fun decodeStrings(raw: String?): List<String> {
-        if (raw.isNullOrBlank()) return emptyList()
+        if (raw.isNullOrBlank() || raw == "[]") return emptyList()
         return runCatching { json.decodeFromString(stringList, raw) }.getOrDefault(emptyList())
     }
 
@@ -37,7 +37,7 @@ object JsonCodec {
         json.encodeToString(synonymList, values.map { SynonymNoteDto(it.term, it.distinction) })
 
     fun decodeSynonymNotes(raw: String?): List<SynonymNote> {
-        if (raw.isNullOrBlank()) return emptyList()
+        if (raw.isNullOrBlank() || raw == "[]") return emptyList()
         return runCatching {
             json.decodeFromString(synonymList, raw).map { SynonymNote(it.term, it.distinction) }
         }.getOrDefault(emptyList())
@@ -47,7 +47,7 @@ object JsonCodec {
         json.encodeToString(sourceList, values.map { SourceRefDto(it.type, it.url, it.note) })
 
     fun decodeSources(raw: String?): List<SourceRef> {
-        if (raw.isNullOrBlank()) return emptyList()
+        if (raw.isNullOrBlank() || raw == "[]") return emptyList()
         return runCatching {
             json.decodeFromString(sourceList, raw).map { SourceRef(it.type, it.url, it.note) }
         }.getOrDefault(emptyList())

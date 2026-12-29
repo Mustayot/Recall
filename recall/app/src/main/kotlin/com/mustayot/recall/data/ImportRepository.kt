@@ -1,5 +1,6 @@
 package com.mustayot.recall.data
 
+import androidx.room3.withReadTransaction
 import androidx.room3.withWriteTransaction
 import com.mustayot.recall.core.domain.LexemeKind
 import com.mustayot.recall.core.domain.PartOfSpeech
@@ -34,7 +35,10 @@ import com.mustayot.recall.core.importing.PromptIssue
 import com.mustayot.recall.core.importing.PromptIssueAction
 import com.mustayot.recall.core.importing.ValidationOutcome
 import com.mustayot.recall.core.importing.toImportError
+import com.mustayot.recall.core.text.TextNormalization
 import com.mustayot.recall.core.time.TimeProvider
+import com.mustayot.recall.data.db.ExportMedia
+import com.mustayot.recall.data.db.ExportSense
 import com.mustayot.recall.data.db.ImportBatchEntity
 import com.mustayot.recall.data.db.PronunciationEntity
 import com.mustayot.recall.data.db.RecallDatabase
@@ -246,7 +250,7 @@ class ImportRepository(
         val previous = db.importBatchDao().byFingerprint(fingerprint)
         if (previous != null) return ImportResult.DuplicateFile(previous.reportJson)
 
-        val existing = existingSenses()
+        val existing = existingSenses(document)
         val preview = ImportPreviewBuilder.build(document, existing)
         val issues = promptIssuesFor(document, preview, existing, promptMode)
         if (promptMode == PromptIssueAction.REJECT && issues.isNotEmpty()) {
@@ -280,27 +284,38 @@ class ImportRepository(
         return ImportPromptGuard.inspect(document, existing, mode).filterNot { it.entryIndex in exactDuplicateIndexes }
     }
 
-    suspend fun existingSenses(): List<ExistingSense> {
-        val senses = db.senseDao().allActive()
-        return senses.mapNotNull { sense ->
-            val lexeme = db.lexemeDao().byId(sense.lexemeId) ?: return@mapNotNull null
-            if (lexeme.deletedAtUtcMillis != null) return@mapNotNull null
-            val pronunciations = db.pronunciationDao().forSense(sense.id)
-                .joinToString("|") { "${it.ipaUs}@${it.dialect}" }
-            ExistingSense(
-                senseId = sense.id,
-                lexemeId = lexeme.id,
-                normalizedWord = com.mustayot.recall.core.text.TextNormalization.normalizedKey(lexeme.displayText),
-                pos = PartOfSpeech.fromCode(sense.pos),
-                normalizedMeaningZh = com.mustayot.recall.core.text.TextNormalization.normalizedKey(sense.meaningZh),
-                contentFingerprint = listOf(
-                    com.mustayot.recall.core.text.TextNormalization.normalizedKey(lexeme.displayText),
-                    sense.pos,
-                    com.mustayot.recall.core.text.TextNormalization.normalizedKey(sense.meaningZh),
-                    sense.definitionEn?.let { com.mustayot.recall.core.text.TextNormalization.normalizedKey(it) } ?: "",
-                    pronunciations,
-                ).joinToString("\\u0001"),
-            )
+    suspend fun existingSenses(): List<ExistingSense> = existingSenses(null)
+
+    private suspend fun existingSenses(document: ImportDocument?): List<ExistingSense> {
+        val words = document?.entries?.mapTo(hashSetOf()) { TextNormalization.normalizedKey(it.word) }
+        val ids = document?.entries?.mapNotNullTo(hashSetOf()) { it.senseId?.lowercase() }.orEmpty()
+        return db.withReadTransaction {
+            val dao = db.importDao()
+            // Normalize the original spelling, including legacy/restored data. All parts of
+            // speech count for ambiguity, and a stable ID can match even after a rename.
+            val matches = linkedMapOf<String, String>()
+            for (key in dao.activeSenseKeys()) {
+                val word = TextNormalization.normalizedKey(key.word)
+                if (words == null || word in words || (ids.isNotEmpty() && key.senseId.lowercase() in ids)) {
+                    matches[key.senseId] = word
+                }
+            }
+            matches.keys.chunked(QUERY_BATCH_SIZE).flatMap { batch ->
+                dao.senseDetails(batch).map { sense ->
+                    val word = matches.getValue(sense.senseId)
+                    val meaning = TextNormalization.normalizedKey(sense.meaningZh)
+                    ExistingSense(
+                        senseId = sense.senseId,
+                        lexemeId = sense.lexemeId,
+                        normalizedWord = word,
+                        pos = PartOfSpeech.fromCode(sense.pos),
+                        normalizedMeaningZh = meaning,
+                        contentFingerprint = ImportPreviewBuilder.fingerprint(
+                            word, sense.pos, meaning, sense.definitionEn, sense.readings.orEmpty(),
+                        ),
+                    )
+                }
+            }
         }
     }
 
@@ -354,7 +369,7 @@ class ImportRepository(
             val previous = db.importBatchDao().byFingerprint(fingerprint)
             if (previous != null) return ImportResult.DuplicateFile(previous.reportJson)
 
-            val existing = existingSenses()
+            val existing = existingSenses(document)
             val preview = ImportPreviewBuilder.build(document, existing)
             val issues = promptIssuesFor(document, preview, existing, promptMode)
             if (promptMode == PromptIssueAction.REJECT && issues.isNotEmpty()) {
@@ -453,8 +468,7 @@ class ImportRepository(
         }
         val bindingsByEntry = allBindings.groupBy { it.entryIndex }
 
-        val existing = existingSenses()
-        val issues = promptIssues ?: promptIssuesFor(document, preview, existing, promptMode)
+        val issues = promptIssues ?: promptIssuesFor(document, preview, existingSenses(document), promptMode)
         val needsFixIndexes = if (promptMode == PromptIssueAction.MARK_NEEDS_FIX) {
             issues.map { it.entryIndex }.toSet()
         } else {
@@ -514,9 +528,28 @@ class ImportRepository(
         var conflicts = 0
         val messages = mutableListOf<String>()
 
+        // A single US reading without a media binding is already fully handled by
+        // catalog creation. Flush before other decisions so corrections, stable IDs
+        // and multi-reading entries see exactly the preceding rows in this transaction.
+        val pending = ArrayList<CatalogRepository.NewSense>()
+        suspend fun flushNewSenses() {
+            if (pending.isEmpty()) return
+            catalog.createSenses(pending, setOf(deckId))
+            created += pending.size
+            pending.clear()
+        }
         document.entries.forEachIndexed { index, entry ->
             val decision = previewByIndex.getValue(index).decision
             val entryBindings = bindingsByEntry[index].orEmpty()
+            val reading = entry.pronunciations.singleOrNull()
+            if (decision is PreviewDecision.CreateNew && entryBindings.isEmpty() && index !in needsFixIndexes &&
+                reading?.dialect == "en-US" && reading.ipaUs.isNotBlank()
+            ) {
+                pending += CatalogRepository.NewSense(entry.toDraft(), entry.senseId)
+                if (pending.size == CREATE_BATCH_SIZE) flushNewSenses()
+                return@forEachIndexed
+            }
+            flushNewSenses()
             when (decision) {
                 is PreviewDecision.ExactDuplicate -> {
                     catalog.addSenseToDeck(deckId, decision.existingSenseId)
@@ -597,6 +630,7 @@ class ImportRepository(
             }
         }
 
+        flushNewSenses()
         val report = ImportReport(
             deckId = deckId,
             deckName = document.deck.name,
@@ -808,7 +842,6 @@ class ImportRepository(
      * 局限：整个包在内存里组装（导出是显式用户动作，且音频逐条写入 zip，不额外驻留）。
      */
     suspend fun exportFlashdeck(deckId: String? = null): ByteArray {
-        val senseIds = if (deckId != null) db.deckDao().senseIds(deckId) else db.senseDao().allActive().map { it.id }
         val deckName = deckId?.let { db.deckDao().byId(it)?.name } ?: "导出词库"
 
         val entries = mutableListOf<ImportEntry>()
@@ -816,35 +849,17 @@ class ImportRepository(
         val files = mutableListOf<FlashdeckFileEntry>()
         val audioByName = LinkedHashMap<String, File>()
 
-        senseIds.forEach { senseId ->
-            val sense = db.senseDao().byId(senseId) ?: return@forEach
-            if (sense.deletedAtUtcMillis != null) return@forEach
-            val lexeme = db.lexemeDao().byId(sense.lexemeId) ?: return@forEach
-            // `forSense` 没有 ORDER BY，数据库返回顺序不代表导入时的读音顺序。
-            // 读音下标必须**稳定**（否则往返一次 p0/p1 就互换了），所以按
-            // 「该读音的音频关联里记录过的最小 pronunciationIndex」排序，没有关联的排后面用 ipaUs 兜底。
-            val orderedPronunciations = db.pronunciationDao().forSense(sense.id)
-                .map { pronunciation -> pronunciation to db.audioDao().mediaLinksFor(pronunciation.id) }
-                .sortedWith(
-                    compareBy(
-                        { (_, mediaLinks) ->
-                            mediaLinks.mapNotNull { it.pronunciationIndex }.minOrNull() ?: Int.MAX_VALUE
-                        },
-                        { (pronunciation, _) -> pronunciation.ipaUs },
-                    ),
-                )
-            if (orderedPronunciations.isEmpty()) return@forEach
-            val pronunciations = orderedPronunciations.map { it.first }
-
+        forEachExportSense(deckId) { row, orderedPronunciations ->
+            val sense = row.sense
             val entryIndex = entries.size
             entries += ImportEntry(
                 senseId = sense.id,
-                word = lexeme.displayText,
-                kind = lexeme.kind,
+                word = row.word,
+                kind = row.kind,
                 pos = sense.pos,
                 meaningZh = sense.meaningZh,
-                pronunciations = pronunciations.map {
-                    ImportPronunciation(ipaUs = it.ipaUs, dialect = it.dialect, spokenForm = it.spokenForm)
+                pronunciations = orderedPronunciations.map { (reading, _) ->
+                    ImportPronunciation(ipaUs = reading.ipaUs, dialect = reading.dialect, spokenForm = reading.spokenForm)
                 },
                 definitionEn = sense.definitionEn,
                 exampleEn = sense.exampleEn,
@@ -864,8 +879,7 @@ class ImportRepository(
             )
 
             orderedPronunciations.forEachIndexed { pronunciationIndex, (pronunciation, mediaLinks) ->
-                mediaLinks.forEach { mediaLink ->
-                    val asset = db.audioDao().mediaById(mediaLink.mediaAssetId) ?: return@forEach
+                mediaLinks.forEach { (mediaLink, asset) ->
                     val file = mediaStore.fileFor(asset.relativePath)
                     if (!file.isFile) return@forEach
                     val extension = asset.relativePath.substringAfterLast('.')
@@ -930,6 +944,36 @@ class ImportRepository(
             }
         }
         return out.toByteArray()
+    }
+
+    private data class ExportReading(val reading: PronunciationEntity, val media: List<ExportMedia>)
+
+    /** Iterate in the original sense order. Both the entry and pronunciation index
+     * are used by the audio manifest and must survive a round trip. */
+    private suspend fun forEachExportSense(
+        deckId: String?,
+        emit: (ExportSense, List<ExportReading>) -> Unit,
+    ) = db.withReadTransaction {
+        val dao = db.importDao()
+        val ids = if (deckId == null) dao.activeSenseIds() else db.deckDao().senseIds(deckId)
+        val order = compareBy<ExportReading>(
+            { row -> row.media.minOfOrNull { it.link.pronunciationIndex ?: Int.MAX_VALUE } ?: Int.MAX_VALUE },
+            { it.reading.ipaUs },
+        )
+        for (page in ids.chunked(QUERY_BATCH_SIZE)) {
+            val senses = dao.exportSenses(page).associateBy { it.sense.id }
+            val readings = db.pronunciationDao().readingsForSenses(senses.keys.toList())
+            val bySense = readings.groupBy { it.senseId }
+            val media = readings.filter { it.hasMedia }.map { it.reading.id }.distinct()
+                .chunked(QUERY_BATCH_SIZE).flatMap { dao.exportMedia(it) }.groupBy { it.link.pronunciationId }
+            for (id in page) {
+                val sense = senses[id] ?: continue
+                val pronunciations = bySense[id] ?: continue
+                emit(sense, pronunciations.map {
+                    ExportReading(it.reading, media[it.reading.id].orEmpty())
+                }.sortedWith(order))
+            }
+        }
     }
 
     // ------------------------------------------------------------------ 内部工具
@@ -1006,6 +1050,9 @@ class ImportRepository(
     )
 
     companion object {
+        private const val CREATE_BATCH_SIZE = 250
+        private const val QUERY_BATCH_SIZE = 900
+
         val LIMITS: ImportProtocol = ImportProtocol
 
         /** R06 待修正标记（写进 `senses.sourcesJson` 的保留来源类型）。 */

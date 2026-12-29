@@ -102,7 +102,7 @@ class FlashdeckReader(
                 val path = entry.name
                 if (path == FlashdeckLimits.MANIFEST_PATH || path == FlashdeckLimits.DECK_PATH) continue
 
-                val record = packageDir.records.firstOrNull { it.name == path }
+                val record = packageDir[path]
                     ?: throw FlashdeckException(FlashdeckProblem.UnregisteredEntry(path))
                 val kind = FlashdeckPaths.classify(path)
                 if (kind != FlashdeckPaths.PathKind.Audio) {
@@ -189,13 +189,14 @@ class FlashdeckReader(
 
     // ------------------------------------------------------------------ 第 1 遍
 
-    private fun inspectPackage(openStream: () -> InputStream): ZipDirectory.Package {
+    private fun inspectPackage(openStream: () -> InputStream): Map<String, ZipDirectory.Record> {
         val pkg = openStream().use { raw ->
             ZipDirectory.inspect(
                 LimitedInputStream(raw, FlashdeckLimits.MAX_PACKAGE_BYTES, "package", LimitScope.PACKAGE),
             )
         }
-        val seenExact = HashSet<String>()
+        // Reuse the duplicate check as an index for the document and audio passes.
+        val byName = HashMap<String, ZipDirectory.Record>()
         val seenNormalized = HashSet<String>()
         for (record in pkg.records) {
             val path = record.name
@@ -211,7 +212,7 @@ class FlashdeckReader(
                 )
             }
             if (record.isDirectory) throw FlashdeckException(FlashdeckProblem.DirectoryEntry(path))
-            if (!seenExact.add(path)) throw FlashdeckException(FlashdeckProblem.DuplicatePath(path))
+            if (byName.put(path, record) != null) throw FlashdeckException(FlashdeckProblem.DuplicatePath(path))
             val normalizedPath = FlashdeckPaths.normalized(path)
             if (!seenNormalized.add(normalizedPath)) {
                 throw FlashdeckException(FlashdeckProblem.DuplicateNormalizedPath(path, normalizedPath))
@@ -250,14 +251,14 @@ class FlashdeckReader(
                 }
             }
         }
-        return pkg
+        return byName
     }
 
     // ------------------------------------------------------------------ 第 2 遍
 
     private class Documents(val manifest: FlashdeckManifest, val deckBytes: ByteArray)
 
-    private fun readDocuments(openStream: () -> InputStream, pkg: ZipDirectory.Package): Documents {
+    private fun readDocuments(openStream: () -> InputStream, pkg: Map<String, ZipDirectory.Record>): Documents {
         var manifestText: String? = null
         var deckBytes: ByteArray? = null
         var deckSha: String? = null
@@ -276,7 +277,7 @@ class FlashdeckReader(
                             LimitScope.ENTRY,
                         )
                         manifestText = limited.readUtf8Text()
-                        val record = pkg.records.firstOrNull { it.name == FlashdeckLimits.MANIFEST_PATH }
+                        val record = pkg[FlashdeckLimits.MANIFEST_PATH]
                         if (record != null && record.uncompressedSize != limited.bytesRead) {
                             throw FlashdeckException(
                                 FlashdeckProblem.SizeMismatch(
@@ -349,7 +350,7 @@ class FlashdeckReader(
         if (declared.bytes != deckDeclared) {
             throw FlashdeckException(FlashdeckProblem.SizeMismatch(FlashdeckLimits.DECK_PATH, declared.bytes, deckDeclared ?: 0L))
         }
-        val record = pkg.records.firstOrNull { it.name == FlashdeckLimits.DECK_PATH }
+        val record = pkg[FlashdeckLimits.DECK_PATH]
         if (record != null && record.uncompressedSize != deckDeclared) {
             throw FlashdeckException(
                 FlashdeckProblem.SizeMismatch(FlashdeckLimits.DECK_PATH, record.uncompressedSize, deckDeclared ?: 0L),

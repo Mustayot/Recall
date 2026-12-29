@@ -4,6 +4,12 @@ import android.app.Application
 import com.mustayot.recall.core.domain.CardDirection
 import com.mustayot.recall.core.domain.PartOfSpeech
 import com.mustayot.recall.core.time.MutableTimeProvider
+import com.mustayot.recall.data.db.LexemeEntity
+import com.mustayot.recall.data.db.MediaAssetEntity
+import com.mustayot.recall.data.db.PronunciationEntity
+import com.mustayot.recall.data.db.PronunciationMediaEntity
+import com.mustayot.recall.data.db.SenseEntity
+import com.mustayot.recall.data.db.SensePronunciationEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -23,6 +29,87 @@ class CatalogBrowsingTest {
 
     @After
     fun close() = database.closeAndDelete()
+
+    @Test
+    fun catalogReadsKeepEachRelationshipAndItsOrder() = runBlocking {
+        val b = catalog.createDeck("B").id
+        val a = catalog.createDeck("A").id
+        val deleted = catalog.createDeck("deleted").id
+        val first = catalog.createSense(draft("read", "读书").copy(ipaUs = "/ri:d/"), setOf(b, a, deleted))
+        val other = catalog.createSense(draft("read", "理解"), setOf(a))
+        val last = catalog.createSense(draft("ready", "准备"), setOf(b))
+        catalog.deleteDeck(deleted)
+        val lexeme = db.senseDao().byId(first)!!.lexemeId
+        val pron = db.pronunciationDao()
+        pron.insert(PronunciationEntity("past", lexeme, "/red/"))
+        pron.linkSense(SensePronunciationEntity(first, "past"))
+        pron.insertMedia(MediaAssetEntity("asset", "a".repeat(64), "sample.ogg", "audio/ogg", 42))
+        pron.linkMedia(PronunciationMediaEntity("past", "asset"))
+
+        val reference = db.senseDao().search("%read%").map { s ->
+            val readings = pron.forSense(s.id)
+            val cards = db.cardDao().forSense(s.id)
+            SenseView(s.toDomain(), catalog.decksForSense(s.id), readings.map { it.toDomain() },
+                cards.map { it.id }, cards.isNotEmpty() && readings.any { pron.mediaForPronunciation(it.id) != null })
+        }
+        assertEquals(reference, catalog.sensesMatching(" read "))
+        val shared = reference.single { it.sense.id == first }
+        assertEquals(listOf(a, b), shared.deckIds)
+        assertTrue(shared.hasAudio)
+        assertFalse(reference.single { it.sense.id == other }.hasAudio)
+        assertEquals(shared, catalog.senseView(first))
+        val group = catalog.lexemes(limit = 1).single()
+        assertEquals(db.senseDao().activeForLexeme(lexeme).map { it.id }, group.senses.map { it.sense.id })
+        assertEquals(reference.filter { it.sense.lexemeId == lexeme }.toSet(), group.senses.toSet())
+        val bPage = reference.filter { b in it.deckIds }.sortedBy { it.sense.meaningZh }
+        assertEquals(bPage, catalog.sensesInDeck(b))
+        assertEquals(bPage.drop(1), catalog.sensesInDeck(b, 1, 1))
+        catalog.moveSenseToTrash(last)
+        assertEquals(listOf(shared), catalog.sensesInDeck(b))
+        assertEquals(listOf(last), catalog.trashSenses().map { it.sense.id })
+    }
+
+    @Test
+    fun equalDeckNamesRetainEachSensesMembershipOrder() = runBlocking {
+        val first = catalog.createDeck("same").id
+        val second = catalog.createDeck("same").id
+        val apple = catalog.createSense(draft("apple", "苹果"), linkedSetOf(second, first))
+        val pear = catalog.createSense(draft("pear", "梨子"), linkedSetOf(first, second))
+        val expected = listOf(catalog.decksForSense(apple), catalog.decksForSense(pear))
+        assertEquals(listOf(listOf(second, first), listOf(first, second)), expected)
+        assertEquals(expected, catalog.sensesMatching("").map { it.deckIds })
+        assertEquals(expected, catalog.lexemes().flatMap { it.senses }.map { it.deckIds })
+    }
+
+    @Test
+    fun catalogPagingRespectsTheSqliteBindLimitAndEmptyRelationships() = runBlocking {
+        val indices = 0..1000
+        db.backupDao().insertLexemes(indices.map { LexemeEntity("l$it", "word-$it", "word-$it", "word", 1, 1) })
+        db.backupDao().insertSenses(indices.map {
+            SenseEntity("s$it", "l$it", "noun", "释义", createdAtUtcMillis = 1, updatedAtUtcMillis = 1)
+        })
+        val expected = indices.sortedBy { "word-$it" }.map { "s$it" }
+        val rows = catalog.sensesMatching("word", 1001)
+        assertEquals(expected, rows.map { it.sense.id })
+        assertTrue(rows.all { it.cardIds.isEmpty() && it.deckIds.isEmpty() && it.pronunciations.isEmpty() && !it.hasAudio })
+        assertEquals(rows, catalog.lexemes("word", 1001).flatMap { it.senses })
+        assertTrue(catalog.sensesMatching("nonexistent").isEmpty())
+    }
+
+    @Test
+    fun trashProjectionKeepsDeletedOrderAndOnlyTheRequestedFields() = runBlocking {
+        val first = catalog.createSense(draft("pear", "梨子"))
+        val second = catalog.createSense(draft("pear", "梨树"))
+        catalog.createSense(draft("plum", "李子"))
+        db.senseDao().softDelete(first, 3_000)
+        db.senseDao().softDelete(second, 4_000)
+        val rows = db.senseDao().trashRows()
+        assertEquals(listOf(second, first), rows.map { it.senseId })
+        assertEquals(listOf("梨树", "梨子"), rows.map { it.meaningZh })
+        assertTrue(rows.all { it.word == "pear" && it.pos == PartOfSpeech.NOUN.code })
+        catalog.restoreSense(second)
+        assertEquals(first, db.senseDao().trashRows().single().senseId)
+    }
 
     @Test
     fun `重命名词库保留原有词义与跨词库关联`() = runBlocking {
