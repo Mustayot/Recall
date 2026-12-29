@@ -16,7 +16,9 @@ CET-4 and CET-6 are available offline on first launch. CET-6 covers the addition
 
 The [vocabulary datasets](recall/app/src/main/assets/cet/NOTICE.txt) are licensed separately under CC BY-NC-SA 4.0. The MIT license applies to the app code.
 
-## Release baseline and backups
+## Updates and backups
+
+You can install [Recall 1.0.1](https://github.com/Mustayot/Recall/releases/tag/v1.0.1) (code 3) directly over the signed 1.0.0 release. Open the APK and choose **Update** to keep your decks and study progress. If Android reports a signature conflict, keep the existing app installed and check which build you have.
 
 Version 1.0.0 (code 1) is the first signed release. Before uninstalling a debug build, export a complete ZIP outside the app and verify its preview. Install the release, restore the ZIP and restart. The CSV cannot restore scheduling state.
 
