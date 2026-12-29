@@ -4,8 +4,15 @@ import android.app.Application
 import com.mustayot.recall.core.domain.CardDirection
 import com.mustayot.recall.core.domain.PartOfSpeech
 import com.mustayot.recall.core.importing.ImportProtocol
+import com.mustayot.recall.core.importing.PreviewDecision
+import com.mustayot.recall.core.importing.PromptIssueAction
+import com.mustayot.recall.core.text.TextNormalization
 import com.mustayot.recall.core.time.MutableTimeProvider
+import com.mustayot.recall.data.db.LexemeEntity
+import com.mustayot.recall.data.db.PronunciationEntity
 import com.mustayot.recall.data.db.RecallDatabase
+import com.mustayot.recall.data.db.SenseEntity
+import com.mustayot.recall.data.db.SensePronunciationEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -205,6 +212,101 @@ class ImportRepositoryTest {
         assertEquals("不得新增词义", 1, db.senseDao().countVisible())
         assertEquals("必须建出第二个词库", 2, db.deckDao().active().size)
         assertEquals("同一词义挂在两个词库上", 2, db.deckDao().totalMemberships())
+    }
+
+    @Test
+    fun batchedMatchingRetainsLibraryOrderAndReadingFingerprints() = runBlocking {
+        val dao = db.backupDao()
+        val indices = (0..1001).toList()
+        dao.insertLexemes(indices.map { LexemeEntity("l$it", "word-$it", "word-$it", "word", t0, t0) })
+        dao.insertSenses(indices.map {
+            SenseEntity("s$it", "l$it", "noun", "释义-$it", createdAtUtcMillis = t0, updatedAtUtcMillis = t0)
+        })
+        for (id in listOf("z", "a", "m")) {
+            db.pronunciationDao().insert(PronunciationEntity(id, "l901", "/$id/"))
+            db.pronunciationDao().linkSense(SensePronunciationEntity("s901", id, id == "z"))
+        }
+        val readings = db.pronunciationDao().forSense("s901").joinToString("|") { "${it.ipaUs}@${it.dialect}" }
+        val snapshot = imports.existingSenses()
+        assertEquals(indices.map { "s$it" }, snapshot.map { it.senseId })
+        assertEquals(
+            listOf("word-901", "noun", "释义-901", "", readings).joinToString("\\u0001"),
+            snapshot[901].contentFingerprint,
+        )
+        val entries = indices.map { entryJson("word-$it", "释义-$it") }
+        val result = preview(docJson(entries))
+        assertEquals(indices.size, result.preview.exactDuplicateCount)
+        assertEquals("s1001", (result.preview.entries.last().decision as PreviewDecision.ExactDuplicate).existingSenseId)
+    }
+
+    @Test
+    fun previewMatchesOriginalSpellingAndRenamedIdsAndCountsOtherPartsOfSpeech() = runBlocking {
+        val stableId = "3f2504e0-4f89-11d3-9a0c-0305e82c3301"
+        val oldWord = "Café\u00a0Table"
+        catalog.createSense(SenseDraft(oldWord, meaningZh = "桌子"), stableSenseId = stableId)
+        val lexeme = db.lexemeDao().byNormalizedKey(TextNormalization.normalizedKey(oldWord)).single()
+        db.lexemeDao().update(lexeme.copy(normalizedKey = "legacy-key"))
+        val renamed = entryJson("counter", "柜台").replaceFirst("{", """{"senseId":"${stableId.uppercase()}",""")
+        val idConflict = preview(docJson(listOf(renamed))).preview.entries.single().decision as PreviewDecision.IdConflict
+        assertEquals(stableId, idConflict.existingSenseId)
+        assertTrue("word" in idConflict.changedFields)
+
+        val sameSpelling = "CAFE\u0301  table"
+        assertEquals(1, preview(docJson(listOf(entryJson(sameSpelling, "桌子")))).preview.exactDuplicateCount)
+        val otherPos = docJson(listOf(entryJson(sameSpelling, "搁置", pos = "verb")))
+        val flagged = imports.previewJson(otherPos, promptMode = PromptIssueAction.MARK_NEEDS_FIX)
+            as ImportResult.NeedsPreview
+        assertEquals(1, flagged.promptIssues.size)
+        catalog.moveSenseToTrash(stableId)
+        assertTrue(preview(otherPos).promptIssues.isEmpty())
+    }
+
+    @Test
+    fun failuresAfterTheFirstBatchRollBackWithoutReplacingExistingRows() = runBlocking {
+        val stableId = "aaaabbbb-0000-4000-8000-000000000000"
+        catalog.createSense(SenseDraft("kept", meaningZh = "保留", ipaUs = "/kept/"), stableSenseId = stableId)
+        val original = catalog.senseView(stableId)
+        val p = preview(docJson((0..256).map { entryJson("word-$it") }))
+        // Simulate a concurrent insert of the last ID after the preview was created.
+        val conflict = p.document.copy(entries = p.document.entries.dropLast(1) +
+            p.document.entries.last().copy(senseId = stableId))
+        val error = runCatching { imports.commit(conflict, p.preview, p.fingerprint) }.exceptionOrNull()
+        assertNotNull(error)
+        assertEquals(original, catalog.senseView(stableId))
+        assertEquals(0, db.deckDao().active().size)
+        assertEquals(1, db.senseDao().countAll())
+        assertEquals(1, db.lexemeDao().countAll())
+        assertEquals(3, db.cardDao().count())
+        assertEquals(1, db.backupDao().pronunciations().size)
+        assertEquals(0, db.importBatchDao().count())
+        assertTrue(commit(p) is ImportResult.Committed)
+        assertEquals(258, db.senseDao().countAll())
+    }
+
+    @Test
+    fun mixedReadingImportsKeepIdentityOrderAndSharedSpellings() = runBlocking {
+        fun word(value: String, meaning: String, readings: String) =
+            """{"word":"$value","kind":"word","pos":"noun","meaningZh":"$meaning",""" +
+                """"promptEnToZh":"Used in a sentence","promptZhToEn":"根据上下文作答","pronunciations":[$readings]}"""
+        val a = """{"ipaUs":"/a/"}"""
+        val b = """{"ipaUs":"/b/"}"""
+        val p = preview(docJson(listOf(
+            word("Read", "读书", a), word("READ", "理解", b),
+            word("read", "读物", "$a,$b"), word("read", "阅读", b),
+        )))
+        val report = (commit(p) as ImportResult.Committed).report
+        assertEquals(4, report.createdSenses)
+        assertEquals("Read", db.backupDao().lexemes().single().displayText)
+        val senses = db.backupDao().senses()
+        assertEquals(listOf("读书", "理解", "读物", "阅读"), senses.map { it.meaningZh })
+        assertEquals(listOf(1, 1, 2, 1), senses.map { db.pronunciationDao().forSense(it.id).size })
+        for (s in senses) {
+            val reading = db.pronunciationDao().defaultLink(s.id)!!.pronunciationId
+            val audio = catalog.senseCards(s.id).single { it.direction == CardDirection.AUDIO_TO_MEANING.code }
+            assertEquals(reading, audio.pronunciationId)
+            assertEquals(reading, audio.pronunciationVariantKey)
+            assertEquals(listOf(report.deckId), catalog.decksForSense(s.id))
+        }
     }
 
     @Test

@@ -1,11 +1,13 @@
 package com.mustayot.recall.data
 
 import android.app.Application
+import com.mustayot.recall.core.backup.BackupLimits
 import com.mustayot.recall.core.domain.CardDirection
 import com.mustayot.recall.core.domain.PartOfSpeech
 import com.mustayot.recall.core.domain.StudyMode
 import com.mustayot.recall.core.fsrs.Rating
 import com.mustayot.recall.core.time.MutableTimeProvider
+import com.mustayot.recall.data.backup.RestoreResult
 import com.mustayot.recall.data.db.CardEntity
 import com.mustayot.recall.data.db.DeckEntity
 import com.mustayot.recall.data.db.DeckMembershipEntity
@@ -15,6 +17,8 @@ import com.mustayot.recall.data.db.RecallDatabase
 import com.mustayot.recall.data.db.ReviewEventEntity
 import com.mustayot.recall.data.db.SenseEntity
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -67,8 +71,7 @@ class PerfScaleTest {
         )
         writeReport(lines)
 
-        // 压力规模灌数据在 Robolectric 上非常慢（约 15 分钟仍未完成），默认关闭；
-        // 用 -Drecall.perf.pressure=true 显式开启。未开启时报告里会写明 NOT RUN 及原因。
+        // The million-event scenario is opt-in because of its CPU and disk costs.
         val pressureEnabled = System.getProperty("recall.perf.pressure") == "true"
         if (pressureEnabled) {
             runScenario(
@@ -83,9 +86,6 @@ class PerfScaleTest {
             lines += "## 压力规模 30k 词形 / 50k 词义 / 150k 卡 / 1M 事件"
             lines += ""
             lines += "- **NOT RUN**（本轮未开启）。开启方式：`-Drecall.perf.pressure=true`。"
-            lines += "- 原因：Robolectric 上灌 1M 事件 + 15 万卡在测试窗口内跑不完（实测 15 分钟未完成，"
-            lines += "  不是应用缺陷，是 JVM/Robolectric 的写入吞吐限制；真机 SQLite 不存在这一限制）。"
-            lines += "- 该规模的生成与测量代码已实现（同一 `runScenario`），可随时在真机或更长窗口复跑。"
             lines += ""
             writeReport(lines)
         }
@@ -93,10 +93,12 @@ class PerfScaleTest {
     }
 
     private fun writeReport(lines: List<String>) {
-        val out = File("E:/project-english/evidence/perf")
+        val out = File("../../.temp/perf")
         out.mkdirs()
         File(out, "perf-report.md").writeText(lines.joinToString("\n"), Charsets.UTF_8)
     }
+
+    private fun elapsedMillis(start: Long): Long = (System.nanoTime() - start) / 1_000_000
 
     private suspend fun runScenario(
         name: String,
@@ -113,60 +115,58 @@ class PerfScaleTest {
         val time = MutableTimeProvider(t0)
 
         // ---- 1. 建库 + 灌数据（不计入冷启动指标，单独计时）
-        val seedStart = System.currentTimeMillis()
+        val seedStart = System.nanoTime()
         val db = RecallDatabase.build(context, dbName)
         seed(db, lexemes, senses, reviews, random)
-        val seedMillis = System.currentTimeMillis() - seedStart
+        val seedMillis = elapsedMillis(seedStart)
         db.close()
 
         // ---- 2. 冷启动：新实例打开并读到首页指标
-        val coldStart = System.currentTimeMillis()
+        val coldStart = System.nanoTime()
         val opened = RecallDatabase.build(context, dbName)
         val settingsRepo = SettingsRepository(opened, time, systemZoneProvider = { zone })
         val catalog = CatalogRepository(opened, time)
         val study = StudyRepository(opened, settingsRepo, time)
         val metrics = study.homeMetrics()
-        val coldStartMillis = System.currentTimeMillis() - coldStart
+        val coldStartMillis = elapsedMillis(coldStart)
+        assertEquals(senses, metrics.totalSenses)
 
         // ---- 3. 队列首卡（含队列规划）
-        val queueTimes = mutableListOf<Long>()
-        var sessionId: String? = null
-        var presentationId: String? = null
-        var lastPresentation = study.startSession(StudyMode.FORMAL, emptySet())
-        queueTimes += coldStartMillis
-        sessionId = lastPresentation.sessionId
-        var current = lastPresentation.presentation
+        val queueStart = System.nanoTime()
+        val session = study.startSession(StudyMode.FORMAL, emptySet())
+        val queueMillis = elapsedMillis(queueStart)
+        val sessionId = session.sessionId
+        var current = session.presentation
 
         // ---- 4. 评分 p95（至少 30 次）
         val rateTimes = mutableListOf<Long>()
         var guard = 0
         while (current != null && guard < 30) {
             val revealed = study.reveal(sessionId, current.sessionVersion) ?: break
-            val start = System.currentTimeMillis()
+            val start = System.nanoTime()
             study.rate(sessionId, revealed.presentationId, revealed.cardId, Rating.GOOD, revealed.sessionVersion)
-            rateTimes += System.currentTimeMillis() - start
+            rateTimes += elapsedMillis(start)
             current = study.currentPresentation(sessionId)
             guard++
         }
 
+        assertEquals(30, rateTimes.size)
         // ---- 5. 搜索 p95（30 次）
         val searchTimes = mutableListOf<Long>()
         repeat(30) { i ->
-            val start = System.currentTimeMillis()
+            val start = System.nanoTime()
             catalog.sensesMatching("word-${(i * 173) % 5000}", limit = 50)
-            searchTimes += System.currentTimeMillis() - start
+            searchTimes += elapsedMillis(start)
         }
 
         // ---- 6. 单批 10k 导入
-        val importTimes = mutableListOf<Long>()
         val importRepo = ImportRepository(opened, catalog, MediaStore(File(context.filesDir, "perf"), opened, time), time)
-        val importStart = System.currentTimeMillis()
         val json = buildImportJson(10_000)
-        val preview = importRepo.previewJson(json)
-        if (preview is ImportResult.NeedsPreview) {
-            importRepo.commit(preview.document, preview.preview, preview.fingerprint)
-        }
-        importTimes += System.currentTimeMillis() - importStart
+        val importStart = System.nanoTime()
+        val preview = importRepo.previewJson(json) as ImportResult.NeedsPreview
+        val imported = importRepo.commit(preview.document, preview.preview, preview.fingerprint) as ImportResult.Committed
+        val importMillis = elapsedMillis(importStart)
+        assertEquals(10_000, imported.report.createdSenses)
 
         // ---- 7. 备份导出
         val backupFile = File(context.cacheDir, "perf-backup-${UUID.randomUUID()}.zip")
@@ -179,25 +179,38 @@ class PerfScaleTest {
             appVersionName = "1.0.0",
             appVersionCode = 1,
         )
-        val backupStart = System.currentTimeMillis()
-        backupFile.outputStream().use { backup.export(it, zone.id) }
-        val backupMillis = System.currentTimeMillis() - backupStart
-        val verifyStart = System.currentTimeMillis()
-        val verified = backup.verify { backupFile.inputStream() }
-        val verifyMillis = System.currentTimeMillis() - verifyStart
+        val backupStart = System.nanoTime()
+        val export = runCatching { backupFile.outputStream().use { backup.export(it, zone.id) } }
+        val backupMillis = elapsedMillis(backupStart)
+        val verification = if (export.isSuccess) {
+            val verifyStart = System.nanoTime()
+            val verified = backup.verify { backupFile.inputStream() }
+            val verifyMillis = elapsedMillis(verifyStart)
+            assertTrue(verified is RestoreResult.Verified)
+            "verified in $verifyMillis ms"
+        } else {
+            // One million full review records exceed the existing data.json size cap.
+            // Only the explicit size rejection is expected for the pressure fixture.
+            val error = export.exceptionOrNull()!!
+            if (reviews != 1_000_000 || error !is IllegalStateException ||
+                error.message?.startsWith("data.json ") != true ||
+                !error.message.orEmpty().contains(BackupLimits.MAX_DATA_ENTRY_BYTES.toString())
+            ) throw error
+            "export refused at the data.json limit, verification skipped"
+        }
 
-        val memoryPeakMb = ((Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024 * 1024))
+        val usedHeapMb = (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024 * 1024)
 
         lines += "## $name"
         lines += ""
         lines += "- 灌数据耗时：$seedMillis ms"
         lines += "- 冷启动（打开库 + 首页指标）：**$coldStartMillis ms**"
-        lines += "- 队列首卡（startSession 到首张卡）：$coldStartMillis ms（含规划；样本 1 次，未取分位）"
+        lines += "- 队列首卡（startSession 到首张卡）：$queueMillis ms（含规划；样本 1 次，未取分位）"
         lines += "- 评分：样本 ${rateTimes.size} 次，p50=${percentile(rateTimes, 0.5)} ms，p95=**${percentile(rateTimes, 0.95)} ms**"
         lines += "- 搜索：样本 ${searchTimes.size} 次，p50=${percentile(searchTimes, 0.5)} ms，p95=**${percentile(searchTimes, 0.95)} ms**"
-        lines += "- 单批 10k 导入：${importTimes.first()} ms（含校验预览 + 提交）"
-        lines += "- 备份导出：$backupMillis ms；备份校验：$verifyMillis ms（结果 ${verified::class.simpleName}）"
-        lines += "- 峰值内存（JVM 已用堆）：约 $memoryPeakMb MB"
+        lines += "- 单批 10k 导入：$importMillis ms（含校验预览 + 提交）"
+        lines += "- Backup export took $backupMillis ms ($verification)"
+        lines += "- JVM heap in use after the run was approximately $usedHeapMb MB"
         lines += "- 首页指标：待复习 ${metrics.dueReviews} / 学习中 ${metrics.dueLearning} / 待学新词义 ${metrics.newSensesAvailable} / 总词义 ${metrics.totalSenses}"
         lines += ""
 
@@ -320,5 +333,4 @@ class PerfScaleTest {
         return sb.toString()
     }
 
-    private fun RecallDatabase?.closeQuietly() = runCatching { this?.close() }
 }

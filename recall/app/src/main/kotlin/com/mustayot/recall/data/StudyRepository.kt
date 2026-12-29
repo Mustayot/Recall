@@ -1,5 +1,6 @@
 package com.mustayot.recall.data
 
+import androidx.room3.withReadTransaction
 import androidx.room3.withWriteTransaction
 import com.mustayot.recall.AudioFeatureGate
 import com.mustayot.recall.core.domain.CardDirection
@@ -25,10 +26,10 @@ import com.mustayot.recall.core.time.TimeProvider
 import com.mustayot.recall.data.db.CardContentRow
 import com.mustayot.recall.data.db.CardEntity
 import com.mustayot.recall.data.db.DailyLedgerEntity
+import com.mustayot.recall.data.db.FormalCardRow
 import com.mustayot.recall.data.db.MemoryStateEntity
 import com.mustayot.recall.data.db.PracticeEventEntity
 import com.mustayot.recall.data.db.PromptAuditRow
-import com.mustayot.recall.data.db.QueueRow
 import com.mustayot.recall.data.db.RecallDatabase
 import com.mustayot.recall.data.db.ReviewEventEntity
 import com.mustayot.recall.data.db.SessionEntity
@@ -297,11 +298,10 @@ class StudyRepository(
         allowEarlyLearningReview: Boolean = false,
     ): SessionStart {
         val now = timeProvider.nowUtcMillis()
-        val calendar = settings.calendar()
-        val learningDay = calendar.learningDayOf(now).toString()
         val settingsRow = settings.current()
+        val learningDay = settings.calendar(settingsRow).learningDayOf(now).toString()
 
-        db.sessionDao().allActive().forEach { db.sessionDao().end(it.id, now) }
+        db.sessionDao().endAllActive(now)
 
         val outcome = planQueue(
             deckIds = deckIds,
@@ -330,7 +330,7 @@ class StudyRepository(
             queueSize = cardIds.size,
             nextAvailableUtcMillis = outcome.plan.nextAvailableUtcMillis,
             excludedCount = outcome.plan.excluded.size,
-            audioExcludedCount = outcome.audioUnavailable.size,
+            audioExcludedCount = outcome.audioExcludedCount,
             promptBlockedCount = outcome.promptBlockedCount,
             excludedByReason = outcome.excludedByReason,
         )
@@ -342,14 +342,14 @@ class StudyRepository(
         val previousScope = JsonCodec.decodeStrings(session.deckIdsJson).toSet()
         val deckIds = scope ?: previousScope
         val now = timeProvider.nowUtcMillis()
-        val learningDay = settings.calendar().learningDayOf(now).toString()
+        val settingsRow = settings.current()
+        val learningDay = settings.calendar(settingsRow).learningDayOf(now).toString()
         var known: Map<String, AudioAvailability> = emptyMap()
         var promptBlocked = 0
         var excludedByReason: Map<String, Int> = emptyMap()
         var excludedCount = 0
         var audioExcluded = 0
         val current = if (session.learningDay != learningDay || deckIds != previousScope) {
-            val settingsRow = settings.current()
             val outcome = planQueue(
                 deckIds = deckIds,
                 learningDay = learningDay,
@@ -361,7 +361,7 @@ class StudyRepository(
             promptBlocked = outcome.promptBlockedCount
             excludedByReason = outcome.excludedByReason
             excludedCount = outcome.plan.excluded.size
-            audioExcluded = outcome.audioUnavailable.size
+            audioExcluded = outcome.audioExcludedCount
             // Keep today's completed slots. Their cursor is part of the unique rating ID,
             // and a learning card may already be due again when the source changes.
             val completed = if (session.learningDay == learningDay) {
@@ -426,7 +426,7 @@ class StudyRepository(
                 throw StudyRejection.StaleVersion(session.version, expectedVersion)
             }
             val updated = session.copy(revealed = true, version = session.version + 1)
-            db.sessionDao().update(updated)
+            saveProgress(session, updated)
             buildPresentation(updated, session.queueCursor, emptySet())
         }
 
@@ -506,7 +506,7 @@ class StudyRepository(
         val now = timeProvider.nowUtcMillis()
         val settingsRow = settings.current()
         val scheduler = FsrsScheduler(desiredRetention = settingsRow.desiredRetention)
-        val calendar = settings.calendar()
+        val calendar = settings.calendar(settingsRow)
         val learningDay = calendar.learningDayOf(now).toString()
 
         val memoryRow = db.memoryStateDao().byCard(cardId)
@@ -541,9 +541,7 @@ class StudyRepository(
         // Daily new-sense quota: the ledger is the source of truth. A sense that already has an entry
         // for an earlier learning day has been introduced and never consumes quota again; an undone
         // first rating deletes its entry, so a later re-rating consumes the quota again.
-        val hasLedgerToday = db.ledgerDao().entry(learningDay, sense.id) != null
-        val introducedBefore = db.ledgerDao().countForSense(sense.id) > 0
-        val consumedQuota = !hasLedgerToday && !introducedBefore
+        val consumedQuota = db.ledgerDao().countForSense(sense.id) == 0
         if (consumedQuota) {
             db.ledgerDao().insert(
                 DailyLedgerEntity(
@@ -613,9 +611,7 @@ class StudyRepository(
             revealed = false,
             version = session.version + 1,
         )
-        db.sessionDao().update(advanced)
-
-        val refreshed = refreshPresentation(advanced)
+        val refreshed = refreshPresentation(advanced, persisted = session)
         RateResult.Applied(
             outcome = RatingOutcomeLite(
                 presentationId = presentationId,
@@ -653,8 +649,7 @@ class StudyRepository(
                 revealed = false,
                 version = session.version + 1,
             )
-            db.sessionDao().update(advanced)
-            refreshPresentation(advanced).presentation
+            refreshPresentation(advanced, persisted = session).presentation
         }
 
     // ------------------------------------------------------------------ undo
@@ -730,7 +725,7 @@ class StudyRepository(
             revealed = true,
             version = session.version + 1,
         )
-        db.sessionDao().update(restored)
+        saveProgress(session, restored)
         UndoResult.Undone(buildPresentation(restored, cursor, emptySet(), forceCardId = event.cardId))
     }
 
@@ -741,36 +736,28 @@ class StudyRepository(
         val now = timeProvider.nowUtcMillis()
         val learningDay = settings.calendar().learningDayOf(now).toString()
 
-        val rawRows = if (deckIds.isEmpty()) {
-            db.studyDao().practiceRows()
-        } else {
-            db.studyDao().queueRowsForDecks(learningDay, deckIds.toList(), includeLearned = false)
-        }
-
-        // R04：练习会话同样不允许把没有可播放发音的听音卡放出来（放出来也用不了）。
-        val audioCardIds = rawRows
-            .filter { it.direction == CardDirection.AUDIO_TO_MEANING.code }
-            .map { it.cardId }
+        val rawRows = db.studyDao().practiceCards(deckIds.isEmpty(), deckIds.toList())
+        val audioCardIds = rawRows.mapNotNull { it.prompt.audioCardId() }
         val audioAvailability = availabilityFor(audioCardIds)
-        // R06：提示泄露答案 / 缺消歧语境同样拦截。
-        val promptBlocked = rawRows.mapNotNull { it.toPromptFix() }
-        val blockedIds = promptBlocked.map { it.cardId }.toSet()
-
+        val blockedIds = rawRows.mapNotNullTo(hashSetOf()) { row ->
+            row.prompt.cardId.takeIf { row.prompt.promptCheck()?.blocksCard == true }
+        }
         val rows = rawRows.filter { row ->
-            row.cardId !in blockedIds &&
-                (row.direction != CardDirection.AUDIO_TO_MEANING.code ||
-                    (AudioFeatureGate.pronunciationEnabled &&
-                        audioAvailability[row.cardId]?.listeningCardAllowed == true))
+            val prompt = row.prompt
+            prompt.cardId !in blockedIds &&
+                (prompt.direction != CardDirection.AUDIO_TO_MEANING.code ||
+                    audioAvailability[prompt.cardId]?.listeningCardAllowed == true)
         }
 
-        val weakThreshold = WEAK_LAPSE_THRESHOLD
         val cardIds = if (mode == StudyMode.WEAK_PRACTICE) {
-            val weak = db.studyDao().weakCards(weakThreshold).map { it.senseId }.toSet()
-            rows.filter { it.senseId in weak }.sortedWith(compareBy({ it.lexemeId }, { it.cardId })).map { it.cardId }
+            val weak = db.studyDao().weakSenseIds(WEAK_LAPSE_THRESHOLD).toHashSet()
+            rows.filter { it.prompt.senseId in weak }
+                .sortedWith(compareBy({ it.lexemeId }, { it.prompt.cardId }))
+                .map { it.prompt.cardId }
         } else {
             rows.filter { it.pausedAtUtcMillis == null }
-                .sortedWith(compareBy({ it.lexemeId }, { it.direction }, { it.cardId }))
-                .map { it.cardId }
+                .sortedWith(compareBy({ it.lexemeId }, { it.prompt.direction }, { it.prompt.cardId }))
+                .map { it.prompt.cardId }
         }
 
         val session = SessionEntity(
@@ -791,7 +778,7 @@ class StudyRepository(
         val audioBlockedIds = audioCardIds
             .filterNot { audioAvailability[it]?.listeningCardAllowed == true }
             .toSet()
-        val pausedIds = rawRows.filter { it.pausedAtUtcMillis != null }.map { it.cardId }.toSet()
+        val pausedIds = rawRows.filter { it.pausedAtUtcMillis != null }.map { it.prompt.cardId }.toSet()
         val excludedByReason = mapOf(
             ExclusionReason.PROMPT_UNSAFE.code to blockedIds.size,
             ExclusionReason.AUDIO_UNAVAILABLE.code to (audioBlockedIds - blockedIds).size,
@@ -863,18 +850,19 @@ class StudyRepository(
         )
 
         val cursor = cursorOf(session, presentationId)
-        val queue = decodeQueue(session)
-        val queueAfter = if (rating == Rating.AGAIN) queue + cardId else queue
         val advanced = session.copy(
             queueCursor = cursor + 1,
-            queueCardIdsJson = JsonCodec.json.encodeToString(cardIdsSerializer, queueAfter),
+            queueCardIdsJson = if (rating == Rating.AGAIN) {
+                JsonCodec.encodeStrings(decodeQueue(session) + cardId)
+            } else {
+                session.queueCardIdsJson
+            },
             currentPresentationCardId = null,
             currentPresentationId = null,
             revealed = false,
             version = session.version + 1,
         )
-        db.sessionDao().update(advanced)
-        val refreshed = refreshPresentation(advanced)
+        val refreshed = refreshPresentation(advanced, persisted = session)
         RateResult.Applied(
             outcome = RatingOutcomeLite(
                 presentationId = presentationId,
@@ -906,66 +894,74 @@ class StudyRepository(
 
     suspend fun homeMetrics(deckIds: Set<String> = emptySet()): HomeMetrics {
         val now = timeProvider.nowUtcMillis()
-        val calendar = settings.calendar()
-        val learningDay = calendar.learningDayOf(now).toString()
         val settingsRow = settings.current()
+        val learningDay = settings.calendar(settingsRow).learningDayOf(now).toString()
         val studyDao = db.studyDao()
-        val rawRows = studyDao.homeCardRows(
-            allDecks = deckIds.isEmpty(),
-            deckIds = deckIds.toList(),
-            includeAudio = AudioFeatureGate.pronunciationEnabled,
-        )
-        val audioIds = rawRows.asSequence().map { it.prompt }
-            .filter { it.direction == CardDirection.AUDIO_TO_MEANING.code }
-            .map { it.cardId }.toList()
-        val audioAvailability = availabilityFor(audioIds)
-        val introducedToday = db.ledgerDao().countForDay(learningDay)
-        val quotaRemaining = (settingsRow.dailyNewSenseQuota - introducedToday).coerceAtLeast(0)
-        val isolated = db.siblingDao().isolatedLexemes(learningDay).toHashSet()
-        val newSenseIds = HashSet<String>()
-        var dueReviews = 0
-        var dueLearning = 0
-        var nextDue: Long? = null
-        for (row in rawRows) {
-            if (row.pausedAtUtcMillis != null) continue
-            val learning = row.lastReviewUtcMillis != null &&
-                (row.state == FsrsState.LEARNING.code || row.state == FsrsState.RELEARNING.code)
-            if (row.lexemeId in isolated && !learning) continue
-            val prompt = row.prompt
-            val direction = CardDirection.fromCode(prompt.direction)
-            if (direction == CardDirection.AUDIO_TO_MEANING) {
-                if (audioAvailability[prompt.cardId]?.listeningCardAllowed != true) continue
-            } else {
-                val check = promptProbe(
-                    direction, prompt.word, prompt.meaningZh, prompt.promptEnToZh,
-                    prompt.promptZhToEn, prompt.lexemeSenseCount,
-                )
-                if (check?.second?.blocksCard == true) continue
+        val scope = deckIds.toList()
+        val all = scope.isEmpty()
+        val audio = AudioFeatureGate.pronunciationEnabled
+        return db.withReadTransaction {
+            val introducedToday = db.ledgerDao().countForDay(learningDay)
+            val quota = (settingsRow.dailyNewSenseQuota - introducedToday).coerceAtLeast(0)
+            val isolated = db.siblingDao().isolatedLexemes(learningDay).toHashSet()
+            val total = studyDao.homeSenseCount(all, scope, audio)
+            val scheduled = studyDao.scheduledHomeCards(all, scope, audio)
+            val availability = availabilityFor(scheduled.mapNotNull { it.prompt.audioCardId() })
+            var reviews = 0
+            var learning = 0
+            var nextDue: Long? = null
+            for (row in scheduled) {
+                val inLearningFlow = row.lastReviewUtcMillis != null &&
+                    (row.state == FsrsState.LEARNING.code || row.state == FsrsState.RELEARNING.code)
+                if (row.lexemeId in isolated && !inLearningFlow) continue
+                if (!row.prompt.allowed(availability)) continue
+                if (row.dueUtcMillis > now) {
+                    if (nextDue == null || row.dueUtcMillis < nextDue) nextDue = row.dueUtcMillis
+                } else {
+                    when (row.state) {
+                        FsrsState.REVIEW.code -> reviews++
+                        FsrsState.LEARNING.code, FsrsState.RELEARNING.code -> learning++
+                    }
+                }
             }
-            val due = row.dueUtcMillis
-            if (due != null && due > now && (nextDue == null || due < nextDue)) nextDue = due
-            if (!row.introduced && row.state == null && newSenseIds.size < quotaRemaining) newSenseIds += prompt.senseId
-            if (due == null || due > now) continue
-            when (row.state) {
-                FsrsState.REVIEW.code -> dueReviews++
-                FsrsState.LEARNING.code, FsrsState.RELEARNING.code -> dueLearning++
-            }
+            HomeMetrics(
+                dueReviews = reviews,
+                dueLearning = learning,
+                newSensesAvailable = countAvailableNewSenses(scope, isolated, quota),
+                newQuotaRemaining = quota,
+                introducedToday = introducedToday,
+                totalSenses = total,
+                weakCount = studyDao.weakCardCount(WEAK_LAPSE_THRESHOLD, all, scope),
+                hasAnySense = total > 0 || (!all && studyDao.hasLearnedCards(audio)),
+                nextAvailableUtcMillis = nextDue,
+            )
         }
-        val weak = studyDao.weakCardCount(WEAK_LAPSE_THRESHOLD, deckIds.isEmpty(), deckIds.toList())
-        // Practice remains limited to the selected decks, even when formal reviews come from elsewhere.
-        val totalSenses = rawRows.asSequence().filter { it.inScope }.map { it.prompt.senseId }.toSet().size
-        return HomeMetrics(
-            dueReviews = dueReviews,
-            dueLearning = dueLearning,
-            newSensesAvailable = newSenseIds.size,
-            newQuotaRemaining = quotaRemaining,
-            introducedToday = introducedToday,
-            totalSenses = totalSenses,
-            weakCount = weak,
-            hasAnySense = rawRows.isNotEmpty(),
-            nextAvailableUtcMillis = nextDue,
-        )
     }
+
+    private suspend fun countAvailableNewSenses(scope: List<String>, isolated: Set<String>, quota: Int): Int {
+        val selected = HashSet<String>()
+        var firstRow = Long.MIN_VALUE
+        while (selected.size < quota) {
+            val page = db.studyDao().newHomeCards(
+                scope.isEmpty(), scope, AudioFeatureGate.pronunciationEnabled, firstRow, HOME_PAGE_SIZE,
+            )
+            val availability = availabilityFor(page.mapNotNull { it.prompt.audioCardId() })
+            for (row in page) {
+                if (row.lexemeId in isolated || row.prompt.senseId in selected) continue
+                if (row.prompt.allowed(availability)) selected += row.prompt.senseId
+                if (selected.size == quota) return quota
+            }
+            if (page.size < HOME_PAGE_SIZE || page.last().cursor == Long.MAX_VALUE) break
+            firstRow = page.last().cursor + 1
+        }
+        return selected.size
+    }
+
+    private fun PromptAuditRow.audioCardId(): String? = cardId.takeIf { direction == CardDirection.AUDIO_TO_MEANING.code }
+
+    private fun PromptAuditRow.allowed(audio: Map<String, AudioAvailability>): Boolean =
+        if (direction == CardDirection.AUDIO_TO_MEANING.code) audio[cardId]?.listeningCardAllowed == true
+        else promptCheck()?.blocksCard != true
 
     fun observeDeckStats(): Flow<List<com.mustayot.recall.data.db.DeckStatsRow>> =
         db.studyDao().observeDeckStats(timeProvider.nowUtcMillis())
@@ -982,27 +978,11 @@ class StudyRepository(
     private class PlanOutcome(
         val plan: QueuePlan,
         val audioAvailability: Map<String, AudioAvailability>,
-        val audioUnavailable: Map<String, String>,
+        val audioExcludedCount: Int,
         /** 与 `plan.excluded.count { it.reason == PROMPT_UNSAFE }` 严格相等的统计值。 */
         val promptBlockedCount: Int,
         val excludedByReason: Map<String, Int>,
     )
-
-    /**
-     * 取出这批卡里属于听音方向的 id。
-     *
-     * 按 [CARD_ID_QUERY_BATCH] 分块执行 `IN (...)`: SQLite 的绑定变量上限是 999，
-     * 压力规模下把整条队列（1.5 万 id）拼进一条 `IN` 会直接 `SQLITE_ERROR: too many SQL variables`。
-     * 分块仍然是「按块批量」，不是逐卡查询。
-     */
-    private suspend fun audioCardIdsIn(cardIds: List<String>): Set<String> {
-        if (cardIds.isEmpty()) return emptySet()
-        val result = LinkedHashSet<String>()
-        cardIds.chunked(CARD_ID_QUERY_BATCH).forEach { batch ->
-            result += db.studyDao().audioCardIdsAmong(batch)
-        }
-        return result
-    }
 
     /**
      * 批量取发音结论。**这是唯一允许调用 [PronunciationFactsProvider] 的入口**，
@@ -1023,9 +1003,24 @@ class StudyRepository(
         return result
     }
 
+    /** A rating can advance, skip siblings and present a card in a single transaction.
+     * Only rewrite the potentially large queue when it actually changes. */
+    private suspend fun saveProgress(before: SessionEntity, after: SessionEntity) {
+        if (before === after) return
+        if (before.queueCardIdsJson != after.queueCardIdsJson) {
+            db.sessionDao().update(after)
+        } else {
+            db.sessionDao().updateProgress(
+                after.id, after.queueCursor, after.currentPresentationCardId,
+                after.currentPresentationId, after.revealed, after.version,
+            )
+        }
+    }
+
     private suspend fun refreshPresentation(
         session: SessionEntity,
         knownAudio: Map<String, AudioAvailability> = emptyMap(),
+        persisted: SessionEntity = session,
     ): RefreshResult {
         var working = session
         var queue = decodeQueue(working)
@@ -1039,27 +1034,19 @@ class StudyRepository(
                 working = working.copy(
                     queueCardIdsJson = JsonCodec.json.encodeToString(cardIdsSerializer, queue),
                 )
-                db.sessionDao().update(working)
             }
         }
         if (cursor >= queue.size) {
+            saveProgress(persisted, working)
             return RefreshResult(null, queue.size, nextAvailableUtcMillis(queue))
         }
 
-        // R04：一次查询取出（剩余）队列里的听音卡，再一次批量取发音结论（含当前候选卡）。
-        // 注意 `IN (...)` 的绑定变量有上限（SQLite 999），所以按块查询而不是把整条队列塞进去——
-        // 压力规模下（1.5 万卡队列）整条队列拼进 IN 会直接 SQLITE_ERROR: too many SQL variables。
-        val remaining = queue.subList(cursor.coerceAtMost(queue.size), queue.size)
+        // Only validate audio in the window that can supply the current card. A
+        // long practice session should not reload its entire tail after each rating.
         val pronunciationEnabled = AudioFeatureGate.pronunciationEnabled
-        val audioIds = if (pronunciationEnabled) audioCardIdsIn(remaining) else emptySet()
-        val availability = HashMap<String, AudioAvailability>(knownAudio)
-        if (pronunciationEnabled) {
-            val probe = LinkedHashSet<String>()
-            audioIds.forEach { if (it !in availability) probe += it }
-            remaining.firstOrNull()?.let { if (it !in availability) probe += it }
-            if (probe.isNotEmpty()) availability.putAll(availabilityFor(probe.toList()))
-        }
-        val blockedAudio = audioIds.filterNot { availability[it]?.listeningCardAllowed == true }.toSet()
+        var audioEnd = cursor
+        var blockedAudio = emptySet<String>()
+        val checked = mutableMapOf<String, AudioAvailability>()
 
         // Re-validate sibling isolation at presentation time: the queue is a snapshot, so a sibling
         // rated moments ago may have isolated the next card after planning.
@@ -1067,7 +1054,15 @@ class StudyRepository(
         var currentContent: CardContentRow? = null
         while (cursor < queue.size) {
             val candidate = queue[cursor]
-            // 不可用的听音卡直接跳过：不写事件、不动记忆状态、不扣配额（契约「跳过不记分」）。
+            if (pronunciationEnabled && cursor >= audioEnd) {
+                audioEnd = minOf(cursor + CARD_ID_QUERY_BATCH, queue.size)
+                val audioIds = db.studyDao().audioCardIdsAmong(queue.subList(cursor, audioEnd))
+                val missing = (audioIds + candidate).filterNot { it in knownAudio || it in checked }
+                checked.putAll(availabilityFor(missing))
+                blockedAudio = audioIds.filterTo(hashSetOf()) {
+                    (knownAudio[it] ?: checked[it])?.listeningCardAllowed != true
+                }
+            }
             if (candidate in blockedAudio) {
                 cursor++
                 continue
@@ -1088,14 +1083,14 @@ class StudyRepository(
         }
         if (cursor != working.queueCursor) {
             working = working.copy(queueCursor = cursor)
-            db.sessionDao().update(working)
         }
         if (cursor >= queue.size) {
+            saveProgress(persisted, working)
             return RefreshResult(null, queue.size, nextAvailableUtcMillis(queue))
         }
 
         val cardId = queue[cursor]
-        val cardAvailability = availability[cardId] ?: availabilityFor(listOf(cardId))[cardId] ?: NO_AVAILABILITY
+        val cardAvailability = knownAudio[cardId] ?: checked[cardId] ?: availabilityFor(listOf(cardId))[cardId] ?: NO_AVAILABILITY
         val slotId = presentationId(working, cursor, cardId)
         val savedId = working.currentPresentationId?.takeIf {
             working.currentPresentationCardId == cardId && (it == slotId || it.startsWith("$slotId#"))
@@ -1112,8 +1107,8 @@ class StudyRepository(
                 revealed = savedId != null && working.revealed,
                 version = nextVersion,
             )
-            db.sessionDao().update(working)
         }
+        saveProgress(persisted, working)
         val presentation = buildPresentation(
             working,
             cursor,
@@ -1227,36 +1222,23 @@ class StudyRepository(
         dailyNewQuota: Int,
         allowEarlyLearningReview: Boolean,
     ): PlanOutcome {
-        val rawRows = if (deckIds.isEmpty()) {
-            db.studyDao().queueRowsAllDecks(learningDay)
-        } else {
-            db.studyDao().queueRowsForDecks(learningDay, deckIds.toList(), includeLearned = true)
-        }
-        // 发音功能暂停：听音卡不进入学习队列、不计入待复习/学习任务统计（保留历史记录与代码）。
-        val rows = if (AudioFeatureGate.pronunciationEnabled) {
-            rawRows
-        } else {
-            rawRows.filter { it.direction != CardDirection.AUDIO_TO_MEANING.code }
-        }
-
-        // R04：一次批量取全部听音卡的发音事实（无论是录取像还是 TTS，都只由 PronunciationPolicy 判定）。
-        val audioCardIds = rows
-            .filter { it.direction == CardDirection.AUDIO_TO_MEANING.code }
-            .map { it.cardId }
+        val rows = db.studyDao().formalCards(
+            learningDay, deckIds.isEmpty(), deckIds.toList(), AudioFeatureGate.pronunciationEnabled,
+        )
+        val audioCardIds = rows.mapNotNull { it.prompt.audioCardId() }
         val audioAvailability = availabilityFor(audioCardIds)
 
-        // R06：提示泄露答案 / 多义词缺消歧语境 → 不许进正式队列，并进入「待修正」清单。
-        // 判定是**按方向**的：只有那个方向的提示有问题才拦那个方向，同词义的另一个方向照常出卡。
-        // 因此必须在规划**之前**把它们从候选里剔除——否则规划器的「一个词义一天只出一张卡」可能
-        // 已经选中了被拦方向，拦完之后这个词义就从队列里整体消失了。
-        val promptBlocked = rows.mapNotNull { it.toPromptFix() }
-        val promptBlockedIds = promptBlocked.map { it.cardId }.toSet()
-
-        val cards = rows
-            .filterNot { it.cardId in promptBlockedIds }
-            .map { row ->
-                row.toQueueCard(listeningAllowed = audioAvailability[row.cardId]?.listeningCardAllowed == true)
+        // Screen each direction before selecting the preferred card for a new sense.
+        val promptBlocked = mutableListOf<ExcludedCard>()
+        val cards = ArrayList<QueueCard>(rows.size)
+        for (row in rows) {
+            val prompt = row.prompt
+            if (prompt.promptCheck()?.blocksCard == true) {
+                promptBlocked += ExcludedCard(prompt.cardId, prompt.senseId, ExclusionReason.PROMPT_UNSAFE)
+            } else {
+                cards += row.toQueueCard(audioAvailability[prompt.cardId]?.listeningCardAllowed == true)
             }
+        }
         val plan = planner.plan(
             nowUtcMillis = now,
             cards = cards,
@@ -1269,34 +1251,25 @@ class StudyRepository(
             if (promptBlocked.isEmpty()) {
                 planned
             } else {
-                // 被提示规则拦下的卡同时记进 excluded（Lead 已在 core 加
-                // `ExclusionReason.PROMPT_UNSAFE`）。同一张卡也可能因为「暂停」被排除，
-                // 两条原因都保留：它们是两个独立事实，统计口径以 PROMPT_UNSAFE 为准。
-                planned.copy(
-                    excluded = planned.excluded + promptBlocked.map {
-                        ExcludedCard(it.cardId, it.senseId, ExclusionReason.PROMPT_UNSAFE)
-                    },
-                )
+                planned.copy(excluded = planned.excluded + promptBlocked)
             }
         }
         return PlanOutcome(
             plan = plan,
             audioAvailability = audioAvailability,
-            audioUnavailable = audioAvailability
-                .filterValues { !it.listeningCardAllowed }
-                .mapValues { it.value.reason ?: "发音不可用" },
-            promptBlockedCount = plan.excluded.count { it.reason == ExclusionReason.PROMPT_UNSAFE },
+            audioExcludedCount = audioAvailability.values.count { !it.listeningCardAllowed },
+            promptBlockedCount = promptBlocked.size,
             excludedByReason = plan.excluded.groupingBy { it.reason.code }.eachCount(),
         )
     }
 
-    private fun QueueRow.toQueueCard(listeningAllowed: Boolean): QueueCard {
+    private fun FormalCardRow.toQueueCard(listeningAllowed: Boolean): QueueCard {
         val state = state?.let { FsrsState.fromCode(it) }
         return QueueCard(
-            cardId = cardId,
-            senseId = senseId,
+            cardId = prompt.cardId,
+            senseId = prompt.senseId,
             lexemeId = lexemeId,
-            direction = CardDirection.fromCode(direction),
+            direction = CardDirection.fromCode(prompt.direction),
             state = state ?: FsrsState.LEARNING,
             step = step ?: 0,
             // A card without a memory state is available now; 0 keeps it out of the
@@ -1305,80 +1278,52 @@ class StudyRepository(
             stability = stability,
             difficulty = difficulty,
             lastReviewUtcMillis = lastReviewUtcMillis,
-            senseEverRated = senseEverRated > 0,
+            senseEverRated = senseEverRated,
             deckId = deckId.orEmpty(),
-            senseIntroducedToday = introducedToday > 0,
-            senseIntroducedAnyDay = introducedAnyDay > 0,
-            // R04：可播放 = PronunciationPolicy 的听音准入结论，不再是 audioEnabled / 媒体条数。
+            senseIntroducedToday = introducedToday,
+            senseIntroducedAnyDay = introducedAnyDay,
             hasPlayableAudio = listeningAllowed,
             paused = pausedAtUtcMillis != null,
-            senseDeleted = senseDeletedAtUtcMillis != null,
-        )
-    }
-
-    /** R06：队列行的提示判定（听音方向不靠文字提示，不做泄露判定）。 */
-    private fun QueueRow.toPromptFix(): PendingPromptFix? {
-        val cardDirection = CardDirection.fromCode(direction)
-        val probe = promptProbe(cardDirection, word, meaningZh, promptEnToZh, promptZhToEn, lexemeSenseCount)
-            ?: return null
-        val result = probe.second
-        if (!result.blocksCard) return null
-        return PendingPromptFix(
-            cardId = cardId,
-            senseId = senseId,
-            word = word,
-            direction = cardDirection,
-            meaningZh = meaningZh,
-            prompt = probe.first,
-            verdict = result.verdict,
-            reason = result.reason,
         )
     }
 
     /** R06：审计行的提示判定。 */
     private fun PromptAuditRow.toPromptFix(): PendingPromptFix? {
-        val cardDirection = CardDirection.fromCode(direction)
-        val probe = promptProbe(cardDirection, word, meaningZh, promptEnToZh, promptZhToEn, lexemeSenseCount)
-            ?: return null
-        val result = probe.second
+        val result = promptCheck() ?: return null
         if (!result.blocksCard) return null
+        val cardDirection = CardDirection.fromCode(direction)
         return PendingPromptFix(
             cardId = cardId,
             senseId = senseId,
             word = word,
             direction = cardDirection,
             meaningZh = meaningZh,
-            prompt = probe.first,
+            prompt = if (cardDirection == CardDirection.EN_TO_ZH) promptEnToZh else promptZhToEn,
             verdict = result.verdict,
             reason = result.reason,
         )
     }
 
-    /**
-     * 统一的提示判定入口：返回 (该方向的提示原文, 判定结果)。
-     * 听音方向返回 null —— 听音卡不依赖文字提示，准入由 R04 的发音策略负责。
-     */
-    private fun promptProbe(
-        direction: CardDirection,
-        word: String,
-        meaningZh: String,
-        promptEnToZh: String?,
-        promptZhToEn: String?,
-        lexemeSenseCount: Int,
-    ): Pair<String?, PromptSafetyResult>? = when (direction) {
-        CardDirection.EN_TO_ZH ->
-            promptEnToZh to PromptPolicy.checkEnToZh(meaningZh, promptEnToZh, lexemeSenseCount)
-
-        CardDirection.ZH_TO_EN ->
-            promptZhToEn to PromptPolicy.checkZhToEn(word, promptZhToEn, lexemeSenseCount)
-
+    // Only the audit screen needs a PendingPromptFix. Planning just needs the verdict.
+    private fun PromptAuditRow.promptCheck(): PromptSafetyResult? = when (CardDirection.fromCode(direction)) {
+        CardDirection.EN_TO_ZH -> PromptPolicy.checkEnToZh(meaningZh, promptEnToZh, lexemeSenseCount)
+        CardDirection.ZH_TO_EN -> PromptPolicy.checkZhToEn(word, promptZhToEn, lexemeSenseCount)
         CardDirection.AUDIO_TO_MEANING -> null
     }
 
-    private fun decodeQueue(session: SessionEntity): List<String> =
-        runCatching {
-            JsonCodec.json.decodeFromString(cardIdsSerializer, session.queueCardIdsJson)
-        }.getOrDefault(emptyList())
+    private class DecodedQueue(val json: String, val ids: List<String>)
+
+    // A cursor or reveal changes the session version without changing the queue. Match
+    // the entire serialized value so replacements, including equal-length ones, win.
+    @Volatile private var lastQueue: DecodedQueue? = null
+
+    private fun decodeQueue(session: SessionEntity): List<String> {
+        val json = session.queueCardIdsJson
+        lastQueue?.let { if (it.json == json) return it.ids }
+        val ids = JsonCodec.decodeStrings(json)
+        lastQueue = DecodedQueue(json, ids)
+        return ids
+    }
 
     /**
      * A presentation id must stay unique for the whole life of a session, **including** queue rebuilds
@@ -1405,6 +1350,8 @@ class StudyRepository(
     )
 
     companion object {
+        private const val HOME_PAGE_SIZE = 128
+
         /** Contract §13.3: a card is "weak" after 8 forgotten Review-stage ratings. */
         const val WEAK_LAPSE_THRESHOLD: Int = 8
 

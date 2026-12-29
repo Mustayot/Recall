@@ -1,5 +1,6 @@
 package com.mustayot.recall.data
 
+import androidx.room3.withReadTransaction
 import androidx.room3.withWriteTransaction
 import com.mustayot.recall.core.domain.CardDirection
 import com.mustayot.recall.core.domain.Deck
@@ -113,54 +114,61 @@ class CatalogRepository(
 
     // ------------------------------------------------------------------ library browsing
 
-    suspend fun lexemes(query: String = "", limit: Int = 200): List<LexemeWithSenses> {
+    suspend fun lexemes(query: String = "", limit: Int = 200): List<LexemeWithSenses> = db.withReadTransaction {
+        require(limit >= 0)
         val lexemes = if (query.isBlank()) {
-            db.lexemeDao().observeAll().let { flow -> flowSnapshot(flow) }
+            db.lexemeDao().allActiveList(limit)
         } else {
             db.lexemeDao().search("%${query.trim()}%", limit)
         }
-        return lexemes.take(limit).map { lexeme ->
-            val senses = db.senseDao().activeForLexeme(lexeme.id).map { sense -> senseView(sense) }
-            lexeme.toDomain() to senses
-        }.map { (lexeme, senses) -> LexemeWithSenses(lexeme, senses) }
+        lexemes.chunked(BROWSE_BATCH).flatMap { page ->
+            val senses = db.senseDao().activeForLexemes(page.map { it.id })
+            val views = senseViews(senses).groupBy { it.sense.lexemeId }
+            page.map { LexemeWithSenses(it.toDomain(), views[it.id].orEmpty()) }
+        }
     }
 
-    suspend fun sensesMatching(query: String, limit: Int = 100): List<SenseView> =
-        db.senseDao().search("%${query.trim()}%", limit).map { senseView(it) }
+    suspend fun sensesMatching(query: String, limit: Int = 100): List<SenseView> = db.withReadTransaction {
+        senseViews(db.senseDao().search("%${query.trim()}%", limit))
+    }
 
-    suspend fun senseView(senseId: String): SenseView? =
-        db.senseDao().byId(senseId)?.let { senseView(it) }
+    suspend fun senseView(senseId: String): SenseView? = db.withReadTransaction {
+        db.senseDao().byId(senseId)?.let { senseViews(listOf(it)).single() }
+    }
 
-    /** Senses that belong to a deck, newest-first by word. Paginated by [limit]/[offset]. */
-    suspend fun sensesInDeck(deckId: String, limit: Int = 200, offset: Int = 0): List<SenseView> {
-        val senseIds = db.deckDao().senseIds(deckId)
-        if (senseIds.isEmpty()) return emptyList()
-        val senses = senseIds.mapNotNull { db.senseDao().byId(it) }
-            .filter { it.deletedAtUtcMillis == null }
+    suspend fun sensesInDeck(deckId: String, limit: Int = 200, offset: Int = 0): List<SenseView> = db.withReadTransaction {
+        // Keep the original UTF-16 sort for supplementary characters and equal meanings.
+        val senses = db.senseDao().activeInDeck(deckId)
             .sortedWith(compareBy({ it.pos }, { it.meaningZh }))
             .drop(offset)
             .take(limit)
-        return senses.map { senseView(it) }
+        senseViews(senses)
     }
 
-    private suspend fun senseView(sense: SenseEntity): SenseView {
-        val domain = sense.toDomain()
-        val pronunciations = db.pronunciationDao().forSense(sense.id).map { it.toDomain() }
-        val cards = db.cardDao().forSense(sense.id).map { it.id }
-        val hasAudio = cards.isNotEmpty() && pronunciations.any { pron ->
-            db.pronunciationDao().mediaForPronunciation(pron.id) != null
+    // Read each relationship once per page. Joining all three at once would multiply
+    // rows for words with several readings, cards and deck memberships.
+    private suspend fun senseViews(senses: List<SenseEntity>): List<SenseView> =
+        senses.chunked(BROWSE_BATCH).flatMap { page ->
+            val ids = page.map { it.id }
+            val readings = db.pronunciationDao().readingsForSenses(ids).groupBy { it.senseId }
+            val cards = db.cardDao().cardIdsForSenses(ids).groupBy({ it.senseId }, { it.id })
+            val decks = db.deckDao().activeDeckNamesForSenses(ids).groupBy({ it.senseId }, { it.deckId })
+            page.map { sense ->
+                val pronunciations = readings[sense.id].orEmpty()
+                val cardIds = cards[sense.id].orEmpty()
+                SenseView(
+                    sense = sense.toDomain(),
+                    deckIds = decks[sense.id].orEmpty(),
+                    pronunciations = pronunciations.map { it.reading.toDomain() },
+                    cardIds = cardIds,
+                    hasAudio = cardIds.isNotEmpty() && pronunciations.any { it.hasMedia },
+                )
+            }
         }
-        return SenseView(
-            sense = domain,
-            deckIds = decksForSense(sense.id),
-            pronunciations = pronunciations,
-            cardIds = cards,
-            hasAudio = hasAudio,
-        )
-    }
 
-    private suspend fun flowSnapshot(flow: kotlinx.coroutines.flow.Flow<List<LexemeEntity>>): List<LexemeEntity> =
-        db.lexemeDao().allActiveList()
+    private companion object {
+        const val BROWSE_BATCH = 900
+    }
 
     // ------------------------------------------------------------------ sense CRUD
 
@@ -172,30 +180,36 @@ class CatalogRepository(
         draft: SenseDraft,
         deckIds: Set<String> = emptySet(),
         stableSenseId: String? = null,
-    ): String {
-        require(draft.word.isNotBlank()) { "词形不能为空" }
-        require(draft.meaningZh.isNotBlank()) { "中文释义不能为空" }
-        val now = timeProvider.nowUtcMillis()
-        val normalized = TextNormalization.normalizedKey(draft.word)
-        val lexemeId = db.lexemeDao().byNormalizedKey(normalized)
-            .firstOrNull { it.kind == draft.kind.code && it.deletedAtUtcMillis == null }
-            ?.id
-            ?: idFactory().also { id ->
-                db.lexemeDao().insert(
-                    LexemeEntity(
-                        id = id,
-                        displayText = draft.word.trim(),
-                        normalizedKey = normalized,
-                        kind = draft.kind.code,
-                        createdAtUtcMillis = now,
-                        updatedAtUtcMillis = now,
-                    ),
-                )
-            }
+    ): String = createSenses(listOf(NewSense(draft, stableSenseId)), deckIds).single()
 
-        val senseId = stableSenseId?.takeIf { it.isNotBlank() } ?: idFactory()
-        db.senseDao().insert(
-            SenseEntity(
+    internal data class NewSense(val draft: SenseDraft, val stableSenseId: String?)
+
+    /** Import supplies a bounded batch inside its transaction. Keep the same ID and
+     * timestamp order as individual creates, including the first spelling of a word. */
+    internal suspend fun createSenses(inputs: List<NewSense>, deckIds: Set<String>): List<String> {
+        val keys = inputs.map { TextNormalization.normalizedKey(it.draft.word) }
+        val existing = mutableMapOf<Pair<String, String>, String>()
+        for (word in db.lexemeDao().byNormalizedKeys(keys.distinct())) {
+            existing.getOrPut(word.normalizedKey to word.kind) { word.id }
+        }
+        val words = mutableListOf<LexemeEntity>()
+        val senses = mutableListOf<SenseEntity>()
+        val readings = mutableListOf<PronunciationEntity>()
+        val links = mutableListOf<SensePronunciationEntity>()
+        val cards = mutableListOf<CardEntity>()
+        val memberships = mutableListOf<DeckMembershipEntity>()
+        inputs.forEachIndexed { index, (draft, stableId) ->
+            require(draft.word.isNotBlank()) { "词形不能为空" }
+            require(draft.meaningZh.isNotBlank()) { "中文释义不能为空" }
+            val now = timeProvider.nowUtcMillis()
+            val normalized = keys[index]
+            val lexemeId = existing.getOrPut(normalized to draft.kind.code) {
+                val id = idFactory()
+                words += LexemeEntity(id, draft.word.trim(), normalized, draft.kind.code, now, now)
+                id
+            }
+            val senseId = stableId?.takeIf { it.isNotBlank() } ?: idFactory()
+            senses += SenseEntity(
                 id = senseId,
                 lexemeId = lexemeId,
                 pos = draft.pos.code,
@@ -213,12 +227,27 @@ class CatalogRepository(
                 promptZhToEn = draft.promptZhToEn?.trim()?.ifBlank { null },
                 createdAtUtcMillis = now,
                 updatedAtUtcMillis = now,
-            ),
-        )
-        attachPronunciation(senseId, lexemeId, draft)
-        ensureCards(senseId)
-        deckIds.forEach { addSenseToDeck(it, senseId) }
-        return senseId
+            )
+            val readingId = if (draft.ipaUs.isBlank()) null else {
+                val reading = newReading(lexemeId, draft)
+                readings += reading
+                links += SensePronunciationEntity(senseId, reading.id, isDefault = true)
+                reading.id
+            }
+            // The sense insert aborts on conflict. A new sense cannot have prior cards.
+            val createdAt = timeProvider.nowUtcMillis()
+            for (direction in CardDirection.entries) cards += newCard(senseId, direction, readingId, createdAt)
+            for (deckId in deckIds) memberships += DeckMembershipEntity(deckId, senseId, timeProvider.nowUtcMillis())
+        }
+        if (words.isNotEmpty()) db.lexemeDao().insertAll(words)
+        db.senseDao().insertAll(senses)
+        if (readings.isNotEmpty()) {
+            db.pronunciationDao().insertAll(readings)
+            db.pronunciationDao().linkSenses(links)
+        }
+        db.cardDao().insertAll(cards)
+        if (memberships.isNotEmpty()) db.deckDao().addMemberships(memberships)
+        return senses.map { it.id }
     }
 
     suspend fun updateSense(senseId: String, draft: SenseDraft, intent: EditIntent): String {
@@ -275,22 +304,20 @@ class CatalogRepository(
             }
         }
 
+    private fun newReading(lexemeId: String, draft: SenseDraft) = PronunciationEntity(
+        id = idFactory(),
+        lexemeId = lexemeId,
+        ipaUs = draft.ipaUs.trim(),
+        dialect = "en-US",
+        sourceRefsJson = JsonCodec.encodeSources(draft.sources),
+        verificationStatus = draft.ipaVerification.code,
+    )
+
     private suspend fun attachPronunciation(senseId: String, lexemeId: String, draft: SenseDraft) {
         if (draft.ipaUs.isBlank()) return
         val existing = db.pronunciationDao().forSense(senseId)
             .firstOrNull { it.ipaUs == draft.ipaUs.trim() && it.dialect == "en-US" }
-        val pronunciationId = existing?.id ?: idFactory().also { id ->
-            db.pronunciationDao().insert(
-                PronunciationEntity(
-                    id = id,
-                    lexemeId = lexemeId,
-                    ipaUs = draft.ipaUs.trim(),
-                    dialect = "en-US",
-                    sourceRefsJson = JsonCodec.encodeSources(draft.sources),
-                    verificationStatus = draft.ipaVerification.code,
-                ),
-            )
-        }
+        val pronunciationId = existing?.id ?: newReading(lexemeId, draft).also { db.pronunciationDao().insert(it) }.id
         db.pronunciationDao().linkSense(
             SensePronunciationEntity(senseId = senseId, pronunciationId = pronunciationId, isDefault = true),
         )
@@ -310,19 +337,13 @@ class CatalogRepository(
                 ""
             }
             val existing = db.cardDao().find(senseId, direction.code, variantKey)
-            if (existing == null) {
-                db.cardDao().insert(
-                    CardEntity(
-                        id = idFactory(),
-                        senseId = senseId,
-                        direction = direction.code,
-                        pronunciationId = if (direction == CardDirection.AUDIO_TO_MEANING) defaultPronunciation else null,
-                        pronunciationVariantKey = variantKey,
-                        createdAtUtcMillis = now,
-                    ),
-                )
-            }
+            if (existing == null) db.cardDao().insert(newCard(senseId, direction, defaultPronunciation, now))
         }
+    }
+
+    private fun newCard(senseId: String, direction: CardDirection, readingId: String?, now: Long): CardEntity {
+        val pronunciationId = readingId.takeIf { direction == CardDirection.AUDIO_TO_MEANING }
+        return CardEntity(idFactory(), senseId, direction.code, pronunciationId, pronunciationId.orEmpty(), now)
     }
 
     suspend fun moveSenseToTrash(senseId: String) {
@@ -361,7 +382,7 @@ class CatalogRepository(
         return orphanMedia
     }
 
-    suspend fun trashSenses(): List<SenseView> = db.senseDao().trash().map { senseView(it) }
+    suspend fun trashSenses(): List<SenseView> = db.withReadTransaction { senseViews(db.senseDao().trash()) }
 
     suspend fun pauseCard(cardId: String, paused: Boolean) {
         db.cardDao().pause(cardId, if (paused) timeProvider.nowUtcMillis() else null)

@@ -1,7 +1,12 @@
 package com.mustayot.recall.data
 
-import com.mustayot.recall.core.fsrs.Rating
+import androidx.room3.withReadTransaction
+import com.mustayot.recall.core.domain.CardDirection
+import com.mustayot.recall.core.export.CsvExporter
+import com.mustayot.recall.core.export.ReviewHistoryRow
 import com.mustayot.recall.core.fsrs.FsrsScheduler
+import com.mustayot.recall.core.fsrs.FsrsState
+import com.mustayot.recall.core.fsrs.Rating
 import com.mustayot.recall.core.stats.ReviewCounts
 import com.mustayot.recall.core.stats.StatsMath
 import com.mustayot.recall.core.time.TimeProvider
@@ -43,7 +48,8 @@ class StatsRepository(
 
     suspend fun today(): DayStats {
         val now = timeProvider.nowUtcMillis()
-        val calendar = settings.calendar()
+        val settingsRow = settings.current()
+        val calendar = settings.calendar(settingsRow)
         val learningDay = calendar.learningDayOf(now).toString()
 
         val counts = db.reviewEventDao().ratingCountsForDay(learningDay)
@@ -53,32 +59,32 @@ class StatsRepository(
             reviewCounts = reviewCounts.plus(rating)
         }
 
-        val settingsRow = settings.current()
-        val scheduler = FsrsScheduler(desiredRetention = settingsRow.desiredRetention)
         val weekMillis = 7L * FsrsScheduler.MILLIS_PER_DAY
         val dueDays = db.memoryStateDao().dueBetween(now, now + weekMillis)
             .map { calendar.learningDayOf(it).toEpochDay() }
         val todayOrdinal = calendar.learningDayOf(now).toEpochDay()
 
-        val decks = db.deckDao().active()
-        val progress = decks.map { deck ->
-            // Per-direction counts are computed in SQL, not by scanning whole tables.
-            val directions = com.mustayot.recall.core.domain.CardDirection.entries
-            DeckProgress(
-                deckId = deck.id,
-                name = deck.name,
-                introducedSenses = db.studyDao().introducedSenseCountForDeck(deck.id),
-                totalSenses = db.deckDao().activeSenseCount(deck.id),
-                introducedCards = db.studyDao().introducedCardCountForDeck(deck.id),
-                totalCards = db.studyDao().cardCountForDeck(deck.id),
-                introducedCardsByDirection = directions.associate { direction ->
-                    direction.code to db.studyDao()
-                        .introducedCardCountForDeckAndDirection(deck.id, direction.code)
-                },
-                totalCardsByDirection = directions.associate { direction ->
-                    direction.code to db.studyDao().cardCountForDeckAndDirection(deck.id, direction.code)
-                },
-            )
+        val progress = db.withReadTransaction {
+            val study = db.studyDao()
+            val byDeck = study.deckCardProgress().groupBy { it.deckId }
+            study.deckSenseProgress().map { deck ->
+                val cards = byDeck[deck.deckId].orEmpty()
+                val byDirection = cards.associateBy { it.direction }
+                DeckProgress(
+                    deckId = deck.deckId,
+                    name = deck.name,
+                    introducedSenses = deck.introduced,
+                    totalSenses = deck.total,
+                    introducedCards = cards.sumOf { it.introduced },
+                    totalCards = cards.sumOf { it.total },
+                    introducedCardsByDirection = CardDirection.entries.associate {
+                        it.code to (byDirection[it.code]?.introduced ?: 0)
+                    },
+                    totalCardsByDirection = CardDirection.entries.associate {
+                        it.code to (byDirection[it.code]?.total ?: 0)
+                    },
+                )
+            }
         }
 
         return DayStats(
@@ -104,29 +110,47 @@ class StatsRepository(
         return (total - again) to total
     }
 
-    suspend fun recentHistoryCsv(): String {
-        val events = db.reviewEventDao().all()
-        val rows = events.mapNotNull { event ->
-            val card = db.cardDao().byId(event.cardId) ?: return@mapNotNull null
-            val sense = db.senseDao().byId(card.senseId) ?: return@mapNotNull null
-            val lexeme = db.lexemeDao().byId(sense.lexemeId)
-            com.mustayot.recall.core.export.ReviewHistoryRow(
-                reviewedAtUtcMillis = event.reviewedAtUtcMillis,
-                learningDay = event.learningDay,
-                word = lexeme?.displayText ?: "",
-                pos = sense.pos,
-                meaningZh = sense.meaningZh,
-                direction = event.direction,
-                rating = Rating.fromValue(event.rating),
-                stateBefore = com.mustayot.recall.core.fsrs.FsrsState.fromCode(event.stateBefore).name,
-                stateAfter = com.mustayot.recall.core.fsrs.FsrsState.fromCode(event.stateAfter).name,
-                stabilityBefore = event.stabilityBefore,
-                stabilityAfter = event.stabilityAfter,
-                dueAfterUtcMillis = event.dueAfterUtcMillis,
-                undone = event.undone,
-                sessionId = event.sessionId,
-            )
+    suspend fun recentHistoryCsv(): String = buildString { writeHistoryCsv(this) }
+
+    /** Consume the history in one consistent read. Include undone ratings and
+     * soft-deleted senses, using the current card text and insertion order for ties. */
+    suspend fun writeHistoryCsv(destination: Appendable): Int {
+        val writer = CsvExporter.HistoryWriter(destination)
+        db.withReadTransaction {
+            usePrepared(
+                """
+                SELECT e.reviewedAtUtcMillis, e.learningDay, COALESCE(l.displayText, ''),
+                       s.pos, s.meaningZh, e.direction, e.rating, e.stateBefore, e.stateAfter,
+                       e.stabilityBefore, e.stabilityAfter, e.dueAfterUtcMillis, e.undone, e.sessionId
+                FROM review_events e NOT INDEXED
+                JOIN cards c ON c.id = e.cardId
+                JOIN senses s ON s.id = c.senseId
+                LEFT JOIN lexemes l ON l.id = s.lexemeId
+                ORDER BY e.reviewedAtUtcMillis DESC, e.rowid
+                """,
+            ) { row ->
+                while (row.step()) {
+                    writer.append(
+                        ReviewHistoryRow(
+                            reviewedAtUtcMillis = row.getLong(0),
+                            learningDay = row.getText(1),
+                            word = row.getText(2),
+                            pos = row.getText(3),
+                            meaningZh = row.getText(4),
+                            direction = row.getText(5),
+                            rating = Rating.fromValue(row.getLong(6).toInt()),
+                            stateBefore = FsrsState.fromCode(row.getLong(7).toInt()).name,
+                            stateAfter = FsrsState.fromCode(row.getLong(8).toInt()).name,
+                            stabilityBefore = if (row.isNull(9)) null else row.getDouble(9),
+                            stabilityAfter = if (row.isNull(10)) null else row.getDouble(10),
+                            dueAfterUtcMillis = row.getLong(11),
+                            undone = row.getLong(12) != 0L,
+                            sessionId = row.getText(13),
+                        ),
+                    )
+                }
+            }
         }
-        return com.mustayot.recall.core.export.CsvExporter.historyCsv(rows)
+        return writer.finish()
     }
 }

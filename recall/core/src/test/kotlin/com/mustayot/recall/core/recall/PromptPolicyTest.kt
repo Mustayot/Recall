@@ -14,6 +14,21 @@ import org.junit.Assert.assertTrue
 class PromptPolicyTest {
 
     @Test
+    fun fragmentOrderAndWholeMeaningFallbackAreStable() {
+        for (separator in "、；;，,/|（）()") {
+            val meaning = " 甲 $separator 乙丙 $separator 丁戊 "
+            val both = PromptPolicy.checkEnToZh(meaning, "丁戊和乙丙", 1)
+            assertEquals(PromptSafetyVerdict.LEAKS_ZH_ANSWER, both.verdict)
+            assertTrue(both.reason!!.contains("乙丙"))
+            val last = PromptPolicy.checkEnToZh(meaning, "丁戊和甲", 1)
+            assertTrue(last.reason!!.contains("丁戊"))
+            val single = "甲${separator}乙"
+            assertTrue(PromptPolicy.checkEnToZh(single, single, 1).blocksCard)
+            assertFalse(PromptPolicy.checkEnToZh(single, "甲和乙", 1).blocksCard)
+        }
+    }
+
+    @Test
     fun `英译中提示含中文目标答案就判泄露`() {
         val result = PromptPolicy.checkEnToZh(
             targetMeaningZh = "苹果；苹果树",

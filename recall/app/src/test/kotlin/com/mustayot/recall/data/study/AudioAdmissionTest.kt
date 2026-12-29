@@ -3,6 +3,7 @@ package com.mustayot.recall.data.study
 import android.app.Application
 import com.mustayot.recall.core.domain.CardDirection
 import com.mustayot.recall.core.domain.StudyMode
+import com.mustayot.recall.data.StudyRepository
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -33,6 +34,27 @@ class AudioAdmissionTest : StudyTestSupport() {
 
     private suspend fun audioCardOf(senseId: String): String =
         cardIdOf(senseId, CardDirection.AUDIO_TO_MEANING)
+
+    @Test
+    fun audioRevalidationStopsAtTheFirstUsableBatchAndChecksAgainAfterChanges() = runBlocking {
+        val first = audioCardOf(newSense(null, "first"))
+        val blocked = audioCardOf(newSense(null, "blocked"))
+        val last = audioCardOf(newSense(null, "last"))
+        val batch = StudyRepository.CARD_ID_QUERY_BATCH
+        val id = insertSession(listOf(first) + List(batch * 2) { blocked } + last)
+        facts.set(first, FakePronunciationFactsProvider.usableRecording())
+        facts.set(last, FakePronunciationFactsProvider.usableRecording())
+        facts.resetCalls()
+        assertEquals(first, study.currentPresentation(id)!!.cardId)
+        assertEquals(setOf(first, blocked), facts.calls.single().toSet())
+        facts.remove(first)
+        facts.resetCalls()
+        val next = study.currentPresentation(id)!!
+        assertEquals(last, next.cardId)
+        assertEquals(2 * batch + 1, next.cursor)
+        assertEquals(setOf(first, blocked, last), facts.calls.flatten().toSet())
+        assertEquals(0, db.reviewEventDao().count())
+    }
 
     @Test
     fun `美式真人录音可用时听音卡进入队列快照`() = runBlocking {

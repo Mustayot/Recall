@@ -44,15 +44,12 @@ class TrashViewModel(private val container: AppContainer) : ViewModel() {
             _state.update { it.copy(loading = true, error = null) }
             val result = runCatching {
                 withContext(Dispatchers.IO) {
-                    container.catalog.trashSenses().map { view ->
-                        val word = runCatching {
-                            container.database.lexemeDao().byId(view.sense.lexemeId)?.displayText
-                        }.getOrNull().orEmpty()
+                    container.database.senseDao().trashRows().map { row ->
                         TrashItem(
-                            senseId = view.sense.id,
-                            word = word,
-                            pos = view.sense.pos,
-                            meaningZh = view.sense.meaningZh,
+                            senseId = row.senseId,
+                            word = row.word,
+                            pos = PartOfSpeech.fromCode(row.pos),
+                            meaningZh = row.meaningZh,
                         )
                     }
                 }

@@ -36,6 +36,7 @@ data class PromptSafetyResult(
 }
 
 object PromptPolicy {
+    private val allowed = PromptSafetyResult(PromptSafetyVerdict.OK, null)
 
     /** 视为「没给语境」的占位提示。比较时去空白、小写。 */
     private val GENERIC_PROMPTS = setOf(
@@ -68,7 +69,7 @@ object PromptPolicy {
                     "该词形有多个词义，但英译中提示为空，无法消歧",
                 )
             } else {
-                PromptSafetyResult(PromptSafetyVerdict.OK, null)
+                allowed
             }
         }
         if (isGeneric(normalizedPrompt)) {
@@ -81,7 +82,7 @@ object PromptPolicy {
                 "英译中提示里出现了中文目标答案「$leak」",
             )
         }
-        return PromptSafetyResult(PromptSafetyVerdict.OK, null)
+        return allowed
     }
 
     /**
@@ -96,7 +97,7 @@ object PromptPolicy {
                     "该词形有多个词义，但中译英提示为空，无法消歧",
                 )
             } else {
-                PromptSafetyResult(PromptSafetyVerdict.OK, null)
+                allowed
             }
         }
         if (isGeneric(normalizedPrompt)) {
@@ -108,22 +109,32 @@ object PromptPolicy {
                 "中译英提示里出现了目标英文答案「$word」",
             )
         }
-        return PromptSafetyResult(PromptSafetyVerdict.OK, null)
+        return allowed
     }
 
-    private fun isGeneric(prompt: String): Boolean = GENERIC_PROMPTS.contains(prompt.lowercase().trim())
+    private fun isGeneric(prompt: String): Boolean = GENERIC_PROMPTS.contains(prompt.lowercase())
 
     /**
      * 中文答案泄露判定：把释义按常见分隔符拆成片段，任一片段（长度 ≥2）原样出现在提示里即算泄露。
      * 括号里的补充说明也参与判定，避免「（尤指…）」这种把答案拆开写的方式绕过。
      */
     private fun zhAnswerFragmentLeaked(prompt: String, meaningZh: String): String? {
-        val fragments = meaningZh
-            .split('、', '；', ';', '，', ',', '/', '|', '（', '）', '(', ')')
-            .map { it.trim() }
-            .filter { it.length >= 2 }
-        fragments.firstOrNull { prompt.contains(it) }?.let { return it }
-        // 整条释义被完整包含（哪怕片段没命中）也算泄露。
+        // Most meanings are a single fragment. Check each in order without
+        // allocating split, trimmed and filtered lists for every candidate.
+        var start = 0
+        for (i in meaningZh.indices) {
+            when (meaningZh[i]) {
+                '、', '；', ';', '，', ',', '/', '|', '（', '）', '(', ')' -> {
+                    val fragment = meaningZh.substring(start, i).trim()
+                    if (fragment.length >= 2 && prompt.contains(fragment)) return fragment
+                    start = i + 1
+                }
+            }
+        }
+        if (start != 0) {
+            val last = meaningZh.substring(start).trim()
+            if (last.length >= 2 && prompt.contains(last)) return last
+        }
         val whole = meaningZh.trim()
         if (whole.length >= 2 && prompt.contains(whole)) return whole
         return null

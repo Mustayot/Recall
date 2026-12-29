@@ -75,12 +75,10 @@ object ImportPreviewBuilder {
             val pos = PartOfSpeech.fromCode(entry.pos)
             val normalizedWord = TextNormalization.normalizedKey(entry.word)
             val normalizedMeaning = TextNormalization.normalizedKey(entry.meaningZh)
-            val fingerprint = fingerprint(entry)
-
             val decision: PreviewDecision = when {
                 entry.senseId != null && byId.containsKey(entry.senseId.lowercase()) -> {
                     val match = byId.getValue(entry.senseId.lowercase())
-                    if (match.contentFingerprint == fingerprint) {
+                    if (match.contentFingerprint == fingerprint(entry)) {
                         PreviewDecision.ExactDuplicate(match.senseId, "稳定 ID 与内容完全一致")
                     } else {
                         PreviewDecision.IdConflict(
@@ -123,16 +121,23 @@ object ImportPreviewBuilder {
     }
 
     /** Content fingerprint used to decide "same sense" versus "changed sense". */
-    fun fingerprint(entry: ImportEntry): String {
-        val pron = entry.pronunciations.joinToString("|") { "${it.ipaUs}@${it.dialect}" }
-        return listOf(
-            TextNormalization.normalizedKey(entry.word),
-            entry.pos,
-            TextNormalization.normalizedKey(entry.meaningZh),
-            entry.definitionEn?.let { TextNormalization.normalizedKey(it) } ?: "",
-            pron,
-        ).joinToString("\\u0001")
-    }
+    fun fingerprint(entry: ImportEntry): String = fingerprint(
+        TextNormalization.normalizedKey(entry.word),
+        entry.pos,
+        TextNormalization.normalizedKey(entry.meaningZh),
+        entry.definitionEn,
+        entry.pronunciations.joinToString("|") { "${it.ipaUs}@${it.dialect}" },
+    )
+
+    fun fingerprint(
+        normalizedWord: String,
+        pos: String,
+        normalizedMeaning: String,
+        definitionEn: String?,
+        readings: String,
+    ): String = listOf(
+        normalizedWord, pos, normalizedMeaning, definitionEn?.let(TextNormalization::normalizedKey).orEmpty(), readings,
+    ).joinToString("\\u0001")
 
     private fun changedFields(
         existing: ExistingSense,

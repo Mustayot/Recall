@@ -1,9 +1,25 @@
 package com.mustayot.recall.data.db
 
 import androidx.room3.Dao
+import androidx.room3.Embedded
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+
+data class ImportSenseKey(val senseId: String, val word: String)
+
+data class ExportSense(@Embedded val sense: SenseEntity, val word: String, val kind: String)
+
+data class ExportMedia(@Embedded val link: PronunciationMediaEntity, @Embedded val asset: MediaAssetEntity)
+
+data class ImportSenseDetails(
+    val senseId: String,
+    val lexemeId: String,
+    val pos: String,
+    val meaningZh: String,
+    val definitionEn: String?,
+    val readings: String?,
+)
 
 /**
  * 导入路径专用 DAO（R03/R05）。
@@ -13,6 +29,45 @@ import androidx.room3.Query
  */
 @Dao
 interface ImportDao {
+    @Query("SELECT id FROM senses WHERE deletedAtUtcMillis IS NULL ORDER BY rowid")
+    suspend fun activeSenseIds(): List<String>
+
+    @Query(
+        "SELECT s.*, l.displayText AS word, l.kind FROM senses s JOIN lexemes l ON l.id = s.lexemeId " +
+            "WHERE s.id IN (:ids) AND s.deletedAtUtcMillis IS NULL",
+    )
+    suspend fun exportSenses(ids: List<String>): List<ExportSense>
+
+    @Query(
+        "SELECT pm.*, m.* FROM pronunciation_media pm JOIN media_assets m ON m.id = pm.mediaAssetId " +
+            "WHERE pm.pronunciationId IN (:ids) ORDER BY pm.pronunciationId, pm.mediaAssetId",
+    )
+    suspend fun exportMedia(ids: List<String>): List<ExportMedia>
+
+    // Preserve the original encounter order when several senses match the same word.
+    @Query(
+        """
+        SELECT s.id AS senseId, l.displayText AS word
+        FROM senses s JOIN lexemes l ON l.id = s.lexemeId
+        WHERE s.deletedAtUtcMillis IS NULL AND l.deletedAtUtcMillis IS NULL
+        ORDER BY s.rowid
+        """,
+    )
+    suspend fun activeSenseKeys(): List<ImportSenseKey>
+
+    @Query(
+        """
+        SELECT s.id AS senseId, s.lexemeId, s.pos, s.meaningZh, s.definitionEn,
+               (SELECT group_concat(p.ipaUs || '@' || p.dialect, '|')
+                FROM pronunciations p JOIN sense_pronunciations sp ON sp.pronunciationId = p.id
+                WHERE sp.senseId = s.id) AS readings
+        FROM senses s
+        WHERE s.id IN (:senseIds)
+        ORDER BY s.rowid
+        """,
+    )
+    suspend fun senseDetails(senseIds: List<String>): List<ImportSenseDetails>
+
     @Query("""
         SELECT s.* FROM senses s JOIN lexemes l ON l.id = s.lexemeId
         JOIN deck_memberships dm ON dm.senseId = s.id

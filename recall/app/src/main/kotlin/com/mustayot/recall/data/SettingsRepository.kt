@@ -55,8 +55,9 @@ class SettingsRepository(
         return FsrsScheduler(desiredRetention = settings.desiredRetention.coerceIn(MIN_RETENTION, MAX_RETENTION))
     }
 
-    suspend fun calendar(): LearningCalendar {
-        val settings = current()
+    suspend fun calendar(): LearningCalendar = calendar(current())
+
+    internal fun calendar(settings: SettingsEntity): LearningCalendar {
         val zone = runCatching { ZoneId.of(settings.zoneId) }.getOrElse { ZoneId.systemDefault() }
         return LearningCalendar(zone, settings.dayBoundaryHour)
     }

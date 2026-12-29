@@ -95,11 +95,9 @@ class BackupViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             val result = runCatching {
                 withContext(Dispatchers.IO) {
-                    val csv = container.stats.recentHistoryCsv()
-                    openOutput()?.use { stream ->
-                        stream.write(csv.toByteArray(Charsets.UTF_8))
+                    openOutput()?.bufferedWriter(Charsets.UTF_8)?.use { writer ->
+                        container.stats.writeHistoryCsv(writer)
                     } ?: throw IllegalStateException("无法写入所选文件")
-                    csv.length
                 }
             }
             result.onSuccess { length ->

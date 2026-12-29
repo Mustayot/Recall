@@ -43,49 +43,54 @@ object CsvExporter {
         return if (needsQuoting) "\"" + value.replace("\"", "\"\"") + "\"" else value
     }
 
-    fun historyCsv(rows: List<ReviewHistoryRow>, zoneLabel: (Long) -> String = { it.toString() }): String {
-        val sb = StringBuilder()
-        sb.append(
-            listOf(
-                "reviewed_at_utc_ms",
-                "reviewed_at_local",
-                "learning_day",
-                "word",
-                "pos",
-                "meaning_zh",
-                "direction",
-                "rating",
-                "state_before",
-                "state_after",
-                "stability_before",
-                "stability_after",
-                "due_after_utc_ms",
-                "undone",
-                "session_id",
-            ).joinToString(",") { escape(it) },
-        ).append("\r\n")
-
-        for (row in rows) {
-            val values = listOf(
-                row.reviewedAtUtcMillis.toString(),
-                zoneLabel(row.reviewedAtUtcMillis),
-                row.learningDay,
-                row.word,
-                row.pos,
-                row.meaningZh,
-                row.direction,
-                row.rating.name,
-                row.stateBefore,
-                row.stateAfter,
-                row.stabilityBefore?.toString() ?: "",
-                row.stabilityAfter?.toString() ?: "",
-                row.dueAfterUtcMillis.toString(),
-                if (row.undone) "1" else "0",
-                row.sessionId ?: "",
-            )
-            sb.append(values.joinToString(",") { escape(it) }).append("\r\n")
+    fun historyCsv(rows: List<ReviewHistoryRow>, zoneLabel: (Long) -> String = { it.toString() }): String =
+        buildString {
+            val writer = HistoryWriter(this, zoneLabel)
+            for (row in rows) writer.append(row)
+            writer.finish()
         }
-        return sb.toString()
+
+    /** Keep one chunk of CSV in memory. The destination belongs to the caller. */
+    class HistoryWriter(
+        private val destination: Appendable,
+        private val zoneLabel: (Long) -> String = { it.toString() },
+    ) {
+        private val buffer = StringBuilder(
+            "reviewed_at_utc_ms,reviewed_at_local,learning_day,word,pos,meaning_zh,direction,rating," +
+                "state_before,state_after,stability_before,stability_after,due_after_utc_ms,undone,session_id\r\n",
+        )
+        private var written = 0
+
+        fun append(row: ReviewHistoryRow) {
+            buffer.append(escape(row.reviewedAtUtcMillis.toString())).append(',')
+                .append(escape(zoneLabel(row.reviewedAtUtcMillis))).append(',')
+                .append(escape(row.learningDay)).append(',')
+                .append(escape(row.word)).append(',')
+                .append(escape(row.pos)).append(',')
+                .append(escape(row.meaningZh)).append(',')
+                .append(escape(row.direction)).append(',')
+                .append(row.rating.name).append(',')
+                .append(escape(row.stateBefore)).append(',')
+                .append(escape(row.stateAfter)).append(',')
+                .append(escape(row.stabilityBefore?.toString().orEmpty())).append(',')
+                .append(escape(row.stabilityAfter?.toString().orEmpty())).append(',')
+                .append(escape(row.dueAfterUtcMillis.toString())).append(',')
+                .append(if (row.undone) '1' else '0').append(',')
+                .append(escape(row.sessionId.orEmpty())).append("\r\n")
+            if (buffer.length >= 32 * 1024) flush()
+        }
+
+        /** Returns the UTF-16 character count used in the existing export message. */
+        fun finish(): Int {
+            if (buffer.isNotEmpty()) flush()
+            return written
+        }
+
+        private fun flush() {
+            destination.append(buffer)
+            written += buffer.length
+            buffer.setLength(0)
+        }
     }
 
     val json: Json = Json { prettyPrint = false; encodeDefaults = true }

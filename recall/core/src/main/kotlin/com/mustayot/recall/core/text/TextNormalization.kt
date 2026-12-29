@@ -13,7 +13,12 @@ object TextNormalization {
     private val WHITESPACE = Regex("[\\s\\u00A0\\u2007\\u202F]+")
 
     /** NFC + trim + collapse internal whitespace runs to a single U+0020. */
-    fun normalize(text: String): String = WHITESPACE.replace(Normalizer.normalize(text, Normalizer.Form.NFC).trim(), " ")
+    fun normalize(text: String): String {
+        // Single printable ASCII tokens are already NFC and contain no whitespace.
+        // This is the common path when comparing a deck against an English catalog.
+        if (text.all { it in '!'..'~' }) return text
+        return WHITESPACE.replace(Normalizer.normalize(text, Normalizer.Form.NFC).trim(), " ")
+    }
 
     /**
      * Matching key: [normalize], lower-cased with [Locale.ROOT]. Case folding is only used to *suspect*

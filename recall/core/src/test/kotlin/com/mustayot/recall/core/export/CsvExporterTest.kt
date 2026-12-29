@@ -92,6 +92,20 @@ class CsvExporterTest {
     )
 
     @Test
+    fun historyEscapesEveryUntrustedColumnIncludingCustomTimesAndNegativeNumbers() {
+        val event = row().copy(
+            reviewedAtUtcMillis = -7, learningDay = "+day", pos = "@pos", direction = "x,y",
+            stateBefore = "-before", stateAfter = "=after", stabilityBefore = -1.5,
+            dueAfterUtcMillis = -1, sessionId = "\tformula",
+        )
+        val output = CsvExporter.historyCsv(listOf(event)) { "=a,b" }.substringAfter("\r\n")
+        assertEquals(
+            "'-7,\"'=a,b\",'+day,apple,'@pos,苹果,\"x,y\",GOOD,'-before,'=after,'-1.5,1.5,'-1,0,'\tformula\r\n",
+            output,
+        )
+    }
+
+    @Test
     fun `表头字段完整且顺序固定`() {
         val csv = CsvExporter.historyCsv(emptyList())
         val header = csv.substringBefore("\r\n")
